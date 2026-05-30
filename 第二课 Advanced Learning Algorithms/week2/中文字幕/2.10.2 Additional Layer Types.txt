@@ -1,0 +1,241 @@
+# Additional Layer Types 额外的层类型
+
+## 英文原文
+
+So far, we've only used dense (fully connected) layers. But there are other types of layers that are useful for different types of data. Let's look at some of them.
+
+## 中文翻译
+
+### 知识点：神经网络层类型
+
+**为什么需要不同类型的层？**
+- 不同数据有不同结构
+- 专用层更高效
+- 更好地捕捉数据特征
+
+**主要层类型：**
+1. Dense（全连接层）
+2. Convolutional（卷积层）
+3. Recurrent（循环层）
+4. Pooling（池化层）
+
+## 英文原文
+
+Convolutional layers are commonly used for image data. Instead of connecting every input to every output, they use a small filter (also called kernel) that slides across the input. This is much more efficient for images because it can detect features like edges and shapes regardless of their position.
+
+## 中文翻译
+
+### 知识点：卷积层（Convolutional Layer）
+
+**是什么？**
+使用小型滤波器在输入上滑动，提取局部特征。
+
+**工作原理：**
+- 滤波器（kernel）在输入上滑动
+- 每个位置计算点积
+- 生成特征图（feature map）
+
+**为什么适合图像？**
+- 检测局部特征（边缘、形状）
+- 位置无关性
+- 参数共享，更高效
+
+**追问：为什么比全连接层好？**
+- 参数少：滤波器大小 × 通道数
+- 平移不变性：特征位置无关
+- 层次特征：低级→高级特征
+
+## 英文原文
+
+Pooling layers are often used after convolutional layers. They reduce the spatial size of the representation, which reduces the number of parameters and computation. The most common is max pooling, which takes the maximum value in each small region.
+
+## 中文翻译
+
+### 知识点：池化层（Pooling Layer）
+
+**是什么？**
+降低特征图的空间尺寸，减少参数和计算量。
+
+**类型：**
+- **最大池化**：取区域内的最大值
+- **平均池化**：取区域内的平均值
+
+**示例：**
+```
+输入：2×2区域 [1, 3, 2, 4]
+最大池化输出：4
+平均池化输出：2.5
+```
+
+**为什么？**
+- 减少计算量
+- 增加感受野
+- 提供平移不变性
+
+**追问：为什么最大池化更常用？**
+- 保留最显著特征
+- 更好地捕捉边缘和纹理
+- 实践效果更好
+
+## 英文原文
+
+Recurrent layers are used for sequential data like text or time series. They have a "memory" that allows them to remember previous inputs. The most common type is LSTM (Long Short-Term Memory), which can learn long-term dependencies.
+
+## 中文翻译
+
+### 知识点：循环层（Recurrent Layer）
+
+**是什么？**
+处理序列数据的层，具有"记忆"能力。
+
+**特点：**
+- 处理序列数据（文本、时间序列）
+- 保留历史信息
+- 参数在时间步共享
+
+**常见类型：**
+- **RNN**：简单循环神经网络
+- **LSTM**：长短期记忆网络
+- **GRU**：门控循环单元
+
+**为什么需要记忆？**
+- 当前输出依赖历史信息
+- 文本理解需要上下文
+- 时间序列预测需要历史趋势
+
+**追问：LSTM为什么比简单RNN好？**
+- 解决梯度消失问题
+- 能学习长期依赖
+- 门控机制控制信息流
+
+## 英文原文
+
+Let's look at a complete example. For image classification, a common architecture is:
+- Convolutional layers to extract features
+- Pooling layers to reduce size
+- Dense layers for final classification
+
+This is called a Convolutional Neural Network (CNN).
+
+## 中文翻译
+
+### 知识点：卷积神经网络（CNN）架构
+
+**典型架构：**
+```
+输入图像
+    ↓
+卷积层 → ReLU → 池化层  (提取低级特征)
+    ↓
+卷积层 → ReLU → 池化层  (提取高级特征)
+    ↓
+展平层
+    ↓
+全连接层 → ReLU
+    ↓
+全连接层 → Softmax
+    ↓
+输出类别概率
+```
+
+**为什么这样设计？**
+- 卷积层：提取空间特征
+- 池化层：降低维度
+- 全连接层：综合特征进行分类
+
+## 英文原文
+
+For text classification, a common architecture is:
+- Embedding layer to convert words to vectors
+- Recurrent layers (LSTM or GRU) to process sequences
+- Dense layers for final classification
+
+## 中文翻译
+
+### 知识点：文本处理架构
+
+**典型架构：**
+```
+输入文本
+    ↓
+嵌入层（词向量）
+    ↓
+LSTM/GRU层
+    ↓
+全连接层
+    ↓
+输出类别概率
+```
+
+**各层作用：**
+- **嵌入层**：将词转换为向量表示
+- **LSTM层**：处理序列，捕捉上下文
+- **全连接层**：分类决策
+
+**追问：为什么用嵌入层？**
+- 词是离散符号，需要数值表示
+- 嵌入向量捕捉语义关系
+- 相似词有相似向量
+
+## 英文原文
+
+In TensorFlow, you can easily use these different layer types:
+```python
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, LSTM, Embedding, Dense
+
+# CNN for images
+model = Sequential([
+    Conv2D(32, (3,3), activation='relu'),
+    MaxPooling2D((2,2)),
+    Dense(10, activation='softmax')
+])
+
+# RNN for text
+model = Sequential([
+    Embedding(vocab_size, embedding_dim),
+    LSTM(64),
+    Dense(10, activation='softmax')
+])
+```
+
+## 中文翻译
+
+### 知识点：TensorFlow实现
+
+**CNN示例：**
+```python
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Flatten, Dense
+
+model = Sequential([
+    # 卷积层：32个3x3滤波器
+    Conv2D(32, (3,3), activation='relu', input_shape=(28,28,1)),
+    # 池化层：2x2最大池化
+    MaxPooling2D((2,2)),
+    # 展平
+    Flatten(),
+    # 全连接层
+    Dense(64, activation='relu'),
+    # 输出层
+    Dense(10, activation='softmax')
+])
+```
+
+**RNN示例：**
+```python
+from tensorflow.keras.layers import Embedding, LSTM, Dense
+
+model = Sequential([
+    # 嵌入层
+    Embedding(vocab_size=10000, embedding_dim=128),
+    # LSTM层
+    LSTM(64),
+    # 输出层
+    Dense(1, activation='sigmoid')
+])
+```
+
+**为什么？**
+- Keras提供简洁的API
+- 各层可灵活组合
+- 适应不同任务需求

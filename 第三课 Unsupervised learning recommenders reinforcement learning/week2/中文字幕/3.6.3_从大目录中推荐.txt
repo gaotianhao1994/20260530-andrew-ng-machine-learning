@@ -1,0 +1,192 @@
+# Recommending from a large catalogue 从大目录中推荐
+
+## 英文原文
+
+Today's recommender systems will sometimes need to pick a handful of items to recommend. From a catalog of thousands or millions or 10s of millions or even more items. How do you do this efficiently computationally, let's take a look.
+
+Here's in your network we've been using to make predictions about how a user might rate an item. Today a large movie streaming site may have thousands of movies or a system that is trying to decide what ad to show. May have a catalog of millions of ads to choose from. Or a music streaming sites may have 10s of millions of songs to choose from. And large online shopping sites can have millions or even 10s of millions of products to choose from.
+
+## 中文翻译
+
+### 知识点：大规模推荐的挑战
+
+**问题：**
+物品目录可能非常大：
+- 电影网站：数千部电影
+- 广告系统：数百万广告
+- 音乐网站：数千万歌曲
+- 电商网站：数千万商品
+
+**挑战：**
+如何高效地从海量物品中推荐？
+
+## 英文原文
+
+When a user shows up on your website, they have some feature Xu. But if you need to take thousands of millions of items to feed through this neural network in order to compute in the product. To figure out which products you should recommend, then having to run neural network inference.
+
+Thousands of millions of times every time a user shows up on your website becomes computationally infeasible. Many law scale recommender systems are implemented as two steps which are called the retrieval and ranking steps.
+
+## 中文翻译
+
+### 知识点：计算复杂度问题
+
+**直接方法的问题：**
+- 对每个用户，计算与所有物品的匹配度
+- 需要运行神经网络数百万次
+- 计算成本过高，无法实时响应
+
+**解决方案：**
+两阶段推荐系统：
+1. 检索（Retrieval）
+2. 排序（Ranking）
+
+## 英文原文
+
+The idea is during the retrieval step will generate a large list of plausible item candidates. That tries to cover a lot of possible things you might recommend to the user and it's okay during the retrieval step. If you include a lot of items that the user is not likely to like and then during the ranking step will fine tune and pick the best items to recommend to the user.
+
+So here's an example, during the retrieval step we might do something like. For each of the last 10 movies that the user has watched find the 10 most similar movies.
+
+## 中文翻译
+
+### 知识点：检索阶段
+
+**目标：**
+快速生成候选物品列表（可能几百到几千个）。
+
+**方法示例：**
+1. 用户最近看的10部电影 → 每部找10部相似电影 → 100个候选
+
+**为什么可以包含不相关的物品？**
+- 检索阶段追求速度
+- 不相关物品会在排序阶段被过滤
+- 宁可多包含，不要漏掉好物品
+
+## 英文原文
+
+So this means for example if a user has watched 10 movies recently, find the 10 most similar movies to each of those, that gives you a list of 100 candidate movies. Or you might decide to use the most viewed items in the user's genre preference. So if the user likes romance and action movies, take the top 100 most viewed romance movies and top 100 most viewed action movies.
+
+And you can also take the top 100 movies in the user's country. And by using heuristics like this, you can very quickly generate a list of candidate items that you might want to recommend to the user. And this list might be a few hundred to maybe a few thousand items.
+
+## 中文翻译
+
+### 知识点：更多检索策略
+
+**检索策略：**
+1. 基于用户历史：最近看的电影 → 相似电影
+2. 基于用户偏好：喜欢的类型 → 热门电影
+3. 基于地理位置：用户所在国家 → 热门电影
+
+**为什么这些策略有效？**
+- 计算快速（预计算的相似度、热门列表）
+- 覆盖用户可能感兴趣的内容
+- 可以组合多种策略
+
+## 英文原文
+
+After the retrieval step, you then have a list of maybe a few hundred to a few thousand candidate items. And then the ranking step will take these candidates and use the trained model to predict the rating or the probability of engagement for each of these items.
+
+And then finally, you can take the items with the highest predicted rating or highest predicted probability of engagement and show those to the user. So this two-step process is how many large scale recommender systems are implemented.
+
+## 中文翻译
+
+### 知识点：排序阶段
+
+**排序步骤：**
+1. 输入：检索阶段的候选列表（几百到几千个）
+2. 使用神经网络计算每个物品的预测评分
+3. 选择预测评分最高的物品推荐给用户
+
+**为什么这样设计？**
+- 检索阶段：快速缩小范围
+- 排序阶段：精确计算匹配度
+- 平衡速度和准确性
+
+## 英文原文
+
+One detail in the retrieval step is how do you find the most similar movies to a given movie? We saw earlier that given a movie, you can compute its vector v_m. And to find similar movies, you can look for movies with similar vectors v_m. But if you have millions of movies, computing the distance to every other movie can be slow.
+
+There are algorithms for finding most similar vectors that are much more efficient than computing distances to all vectors. These are sometimes called approximate nearest neighbor algorithms. And there are open source implementations of these algorithms that can let you find the most similar vectors to a given vector very efficiently.
+
+## 中文翻译
+
+### 知识点：近似最近邻算法
+
+**问题：**
+从百万电影中找相似电影，计算所有距离太慢。
+
+**解决方案：**
+近似最近邻（Approximate Nearest Neighbor, ANN）算法
+
+**常用算法：**
+- 局部敏感哈希（LSH）
+- KD树
+- FAISS（Facebook开源）
+
+**为什么快？**
+- 不需要计算所有距离
+- 使用数据结构加速查询
+- 牺牲一点准确性换取速度
+
+## 英文原文
+
+So to summarize, the retrieval step is to quickly generate a list of candidate items. And the ranking step is to use the trained model to rank those items and pick the best ones to show to the user.
+
+One practical tip is when you're implementing the retrieval step, you may have to try different heuristics to generate the candidate list. And if the retrieval step is too slow, then maybe you're generating too many candidates. But if the retrieval step is not generating enough good candidates, then you may need to add more heuristics to generate more candidates.
+
+## 中文翻译
+
+### 知识点：实践技巧
+
+**检索阶段的调优：**
+- 候选太少：可能漏掉好物品 → 增加检索策略
+- 候选太多：排序阶段太慢 → 减少候选数量
+
+**如何平衡？**
+- 监控推荐质量
+- 监控系统延迟
+- A/B测试不同配置
+
+## 英文原文
+
+And if you find that the system is recommending items that the user doesn't like, it may be that the retrieval step is not generating good enough candidates. So you may need to improve the retrieval step.
+
+But if the retrieval step is generating good candidates but the final recommendations are not good, then it may be the ranking model that needs to be improved. So being able to diagnose where the problem is can help you focus your efforts on improving the right part of the system.
+
+## 中文翻译
+
+### 知识点：系统诊断
+
+**问题诊断：**
+1. 检索阶段问题：好物品没被检索到 → 改进检索策略
+2. 排序阶段问题：候选列表有好物品但没被选中 → 改进排序模型
+
+**为什么分阶段有助于调试？**
+- 可以定位问题所在
+- 针对性优化
+- 提高开发效率
+
+## 英文原文
+
+So that's how you can scale up recommender systems to work with very large catalogs of items. The two-step process of retrieval followed by ranking is how many large scale commercial recommender systems are implemented. And I hope this gives you a sense of how to build practical recommender systems that can work at scale.
+
+## 中文翻译
+
+### 知识点：总结
+
+**大规模推荐系统架构：**
+```
+用户访问
+  ↓
+检索阶段（快速生成候选）
+  ↓
+候选列表（几百到几千个）
+  ↓
+排序阶段（精确计算匹配度）
+  ↓
+推荐结果
+```
+
+**为什么重要？**
+- 平衡速度和准确性
+- 可扩展到百万级物品
+- 易于调试和优化

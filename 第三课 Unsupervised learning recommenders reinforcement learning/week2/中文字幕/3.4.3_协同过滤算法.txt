@@ -1,0 +1,117 @@
+# Collaborative Filtering Algorithm 协同过滤算法
+
+## 英文原文
+
+In the last video, you saw how if you have features for each movie, such as features x_1 and x_2 that tell you how much is this a romance movie and how much is this an action movie. Then you can use basically linear regression to learn to predict movie ratings. But what if you don't have those features, x_1 and x_2?
+
+Let's take a look at how you can learn or come up with those features x_1 and x_2 from the data. Here's the data that we had before. But what if instead of having these numbers for x_1 and x_2, we didn't know in advance what the values of the features x_1 and x_2 were? I'm going to replace them with question marks over here.
+
+## 中文翻译
+
+### 知识点：协同过滤的动机
+
+**问题：**
+如果没有预先知道的电影特征（如浪漫程度、动作程度），如何进行推荐？
+
+**解决方案：**
+协同过滤算法可以从数据中自动学习这些特征。
+
+**为什么？**
+- 手动标注特征成本高
+- 特征可能难以定义
+- 用户行为数据蕴含了物品特征信息
+
+## 英文原文
+
+Now, just for the purposes of illustration, let's say we had somehow already learned parameters for the four users. Let's say that we learned parameters w^1 equals 5 and 0 and b^1 equals 0, for user one. W^2 is also 5, 0 b^2, 0. W^3 is 0, 5 b^3 is 0, and for user four W^4 is also 0, 5 and b^4 0, 0.
+
+We'll worry later about how we might have come up with these parameters, w and b. But let's say we have them already. As a reminder, to predict user j's rating on movie i, we're going to use w^j dot product, the features of x_i plus b^j. To simplify this example, all the values of b are actually equal to 0. Just to reduce a little bit of writing, I'm going to ignore b for the rest of this example.
+
+## 中文翻译
+
+### 知识点：从用户参数推断电影特征
+
+**假设：**
+如果我们知道用户的偏好参数w，可以推断电影的特征x。
+
+**例子：**
+- 用户1的参数w^(1) = [5, 0]，表示喜欢浪漫电影
+- 用户3的参数w^(3) = [0, 5]，表示喜欢动作电影
+
+**推断：**
+如果用户1给电影1评5分，且w^(1) = [5, 0]，则电影1的特征可能是[1, 0]（纯浪漫电影）。
+
+## 英文原文
+
+Let's take a look at how we can try to guess what might be reasonable features for movie one. If these are the parameters you have on the left, then given that Alice rated movie one, 5, we should have that w1.x1 should be about equal to 5 and w2.x2 should also be about equal to 5 because Bob rated it 5. W3.x1 should be close to 0 and w4.x1 should be close to 0 as well.
+
+The question is, given these values for w that we have up here, what choice for x_1 will cause these values to be right? Well, one possible choice would be if the features for that first movie, were 1, 0 in which case, w1.x1 will be equal to 5, w2.x1 will be equal to 5 and similarly, w^3 or w^4 dot product with this feature vector x_1 would be equal to 0.
+
+## 中文翻译
+
+### 知识点：协同过滤的核心思想
+
+**核心洞察：**
+- 多个用户对同一物品的评分可以推断物品特征
+- 多个物品被同一用户评分可以推断用户偏好
+- 这是一个"协同"的过程
+
+**为什么叫"协同过滤"？**
+- 用户之间"协同"：共同评分帮助推断物品特征
+- 物品之间"协同"：被同一用户评分帮助推断用户偏好
+- 过滤：筛选出用户可能喜欢的物品
+
+## 英文原文
+
+Cost function for learning the features
+
+Let's come up with a cost function for actually learning the values of x_1 and x_2. By the way, notice that this works only because we have parameters for four users. That's what allows us to try to guess appropriate features, x_1. This is why in a typical linear regression application if you had just a single user, you don't actually have enough information to figure out what would be the features, x_1 and x_2, which is why in the linear regression contexts that you saw in course 1, you can't come up with features x_1 and x_2 from scratch.
+
+But in collaborative filtering, is because you have ratings from multiple users of the same item with the same movie. That's what makes it possible to try to guess what are possible values for these features.
+
+## 中文翻译
+
+### 知识点：学习特征的代价函数
+
+**代价函数（学习特征x）：**
+$$J(x^{(1)},...,x^{(n_m)}) = \frac{1}{2}\sum_{i=1}^{n_m}\sum_{j:r(i,j)=1}((w^{(j)})^T x^{(i)} + b^{(j)} - y^{(i,j)})^2 + \frac{\lambda}{2}\sum_{i=1}^{n_m}\sum_{k=1}^{n}(x_k^{(i)})^2$$
+
+**含义：**
+- 第一项：预测评分与实际评分的平方误差
+- 第二项：正则化项
+
+**为什么？**
+最小化这个代价函数可以找到最能解释用户评分的物品特征。
+
+## 英文原文
+
+介绍协同过滤算法
+协同过滤算法是一种推荐系统算法，它基于用户之间的相似性或物品之间的相似性来进行推荐。这种算法主要分为两种类型：基于用户的协同过滤和基于物品的协同过滤。
+
+基于用户的协同过滤（User-Based Collaborative Filtering）：
+这种方法首先找出与目标用户相似兴趣或行为的其他用户集合，然后利用这些相似用户的历史行为来预测目标用户可能喜欢的物品。该方法的步骤包括计算用户之间的相似性（通常使用相关系数或余弦相似度等度量），然后利用这些相似性权重对相似用户的评分进行加权平均，从而预测目标用户对尚未评价的物品的评分或偏好。
+
+基于物品的协同过滤（Item-Based Collaborative Filtering）：
+这种方法首先计算物品之间的相似性，然后根据目标用户已经喜欢的物品找出相似的物品，进而进行推荐。相似性的计算通常使用物品之间的共同被喜欢程度或其他相似性指标。一旦计算出物品之间的相似性，就可以向用户推荐那些与其已经喜欢的物品相似的物品。
+
+## 中文翻译
+
+### 知识点：协同过滤算法类型
+
+**1. 基于用户的协同过滤**
+- 找出与目标用户相似的用户
+- 推荐相似用户喜欢的物品
+
+**2. 基于物品的协同过滤**
+- 找出与用户已喜欢物品相似的物品
+- 推荐这些相似物品
+
+**为什么？**
+- 利用群体智慧
+- 不需要预先定义特征
+- 可以发现隐含的模式
+
+**追问：两种方法哪个更好？**
+- 物品协同过滤通常更稳定（物品特征变化慢）
+- 用户协同过滤更适合发现惊喜
+- 实际应用中常结合使用

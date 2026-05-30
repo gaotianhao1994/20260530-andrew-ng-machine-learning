@@ -1,0 +1,340 @@
+# Putting It Together 组合起来
+
+## 英文原文
+
+The information gain criteria lets you decide how to choose one feature to split a one-node. Let's take that and use that in multiple places through a decision tree in order to figure out how to build a large decision tree with multiple nodes. Here is the overall process of building a decision tree. Starts with all training examples at the root node of the tree and calculate the information gain for all possible features and pick the feature to split on, that gives the highest information gain.
+
+## 中文翻译
+
+### 知识点：决策树构建算法
+
+**是什么？**
+将信息增益准则递归应用于每个节点，构建完整的决策树。
+
+**算法流程：**
+1. 从根节点开始，包含所有训练样本
+2. 计算所有可能特征的信息增益
+3. 选择信息增益最高的特征进行分裂
+
+**为什么？**
+- 信息增益衡量分裂的"好坏"
+- 选择最佳分裂使树最有效
+- 递归应用构建完整树
+
+## 英文原文
+
+Having chosen this feature, you would then split the dataset into two subsets according to the selected feature, and create left and right branches of the tree and send the training examples to either the left or the right branch, depending on the value of that feature for that example. This allows you to have made a split at the root node. After that, you will then keep on repeating the splitting process on the left branch of the tree, on the right branch of the tree and so on. Keep on doing that until the stopping criteria is met.
+
+## 中文翻译
+
+### 知识点：递归分裂过程
+
+**过程：**
+1. 选择特征 → 分裂数据集
+2. 创建左右分支
+3. 根据特征值分配样本
+4. 对每个分支递归重复
+
+**停止条件：**
+- 节点100%单一类别
+- 树达到最大深度
+- 信息增益低于阈值
+- 节点样本数低于阈值
+
+**为什么？**
+- 递归使算法简洁
+- 每个子问题独立处理
+- 自然形成树结构
+
+## 英文原文
+
+Where the stopping criteria can be, when a node is 100 percent a single class, someone has reached entropy of zero, or when further splitting a node will cause the tree to exceed the maximum depth that you had set, or if the information gain from an additional splits is less than a threshold, or if the number of examples in a nodes is below a threshold.
+
+## 中文翻译
+
+### 知识点：停止条件详解
+
+**四种停止条件：**
+
+| 条件 | 含义 | 原因 |
+|------|------|------|
+| 100%单一类别 | 纯度达标 | 无需进一步分裂 |
+| 超过最大深度 | 树太深 | 防止过拟合 |
+| 信息增益低 | 分裂效果差 | 不值得分裂 |
+| 样本数太少 | 统计意义不足 | 防止过拟合 |
+
+**追问：为什么需要多个停止条件？**
+- 不同条件从不同角度控制过拟合
+- 灵活适应不同数据集
+- 组合使用效果更好
+
+## 英文原文
+
+Let's look at an illustration of how this process will work. We started all of the examples at the root nodes and based on computing information gain for all three features, decide that ear-shaped is the best feature to split on. Based on that, we create a left and right sub-branches and send the subsets of the data with pointy versus floppy ear to left and right sub-branches.
+
+## 中文翻译
+
+### 知识点：构建过程示例
+
+**步骤1：根节点分裂**
+- 计算三个特征的信息增益
+- 选择"耳形"特征（信息增益最高）
+- 创建左右分支
+
+**为什么选择耳形？**
+- 信息增益最高
+- 分裂后子集纯度提升最大
+- 最有效的分裂
+
+## 英文原文
+
+Let me cover the root node and the right sub-branch and just focus on the left sub-branch where we have these five examples. Let's see off splitting criteria is to keep splitting until everything in the node belongs to a single class, so either all cats or all dogs. We will look at this node and see if it meets the splitting criteria, and it does not because there is a mix of cats and dogs here. The next step is to then pick a feature to split on.
+
+## 中文翻译
+
+### 知识点：递归处理左分支
+
+**检查停止条件：**
+- 左分支有5个样本
+- 包含猫和狗的混合
+- 不满足停止条件 → 继续分裂
+
+**下一步：**
+- 计算各特征信息增益
+- 选择最佳分裂特征
+
+**为什么？**
+- 节点不纯 → 需要进一步分裂
+- 递归处理每个子问题
+
+## 英文原文
+
+We then go through the features one at a time and compute the information gain of each of those features as if this node, were the new root node of a decision tree that was trained using just five training examples shown here. We would compute the information gain for splitting on the whiskers feature, the information gain on splitting on the V-shape feature. It turns out that the information gain for splitting on ear shape will be zero because all of these have the same point ear shape. Between whiskers and V-shape, V-shape turns out to have a highest information gain.
+
+## 中文翻译
+
+### 知识点：局部信息增益计算
+
+**关键洞察：**
+将当前节点视为新的"根节点"，用该节点的样本计算信息增益。
+
+**计算：**
+- 耳形：信息增益=0（所有样本耳形相同）
+- 胡须：有信息增益
+- 脸形：信息增益最高
+
+**为什么耳形信息增益为0？**
+- 所有样本耳形相同
+- 无法通过耳形区分
+- 分裂无意义
+
+**追问：为什么这样计算？**
+- 每个节点独立决策
+- 只考虑当前节点的样本
+- 局部最优选择
+
+## 英文原文
+
+We're going to split on V-shape and that allows us to build left and right sub branches as follows. Then for the left sub-branch here, we check for the stopping criteria and we find that is all cats. We stop splitting and build a prediction node that predicts cat, and for the right sub-branch, we again check the stopping criteria and we find that is all dogs. We stop splitting and have a prediction node.
+
+## 中文翻译
+
+### 知识点：创建叶节点
+
+**左分支：**
+- 全是猫 → 停止分裂
+- 创建叶节点，预测"猫"
+
+**右分支：**
+- 全是狗 → 停止分裂
+- 创建叶节点，预测"非猫"
+
+**为什么？**
+- 节点100%纯
+- 无需进一步分裂
+- 可以做出确定预测
+
+## 英文原文
+
+Having built out this left subtree, we can now turn our attention to building the right subtree. Let me now again cover up the root node and the entire left subtree. To build out the right subtree, we have these five examples here. Again, the first thing we do is check if the criteria to stop splitting has been met, their criteria being met or not. All the examples are a single class, we've not met that criteria. We'll decide to keep splitting in this right sub-branch as well.
+
+## 中文翻译
+
+### 知识点：递归处理右分支
+
+**过程：**
+1. 检查停止条件 → 不满足
+2. 计算信息增益
+3. 选择最佳分裂特征
+4. 递归处理子分支
+
+**为什么？**
+- 右分支样本混合
+- 需要进一步分裂
+- 与左分支处理方式相同
+
+## 英文原文
+
+In fact, the procedure for building the right sub-branch will be a lot as if you were training a decision tree learning algorithm from scratch, where the dataset you have comprises just these five training examples.
+
+## 中文翻译
+
+### 知识点：递归的本质
+
+**关键洞察：**
+每个子分支的处理就像从头训练一个新的决策树，只是数据集更小。
+
+**递归特性：**
+- 子问题与原问题结构相同
+- 规模更小
+- 可以用相同方法处理
+
+**追问：为什么递归有效？**
+- 决策树具有自相似结构
+- 每个子树也是决策树
+- 自然适合递归实现
+
+## 英文原文
+
+In computer science, this is an example of a recursive algorithm. All that means is the way you build a decision tree at the root is by building other smaller decision trees in the left and the right sub-branches. Recursion in computer science refers to writing code that calls itself.
+
+## 中文翻译
+
+### 知识点：递归算法
+
+**是什么？**
+递归算法是指函数调用自身来解决问题的方法。
+
+**决策树中的递归：**
+- 构建根节点 → 构建左子树 + 构建右子树
+- 每个子树又递归构建
+- 直到满足停止条件
+
+**为什么？**
+- 代码简洁
+- 自然表达树结构
+- 易于理解和实现
+
+## 英文原文
+
+The way this comes up in building a decision tree is you build the overall decision tree by building smaller sub-decision trees and then putting them all together. That's why if you look at software implementations of decision trees, you'll see sometimes references to a recursive algorithm. But if you don't feel like you've fully understood this concept of recursive algorithms, don't worry about it. You still be able to fully complete this week's assignments, as well as use libraries to get decision trees to work for yourself.
+
+## 中文翻译
+
+### 知识点：实际应用
+
+**重要提示：**
+- 理解递归有助于深入理解决策树
+- 但不影响使用现成库
+- 开源库已实现好算法
+
+**为什么？**
+- 算法细节已封装
+- 只需调用API
+- 专注于应用
+
+## 英文原文
+
+By the way, you may be wondering how to choose the maximum depth parameter. There are many different possible choices, but some of the open-source libraries will have good default choices that you can use. One intuition is, the larger the maximum depth, the bigger the decision tree you're willing to build. This is a bit like fitting a higher degree polynomial or training a larger neural network. It lets the decision tree learn a more complex model, but it also increases the risk of overfitting if this fitting a very complex function to your data.
+
+## 中文翻译
+
+### 知识点：最大深度参数
+
+**是什么？**
+最大深度限制决策树的最大层数。
+
+**选择原则：**
+- 深度大 → 模型复杂 → 可能过拟合
+- 深度小 → 模型简单 → 可能欠拟合
+
+**类比：**
+- 高阶多项式拟合
+- 大型神经网络
+
+**追问：如何选择合适的深度？**
+- 交叉验证
+- 开源库默认值
+- 经验法则
+
+## 英文原文
+
+In theory, you could use cross-validation to pick parameters like the maximum depth, where you try out different values of the maximum depth and pick what works best on the cross-validation set. Although in practice, the open-source libraries have even somewhat better ways to choose this parameter for you.
+
+## 中文翻译
+
+### 知识点：参数选择方法
+
+**交叉验证：**
+1. 尝试不同深度值
+2. 在验证集上评估
+3. 选择表现最好的值
+
+**实践建议：**
+- 使用开源库默认值
+- 大多数情况下效果很好
+- 必要时微调
+
+## 英文原文
+
+Or another criteria that you can use to decide when to stop splitting is if the information gained from an additional slit is less than a certain threshold. If any feature is splint on, achieves only a small reduction in entropy or a very small information gain, then you might also decide to not bother. Finally, you can also decide to start splitting when the number of examples in the node is below a certain threshold.
+
+## 中文翻译
+
+### 知识点：其他停止条件
+
+**信息增益阈值：**
+- 如果分裂带来的信息增益太小
+- 不值得继续分裂
+
+**最小样本数阈值：**
+- 如果节点样本数太少
+- 停止分裂
+
+**为什么？**
+- 防止过拟合
+- 简化模型
+- 提高效率
+
+## 英文原文
+
+That's the process of building a decision tree. Now that you've learned the decision tree, if you want to make a prediction, you can then follow the procedure that you saw in the very first video of this week, where you take a new example, say a test example, and started a route and keep on following the decisions down until you get to leaf note, which then makes the prediction.
+
+## 中文翻译
+
+### 知识点：使用决策树预测
+
+**预测过程：**
+1. 从根节点开始
+2. 根据特征值选择分支
+3. 递归向下直到叶节点
+4. 叶节点给出预测
+
+**为什么？**
+- 每个节点是一个决策
+- 路径代表一系列决策
+- 叶节点是最终结论
+
+## 英文原文
+
+Now that you know the basic decision tree learning algorithm, in the next few videos, I'd like to go into some further refinements of this algorithm. So far we've only used features to take on two possible values. But sometimes you have a feature that takes on categorical or discrete values, but maybe more than two values. Let's take a look in the next video at how to handle that case.
+
+## 中文翻译
+
+### 知识点：下一步学习
+
+**已学内容：**
+- 决策树基本算法
+- 信息增益
+- 停止条件
+- 递归构建
+
+**待学习内容：**
+- 多值分类特征
+- 连续值特征
+- 决策树集成
+
+**为什么？**
+- 实际数据更复杂
+- 需要更多技术处理
+- 使算法更通用

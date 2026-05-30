@@ -1,0 +1,138 @@
+So what is machine learning? In this video, you'll learn
+那么什么是机器学习？在这个视频中，你将学习
+the definition of what it is and also get a sense of when
+它的定义，并了解何时
+you might want to apply it. Let's take a look together. Here's a definition of what is
+你可能想要应用它。让我们一起来看看。这是
+machine learning that is attributed to Arthur Samuel. He defined machine learning as the field
+归功于 Arthur Samuel 的机器学习定义。他将机器学习定义为
+of study that gives computers the ability to learn without being
+赋予计算机在没有被
+explicitly programmed. Samuel's claim to fame was
+明确编程的情况下学习能力的研究领域。Samuel 的成名之处在于
+that back in the 1950s, he wrote the checkers playing program. And the amazing thing about this
+早在 1950 年代，他编写了跳棋程序。这个程序令人惊奇的地方在于
+program was that Arthur Samuel himself wasn't a very good checkers player. What he did was he had programmed
+Arthur Samuel 本人并不是一个很好的跳棋玩家。他所做的是他让
+the computer to play maybe tens of thousands of games against itself
+计算机与自己对弈可能数万局
+and by watching what sorts of board positions tended to lead to wins and
+通过观察什么样的棋盘位置往往导致胜利
+what positions tended to lead to losses. The checkers playing program learned over
+以及什么样的位置往往导致失败。跳棋程序随着时间的推移学习了
+time what a good or bad board positions. By trying to get to good and
+什么是好的或坏的棋盘位置。通过努力达到好的
+avoid bad positions, his program learned to get better and
+避免坏的位置，他的程序学会了变得更好，
+better at playing checkers. Because the computer had the patience to
+在跳棋方面越来越强。因为计算机有耐心
+play tens of thousands of games against itself, it was able to get so
+与自己下数万局棋，它能够获得
+much checkers playing experience that eventually it became a better checkers
+如此多的跳棋经验，最终它成为了比
+player than Arthur Samuel himself. Now, throughout these videos,
+Arthur Samuel 本人更好的跳棋玩家。现在，在这些视频中，
+besides me trying to talk about stuff, I occasionally ask you a question to help
+除了我试图谈论内容之外，我偶尔会问你一个问题来帮助
+make sure you understand the content. Here's one about what happens if
+确保你理解内容。这里有一个关于如果
+the computer had played far fewer games. Please take a look and pick whichever
+计算机玩的局数少得多会发生什么的问题。请看一看并选择
+you think is a better answer. Thanks for looking at the quiz. And so if you have selected this answer,
+你认为更好的答案。感谢查看测验。如果你选择了这个答案，
+would have made it worse, then you got it right. In general,
+表现会更差，那么你答对了。一般来说，
+the more opportunities you give a learning algorithm to learn,
+你给学习算法学习的机会越多，
+the better it will perform. If you didn't select the correct answer
+它的表现就越好。如果你第一次没有选择正确答案
+the first time, that's totally okay too. The point of these quiz questions isn't
+，那也完全没问题。这些测验问题的目的不是
+to see if you can get them all correct on the first try, these questions are here just to help you
+看你是否能在第一次尝试时全部答对，这些问题只是为了帮助你
+practice the concept you're learning. Arthur Samuel's definition
+练习你正在学习的概念。Arthur Samuel 的定义
+was a rather informal one, but in the next two videos,
+是一个相当非正式的定义，但在接下来的两个视频中，
+we'll dive deeper together into one of the major types of
+我们将一起深入研究
+machine learning algorithms. In this class, you learn about many
+机器学习算法的主要类型之一。在本课程中，你将学习许多
+different learning algorithms. The two main types of machine
+不同的学习算法。机器学习的两种主要
+learning are supervised learning and unsupervised learning. We'll define what these terms mean
+类型是监督学习和无监督学习。我们将在接下来的几个视频中定义这些术语的含义
+more in the next couple of videos. Of these two, supervised learning
+。在这两者中，监督学习
+is the type of machine learning that is used most in many
+是许多实际应用中最常用的
+real world applications, and that has seen the most rapid
+机器学习类型，并且已经看到了最快速的
+advancement and innovation. In this specialization which has three
+进步和创新。在这个有三门课程的专项课程中
+causes until though, the first and second causes will focus
+，第一和第二门课程将专注于
+on supervised learning and the third will focus on
+监督学习，第三门将专注于
+unsupervised learning. You might have also heard
+无监督学习。你可能也听说过
+of reinforcement learning. This is another type of machine learning
+强化学习。这是另一种类型的机器学习
+algorithm did not talk about briefly, but by far the two most used types of learning
+算法，我们不会详细讨论，但到目前为止最常用的两种学习
+albums today are supervised learning and unsupervised learning. That's why we'll spend most of
+算法类型是监督学习和无监督学习。这就是为什么我们将花费
+this class talking about them. The other thing we're going to spend a lot
+这门课程的大部分时间来讨论它们。我们在这门专项课程中还要花很多
+of time on in this specialization is practical advice for
+时间的另一件事是应用
+applying learning algorithms. This is something I feel
+学习算法的实用建议。这是我
+pretty strongly about. Teaching about learning algorithms is
+非常重视的事情。教授学习算法就像
+like giving someone a set of tools. And equally important or
+给某人一套工具。同样重要或
+even more important than making sure you have great tools is making sure
+甚至比确保你拥有好工具更重要的是确保
+you know how to apply them. Because what good is it if someone
+你知道如何应用它们。因为如果有人
+were to give you a steelyard hammer or a steelyard hand drill and say good luck,
+给你一把钢锤或钢手钻并说祝你好运，
+now you have all the tools you need to build a three story house,
+现在你有了建造三层楼房所需的所有工具，
+doesn't really work like that. And so too in machine learning, making sure you have the tools
+这真的不是那样工作的。在机器学习中也是如此，确保你拥有工具
+is really important. And so as making sure that you
+真的很重要。同样重要的是确保你
+know how to apply the tools of machine learning effectively. So that's what you get in this class,
+知道如何有效地应用机器学习工具。这就是你在这门课程中获得的，
+the tools as well as the skills and applying them effectively. I regularly visit with friends and
+工具以及有效应用它们的技能。我定期与一些顶级科技公司的朋友和
+teams in some of the top tech companies. And even today, I see experienced
+团队交流。即使在今天，我看到有经验的
+machine learning teams apply machine learning algorithms to some problems and sometimes they've been going at it for
+机器学习团队将机器学习算法应用于某些问题，有时他们已经
+six months without much success. And when I look at what they're doing, I
+进行了六个月而没有取得太大成功。当我看他们在做什么时，我
+sometimes feel like I could have told them six months ago that the current approach
+有时觉得我可以在六个月前告诉他们当前的方法
+won't work and there's a different way of using these tools that will give
+行不通，有一种不同的使用这些工具的方法可以
+them a much better chance of success. So in this class, one of the relatively
+给他们更大的成功机会。所以在这门课程中，你将学到的相对
+unique things you learn is you learn a lot about the best practices for
+独特的事情之一是你将学到很多关于如何实际开发实用的
+how to actually develop a practical, valuable machine learning system. This way, you're less likely to end up in
+有价值的机器学习系统的最佳实践。这样，你就不太可能最终
+one of those teams that end up losing six months going in the wrong direction. In this class, you gain a sense of how the
+成为那些最终浪费六个月走向错误方向的团队之一。在这门课程中，你将了解
+most skilled machine learning engineers build systems, and I hope you finish this
+最熟练的机器学习工程师如何构建系统，我希望你完成这门
+class as one of those very rare people in today's world that know how to design and
+课程，成为当今世界上那些非常罕见的知道如何设计和
+build serious machine learning systems. So that's machine learning. In the next video, let's look more deeply
+构建严肃机器学习系统的人之一。这就是机器学习。在下一个视频中，让我们更深入地
+at what is supervised learning and also what is unsupervised learning. In addition, you learn when you might
+看看什么是监督学习以及什么是无监督学习。此外，你将学习何时可能
+want to use each of them, supervised and unsupervised learning. I'll see you in the next video.
+想要使用它们中的每一个，监督学习和无监督学习。下个视频见。

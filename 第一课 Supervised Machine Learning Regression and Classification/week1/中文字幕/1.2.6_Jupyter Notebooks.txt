@@ -1,0 +1,142 @@
+From the videos, you've seen
+从视频中，你看到了
+supervised learning and unsupervised learning and
+监督学习和无监督学习以及
+also examples of both. For you to more deeply
+两者的例子。为了让你更深入地
+understand these concepts, I'll like to invite you
+理解这些概念，我想邀请你
+in this class to see, learn and maybe
+在这门课程中观看、学习，也许稍后
+later write codes yourself to implement
+自己编写代码来实现
+these concepts. The most widely used tool
+这些概念。当今机器学习和数据科学从业者使用最广泛的工具
+by machine learning and data science practitioners
+是 Jupyter Notebook。
+today is the Jupyter Notebook. This is the default
+这是许多我们用来编码、实验和尝试事物的默认
+environments that a lot of us use to code up and experiment
+环境。在这门课程中，就在你的网络浏览器中，
+and try things out. In this class, right here
+你将使用 Jupyter Notebook 环境亲自
+in your web browser, you build a user Jupyter
+测试其中一些
+Notebook environment to test out some of these
+想法。
+ideas for yourself as well. This is not some made up
+这不是一些虚构的
+simplified environment, this is the exact
+简化环境，这是完全相同的环境，完全相同的工具，
+same environments, the exact same tool,
+即 Jupyter Notebook，许多大型公司现在正在使用的工具。
+the Jupyter Notebook that developers are using in many large countries right now. One type of lab that
+你在这门课程中看到的一种类型的实验是可选实验，
+you see throughout this class are optional labs, which are ones you can
+你可以逐行打开和运行，通常不需要
+open and run one line at a time with usually no need
+自己编写任何代码。
+to write any code yourself. Optional labs are
+可选实验被设计得非常简单，我可以保证你会在每一个实验中获得满分，
+designed to be very easy and I can guarantee you
+will get full marks, every single one of them
+因为根本没有分数。
+because there are no marks. All you need to do is open it up and just run the
+你需要做的就是打开它，只需运行
+code we've provided. By reading through and running the code in the optional labs, you see how machine
+我们提供的代码。通过阅读和运行可选实验中的代码，你将看到机器
+learning code runs. You should complete
+学习代码如何运行。你应该相对快速地完成
+them relatively quickly just by running it one line at a time
+它们，只需从上到下逐行运行。
+from top to bottom. Optional labs are
+可选实验完全是可选的，所以如果你不想，你根本不必做它们，
+completely optional so you don't have to do them at all if you
+但我希望你看一看，因为运行它们会让你有更深入的感觉，给你更多
+don't want to, but I hope you will take a look because running through them will give you a deeper feel, give you a little
+关于机器学习算法、机器学习代码实际是什么样子的
+bit more experience with what machine
+经验。
+learning algorithms, what machine learning
+code actually looks like. Starting next week,
+从下周开始，
+there'll also be some practice labs
+也会有一些练习实验，
+which would give you an opportunity to write
+这将给你机会自己编写
+some of that code yourself but we'll get
+其中一些代码，但我们
+to that next week. Don't worry about it for now and I hope you
+下周再讨论。现在不用担心，我希望你
+just go through the next optional lab and get through the rest of the
+只是通过下一个可选实验，完成本周剩余的
+content for this week. Let's take a look at an
+内容。让我们看一个
+example of a notebook. Here's what you see when you go to the first optional lab. Feel free to scroll up and
+笔记本示例。这是你进入第一个可选实验时看到的。随意上下滚动浏览，
+down and browse and mouseover the different menus and take a look at the different
+鼠标悬停在不同的菜单上，看看这里的不同
+options here. You might notice that there are two types of these blocks, also called cells in the notebook and there
+选项。你可能会注意到这些块有两种类型，也称为笔记本中的单元格，有
+are two types of cells. One is what's called
+两种类型的单元格。一种叫做
+a Markdown cell, which means a bunch of tax. Here you can actually
+Markdown 单元格，意味着一堆文本。在这里你实际上可以
+edit the text if you don't like the
+编辑文本，如果你不喜欢
+text that we wrote, but this is text that
+我们写的文本，但这是描述代码的
+describes the code. Then there's a
+文本。然后有第二种类型的块或单元格，看起来像这样，
+second type of block or cell which looks like this, which has a code cell. Here, we've already
+它有一个代码单元格。在这里，我们已经
+provided the code and if you want to
+提供了代码，如果你想
+run this code cell, hitting Shift Enter will run the code in this code
+运行这个代码单元格，按 Shift Enter 将运行这个代码单元格中的代码，
+cell, and by the way, if you click on a markdown cell, so this showing all
+顺便说一句，如果你点击一个 markdown 单元格，所以这显示所有
+this formatting, go ahead and hit Shift
+这些格式，继续按键盘上的 Shift
+Enter on your keyboard as well and that will also convert back to this nicely
+Enter，那也将转换回这个漂亮的
+formatted text. This optional lab shows
+格式化文本。这个可选实验展示了一些常见的 Python 代码，
+some common Python code, so you can go ahead and run this afterwards in your
+所以你可以继续在你自己的 Jupyter notebook 中
+own Jupyter notebook. When you jump into this
+运行这个。当你自己进入这个
+notebook yourself, what I'd like you
+笔记本时，我希望你
+to do is select the cells and hit Shift Enter. Read through the code,
+做的是选择单元格并按 Shift Enter。阅读代码，
+see if it makes sense, try to make a prediction
+看看是否有意义，尝试预测
+about what you think this code
+你认为这段代码
+would do and then hit Shift Enter and then see what the
+会做什么，然后按 Shift Enter，然后看看代码实际上
+code actually does, and if you like it, feel free to go in
+做了什么，如果你喜欢，随意进入
+and edit the code, change the code, and then
+并编辑代码，更改代码，然后
+run it and see what happens. If you haven't played in the Jupyter Notebook
+运行它，看看会发生什么。如果你还没有在 Jupyter Notebook 环境中玩过，
+environment for, I hope you become
+我希望你会变得更加
+more familiar with Python in a Jupyter Notebook. I spend a lot of hours
+熟悉 Python 和 Jupyter Notebook。我花了很多时间
+playing around in Jupyter notebooks and so I hope you have fun with them too. After that, I look
+在 Jupyter notebook 中玩耍，所以我希望你也能从中获得乐趣。之后，我期待
+forward to seeing you in the next video
+在下一个视频中见到你，
+where we'll take the supervised learning
+我们将采用监督学习
+problem as start to flesh out our first supervised
+问题并开始充实我们的第一个监督
+learning algorithm. I hope that will
+学习算法。我希望那对
+be fun to you and look forward to
+你来说会很有趣，期待
+seeing you there.
+在那里见到你。

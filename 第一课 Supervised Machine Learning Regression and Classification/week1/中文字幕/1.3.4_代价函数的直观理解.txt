@@ -1,0 +1,231 @@
+We're seeing the
+我们正在看代价函数的
+mathematical definition of the cost function. Now, let's build some intuition about what the cost
+数学定义。现在，让我们建立一些关于代价函数真正在做什么的
+function is really doing. In this video, we'll walk
+直觉。在这个视频中，我们将通过一个例子来看看如何使用代价函数来找到模型的最佳参数。
+through one example to see how the cost function can be used to find the best parameters
+for your model. I know this video's little
+我知道这个视频比其他视频长一点，
+bit longer than the others, but bear with me, I
+但请耐心听我说，我认为这
+think it'll be worth it. To recap, here's what we've seen about the cost
+是值得的。回顾一下，到目前为止我们看到的关于代价函数的
+function so far. You want to fit a straight
+内容。你想拟合一条直线到训练数据，
+line to the training data, so you have this model, fw, b of x is w times x, plus b. Here, the model's
+所以你有这个模型，fw, b of x 是 w 乘以 x 加 b。这里，模型的参数是 w 和 b。
+parameters are w, and b. Now, depending on the values
+现在，根据为这些参数选择的值，
+chosen for these parameters, you get different
+你会得到不同的
+straight lines like this. You want to find values for w, and b, so that the straight line fits
+像这样的直线。你想找到 w 和 b 的值，以便直线很好地拟合
+the training data well. To measure how well
+训练数据。为了衡量 w 和 b 的选择
+a choice of w, and b fits the training data, you have a cost function J. What the cost
+拟合训练数据的程度，你有一个代价函数 J。代价函数 J 做的是，它测量模型预测与 y 的实际真实值之间的差异。
+function J does is, it measures the difference between the model's predictions, and the actual
+true values for y. What you see later, is that linear regression would try to find values for w, and b, then make a J of w
+你稍后会看到，线性回归将试图找到 w 和 b 的值，然后使 J of w
+be as small as possible. In math, we write it like this. We want to minimize, J as a function of w, and b. Now, in order for us to better visualize the
+尽可能小。在数学上，我们这样写。我们想要最小化 J 作为 w 和 b 的函数。现在，为了让我们更好地可视化
+cost function J, this work of a
+代价函数 J，这是线性回归模型的一个
+simplified version of the linear regression model. We're going to use
+简化版本。我们将使用模型 fw of x，
+the model fw of x, is w times x. You can think of this as taking the original model on the left, and getting rid of
+是 w 乘以 x。你可以把这看作是取左边的原始模型，去掉
+the parameter b, or setting the
+参数 b，或将
+parameter b equal to 0. It just goes away
+参数 b 设置为等于 0。它只是从方程中消失了，
+from the equation, so f is now just w times x. You now have just
+所以 f 现在只是 w 乘以 x。你现在只有一个参数 w，
+one parameter w, and your cost function J, looks similar to
+你的代价函数 J 看起来与
+what it was before. Taking the difference, and squaring it, except now, f is
+之前的类似。取差异并平方，只是现在 f
+equal to w times xi, and J is now a function of just w. The goal becomes a little
+等于 w 乘以 xi，J 现在只是 w 的函数。目标也变得有点
+bit different as well, because you have just
+不同，因为你只有一个参数 w，而不是 w 和 b。有了这个简化模型，目标是找到
+one parameter, w, not w and b. With this simplified model, the goal is to find
+使 J of w 最小化的 w 的值。
+the value for w, that minimizes J of w.
+To see this visually, what this means is
+为了直观地看到这一点，这意味着
+that if b is set to 0, then f defines a line
+如果 b 被设置为 0，那么 f 定义了一条看起来像这样的直线。
+that looks like this. You see that the line passes
+你看到直线在这里通过原点，
+through the origin here, because when x is 0, f of x is 0 too. Now, using this
+因为当 x 是 0 时，f of x 也是 0。现在，使用这个简化模型，让我们看看当你为参数 w 选择不同的值时，代价函数如何变化。
+simplified model, let's see how the cost
+function changes as you choose different values for the
+parameter w. In particular, let's look at graphs
+特别是，让我们看看模型 f of x 和代价函数 J 的图表。
+of the model f of x, and the cost function J. I'm going to plot
+我将并排绘制这些，
+these side-by-side, and you'll be able to see
+你将能够看到
+how the two are related. First, notice that
+两者是如何相关的。首先，注意
+for f subscript w, when the parameter w is fixed, that is, is always
+对于 f 下标 w，当参数 w 被固定时，即它总是
+a constant value, then fw is only a function of x, which means that the
+一个常数值时，fw 只是 x 的函数，这意味着 y 的估计值取决于输入 x 的值。
+estimated value of y depends on the value of the input x. In contrast, looking
+相比之下，看
+to the right, the cost function J, is a function of w, where w controls the slope
+右边，代价函数 J 是 w 的函数，其中 w 控制 f w 定义的直线的斜率。
+of the line defined by f w. The cost defined by J, depends on a parameter, in this case, the parameter
+J 定义的代价取决于一个参数，在这种情况下，参数是
+w. Let's go ahead, and plot these functions, fw of x, and J of w side-by-side so you can
+w。让我们继续并排绘制这些函数 fw of x 和 J of w，这样你就可以
+see how they are related. We'll start with the model, that is the function
+看到它们是如何相关的。我们将从模型开始，即左边的函数
+fw of x on the left. Here are the input feature x
+fw of x。这里输入特征 x
+is on the horizontal axis, and the output value y
+在横轴上，输出值 y
+is on the vertical axis. Here's the plots of three
+在纵轴上。这里是代表训练集的三个点的图，位置在 1, 1, 2, 2 和 3,3。
+points representing the training set at positions 1, 1, 2, 2, and 3,3. Let's pick a value
+让我们为 w 选择一个值。
+for w. Say w is 1. For this choice of w, the function fw, they'll say this straight
+假设 w 是 1。对于这个 w 的选择，函数 fw 将显示这条斜率为 1 的直线。
+line with a slope of 1. Now, what you can do
+现在，你可以做的
+next is calculate the cost J when w equals 1. You may recall that
+下一件事是计算当 w 等于 1 时的代价 J。你可能记得
+the cost function is defined as follows, is the squared error
+代价函数定义如下，它是平方误差代价函数。
+cost function. If you substitute fw(X^i)
+如果你用 w 乘以 X^i 替换 fw(X^i)，
+with w times X^i, the cost function
+代价函数
+looks like this. Where this expression is
+看起来像这样。其中这个表达式现在是 w 乘以 X^i 减去 Y^i。
+now w times X^i minus Y^i. For this value of w, it turns out that the error term inside the cost function, this w times X^i minus Y^i is equal to 0 for each
+对于这个 w 的值，事实证明代价函数内的误差项，这个 w 乘以 X^i 减去 Y^i 对于三个数据点中的每一个都等于 0。
+of the three data points. Because for this data-set, when x is 1, then y is 1. When w is also 1, then f(x) equals 1, so f(x) equals y for this
+因为对于这个数据集，当 x 是 1 时，y 是 1。当 w 也是 1 时，f(x) 等于 1，所以对于这个第一个训练示例，f(x) 等于 y，
+first training example, and the difference is 0. Plugging this into
+差异是 0。将此代入
+the cost function J, you get 0 squared. Similarly, when x is 2, then y is 2, and f(x) is also 2. Again, f(x) equals y, for the second training example. In the cost function, the squared error for the second example
+代价函数 J，你得到 0 的平方。同样，当 x 是 2 时，y 是 2，f(x) 也是 2。同样，对于第二个训练示例，f(x) 等于 y。在代价函数中，第二个示例的平方误差
+is also 0 squared. Finally, when x is 3, then y is 3 and f(3) is also 3. In a cost function the third squared error
+也是 0 的平方。最后，当 x 是 3 时，y 是 3，f(3) 也是 3。在代价函数中，第三个平方误差
+term is also 0 squared. For all three examples
+项也是 0 的平方。对于这个训练集中的所有三个示例，
+in this training set, f(X^i) equals Y^i for
+每个训练示例 i 的 f(X^i) 等于 Y^i，
+each training example i, so f(X^i) minus Y^i is 0. For this particular data-set, when w is 1, then the cost J is equal to 0. Now, what you can do on the right is plot
+所以 f(X^i) 减去 Y^i 是 0。对于这个特定的数据集，当 w 是 1 时，代价 J 等于 0。现在，你可以在右边做的是绘制
+the cost function J. Notice that because
+代价函数 J。注意，因为
+the cost function is a function of
+代价函数是参数 w 的函数，
+the parameter w, the horizontal axis is
+横轴现在标记为 w 而不是 x，
+now labeled w and not x, and the vertical axis
+纵轴现在标记为 J 而不是 y。
+is now J and not y. You have J(1) equals to 0. In other words, when w equals 1, J(w) is 0, so let me go ahead
+你有 J(1) 等于 0。换句话说，当 w 等于 1 时，J(w) 是 0，所以让我继续
+and plot that. Now, let's look at how
+绘制它。现在，让我们看看
+F and J change for different values of w. W can
+对于不同的 w 值，F 和 J 如何变化。W 可以
+take on a range of values, so w can take on
+取一系列值，所以 w 可以取
+negative values, w can be 0, and it can take
+负值，w 可以是 0，它也可以取
+on positive values too. What if w is equal
+正值。如果 w 等于
+to 0.5 instead of 1, what would these
+0.5 而不是 1，这些
+graphs look like then? Let's go ahead and plot that. Let's set w to be equal to 0.5, and in this case, the function f(x)
+图表会是什么样子？让我们继续绘制它。让我们将 w 设置为等于 0.5，在这种情况下，函数 f(x)
+now looks like this, is a line with a
+现在看起来像这样，是一条斜率等于 0.5 的直线。
+slope equal to 0.5. Let's also compute the cost J, when w is 0.5. Recall that the cost
+让我们也计算当 w 是 0.5 时的代价 J。回想一下，代价函数正在测量估计值，即 y hat I，即 F(X^i)，与真实值，即每个示例 i 的 Y^i 之间的平方误差或差异。
+function is measuring the squared error or difference between
+the estimator value, that is y hat I, which is F(X^i), and the true value, that is Y^i for each example
+i. Visually you can see that the error or difference
+在视觉上，你可以看到误差或差异等于当 x 等于 1 时这条垂直线的高度。
+is equal to the height of this vertical line here
+when x is equal to 1. Because this lower line is the gap between the actual value of y and the value that
+因为这条较低的线是 y 的实际值与函数 f 预测的值之间的差距，
+the function f predicted, which is a bit
+后者在更下面一点。
+further down here. For this first example, when x is 1, f(x) is 0.5. The squared error on
+对于第一个示例，当 x 是 1 时，f(x) 是 0.5。第一个示例上的平方误差是 0.5 减去 1 的平方。
+the first example is 0.5 minus 1 squared. Remember the cost function, we'll sum over all the training examples in
+记住代价函数，我们将对训练集中的所有训练示例求和。
+the training set. Let's go on to the
+让我们继续第二个训练示例。
+second training example. When x is 2, the model is predicting f(x) is 1 and the actual
+当 x 是 2 时，模型预测 f(x) 是 1，y 的实际
+value of y is 2. The error for the second
+值是 2。第二个示例的误差等于这里这个小线段的高度，
+example is equal to the height of this little
+line segment here, and the squared error is the square of the length
+平方误差是这个线段长度的平方，
+of this line segment, so you get 1 minus 2 squared. Let's do the third example. Repeating this process,
+所以你得到 1 减去 2 的平方。让我们做第三个示例。重复这个过程，
+the error here, also shown by this line segment, is 1.5 minus 3 squared. Next, we sum up all
+这里的误差，也由这个线段显示，是 1.5 减去 3 的平方。接下来，我们将所有
+of these terms, which turns out to
+这些项相加，结果是
+be equal to 3.5. Then we multiply this
+等于 3.5。然后我们将这个项乘以 1 除以 2m，其中 m 是训练示例的数量。
+term by 1 over 2m, where m is the number
+of training examples. Since there are three
+由于有三个训练示例，m 等于 3，所以这等于 1 除以 2 乘以 3，其中这里的 m 是 3。
+training examples m equals 3, so this is equal to
+1 over 2 times 3, where this m here is 3. If we work out the math, this turns out to be
+如果我们计算数学，这结果是
+3.5 divided by 6. The cost J is about 0.58. Let's go ahead and plot that
+3.5 除以 6。代价 J 大约是 0.58。让我们继续在右边绘制它。
+over there on the right. Now, let's try one
+现在，让我们再尝试一个 w 的值。
+more value for w. How about if w equals 0? What do the graphs for f and J look like when w is equal to 0? It turns out that
+如果 w 等于 0，f 和 J 的图表会是什么样子？事实证明
+if w is equal to 0, then f of x is just this horizontal line that
+如果 w 等于 0，那么 f of x 就是这条正好在 x 轴上的水平线。
+is exactly on the x-axis. The error for each example is a line that goes
+每个示例的误差是从每个点向下延伸到代表 f of x 等于 0 的水平线的线。
+from each point down to the horizontal line that
+represents f of x equals 0. The cost J when w equals 0 is 1 over 2m
+当 w 等于 0 时的代价 J 是 1 除以 2m 乘以 1 的平方加 2 的平方加 3 的平方，
+times the quantity, 1^2 plus 2^2 plus 3^2, and that's equal to
+等于 1 除以 6 乘以 14，
+1 over 6 times 14, which is about 2.33. Let's plot this point
+大约是 2.33。让我们在这里绘制 w 是 0 且 J of 0 是 2.33 的这个点。
+where w is 0 and J of 0 is 2.33 over here. You can keep doing this
+你可以继续为其他 w 值这样做。
+for other values of w. Since w can be any number, it can also be a negative value. If w is negative 0.5, then the line f is a
+由于 w 可以是任何数字，它也可以是负值。如果 w 是负 0.5，那么线 f 是一条像这样向下倾斜的线。
+downward-sloping line like this. It turns out that
+事实证明
+when w is negative 0.5 then you end up with
+当 w 是负 0.5 时，你会得到一个更高的代价，大约 5.25，这是
+an even higher cost, around 5.25, which is
+这里的这个点。
+this point up here. You can continue computing
+你可以继续为不同的 w 值计算代价函数，
+the cost function for different values of w and
+so on and plot these. It turns out that by
+并绘制这些。事实证明，通过计算一系列值，
+computing a range of values, you can slowly trace out
+你可以慢慢描绘出代价函数 J 的样子，这就是 J。
+what the cost function J looks like and that's what J is. To recap, each value of parameter w corresponds to
+回顾一下，参数 w 的每个值对应于左边图表上不同的直线拟合
+different straight line fit, f of x, on the
+f of x。
+graph to the left. For the given training set, that choice for a value
+对于给定的训练集，w 值的选择对应于右边图表上的一个单点，
+of w corresponds to a single point on the graph on the right
+因为对于每个 w 值，你可以计算代价 J of w。例如，当 w 等于 1 时，这对应于这条穿过数据的直线拟合，它也对应于 J 图表上的这个点，其中 w 等于 1，代价 J of 1 等于 0。而当 w 等于 0.5 时，这给你这条斜率较小的线。这条线与训练集结合对应于代价函数图表上 w 等于 0.5 处的这个点。对于 w 的每个值，你会得到一条不同的线及其对应的代价 J of w，你可以使用这些点描绘出右边的这个图。鉴于此，你如何选择导致函数 f 很好地拟合数据的 w 值？好吧，正如你可以想象的，选择使 J of w 尽可能小的 w 值似乎是一个好选择。J 是测量平方误差有多大的代价函数，所以选择使这些平方误差最小化的 w，使它们尽可能小，将给我们一个好的模型。在这个例子中，如果你选择导致 J of w 的最小可能值的 w 值，你最终会选择 w 等于 1。正如你所看到的，这实际上是一个相当好的选择。这导致了一条非常拟合训练数据的直线。这就是在线性回归中你如何使用代价函数找到使 J 最小化的 w 值。在更一般的情况下，我们有参数 w 和 b 而不仅仅是 w，你找到使 J 最小化的 w 和 b 的值。总结一下，你看到了 f 和 J 的图表，并通过例子了解了两者是如何相关的。当你改变 w 或改变 w 和 b 时，你会得到不同的直线，当那条直线穿过数据时，代价 J 很小。线性回归的目标是找到导致代价函数 J 的最小可能值的参数 w 或 w 和 b。现在在这个视频中，我们通过一个只使用 w 的简化问题的例子。在下一个视频中，让我们可视化使用 w 和 b 的完整版线性回归的代价函数是什么样子的。你将看到一些很酷的 3D 图。让我们去下一个视频。

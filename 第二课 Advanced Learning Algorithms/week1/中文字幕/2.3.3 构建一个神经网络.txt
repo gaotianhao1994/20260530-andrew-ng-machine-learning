@@ -1,0 +1,102 @@
+So you've seen a bunch of tensor flow code
+by now learned about how to build a layer in tensor flow, how to do forward prop
+through a single layer in tensor flow. And also learned about
+data intensive flow. Let's put it all together and talk about how to build a neural
+network intensive loads. This is also the last video
+on tensor flow for this week. And in this video you also learn about
+a different way of building a neural network, that will be even a little bit
+simpler than what you've seen so far. So let's dive in what
+you saw previously was. If you want to do for prop,
+you initialize the data X create layer one then compute a one,
+then create layer two and compute a two. So this was an explicit way
+of carrying out forward problem one layer of
+computation at the time. It turns out that tensor
+flow has a different way of implementing forward
+prop as well as learning. Let me show you a different way of
+building a neural network intensive globe, which is that same as before you're going
+to create layer one and create layer two. But now instead of you manually taking
+the data and passing it to layer one and then taking the activations from
+layer one and possibly layer two. We can instead tell tensor flow that
+we would like it to take layer one and layer two and string them together
+to form a neural network. That's what the sequential function
+intensive flow does which is it says, the intensive flow please
+create a neural network for me by sequentially string together
+these two layers that I just created. It turns out that with
+the sequential framework tensor flow can do a lot of work for you. Let's say you have a training
+set like this on the left. This is for the coffee example. You can then take the training
+data as inputs X and put them into a NP array. This here is a four by two matrix and
+the target labels. Y can then be written as follows. And this is just a four dimensional array. Y this set of targets can then
+be stored as a one T array like this 1001 corresponding
+to four train examples. And it turns out that given the data,
+X and Y stored in this matrix X and
+this array, Y. If you want to train this neural network,
+all you need to do is call to functions you need to call model
+dot compile with some parameters. We'll talk more about this next week,
+so don't worry about it for now. And then you need to
+call model dot fit X Y, which tells tensor flow to
+take this neural network that are created by sequentially
+string together layers one and two, and to train it on the data, X and Y. But we'll learn how but we'll learn the
+details of how to do this next week and then finally how do you do
+influence on this neural network? How do you do forward prop if you
+have a new example, say X new, which is NP array with these two
+features than to carry out forward prop instead of having to do it
+one layer at a time yourself, you just have to call
+model predict on X new and this will output the corresponding
+value of a two for you given this input value of X. So model predicts carries out for
+propagation and carries an influence for you, using this new network that you
+compiled using the sequential function. Now I want to take these three
+lines of code on top and just simplify it a little bit further,
+which is when coding intensive flow. By convention we don't explicitly
+assign the two layers to two variables, layer one and layer two as follows. But by convention I would usually
+just write a code like this, when we say the model is a sequential
+model of a few layers strung together. Sequentially where the first layer one
+is a dense layer with three units and activation of sigmoid and
+the second layer, is a dense layer with one unit and
+again a sigmoid activation function. So if you look at others tensor flow code, you often see it look more like
+this rather than having an explicit assignment to these layer one and
+layer two variables. And so that's it. This is pretty much the code you
+need in order to train as well as to influence on a neural
+network intensive flow. Where again we'll talk more about
+the training bits of this two combined the compiler and
+the fit function next week. Let's redo this for
+the digit classification example as well. So previously we had X, in this input
+layer one is a layer a one equals. They want to apply to X and
+so on through layer two and layer three in order to
+try to classify a digit, with this new coding convention with
+using tensor flow sequential function, you can instead specify what
+are layer one, layer two, layer three and tell tensor flow
+to string the layers together for you into a new network and same as before. You can then store
+the data in the matrix and run the compile function and
+fit the model as follows. Again, more on this next week. Finally to do inference or to make
+predictions you can use model predict on X new and similar to what you saw before
+with the coffee classification network by convention, instead of assigning
+layer one, layer two, layer three, explicitly like this, we would more
+commonly just take these layers and put them directly into
+the sequential function. So you end up with this more compact
+code which just tell tensor flow, create a model for me that sequentially
+strings together these three layers and then the rest of the code
+works the same as before. So that's how you have built
+a neural network intensive flow. Now I know that when you're learning about
+these techniques, sometimes someone may ask you to implement these five lines of
+code and then you type five lines of code and then someone says congratulations
+with just five lines of code. You built this crazy complicated state of
+the art neural network and sometimes that makes you wonder, what exactly did I
+do with just these five lines of codes? One thing I want you to take away from
+the machine learning specialization is the ability to use cutting edge
+libraries like tensor flow to do your work efficiently. But I don't really want you to
+just call five lines of code and not really also know what the code is
+actually doing underneath the hood. So in the next video
+I'll let you go back and share with you how you can
+implement from scratch by yourself. For propagation in python, so that you
+can understand the whole thing for yourself in practice. Most machine learning engineers
+don't actually implement for a problem in python that often we just use
+libraries like tensor flow and python, but because I want you to understand how
+these algorithms work yourself so that if something goes wrong,
+you can think through for yourself, what you might need to change was
+likely to work was less likely to work. Let's also go through what it would
+take for you to implement for propagation from scratch because that way,
+even when you're calling a library and having it run efficiently and
+do great things in your application, I want you in the back of your mind to
+also have that deeper understanding of what your code is actually doing, so
+that let's go on to the next video.
+到目前为止，你已经看到了很多TensorFlow代码，学习了如何在TensorFlow中构建层，如何在TensorFlow中通过单层进行前向传播。还学习了TensorFlow中的数据。让我们把所有这些放在一起，讨论如何在TensorFlow中构建神经网络。这也是本周关于TensorFlow的最后一个视频。在这个视频中，你还将学习一种不同的构建神经网络的方法，这将比你到目前为止看到的更简单一些。让我们开始吧，你之前看到的是。如果你想进行前向传播，你初始化数据X，创建第一层，然后计算a1，然后创建第二层并计算a2。所以这是一种显式的方式，一次执行一层计算的前向传播。事实证明，TensorFlow有一种不同的实现前向传播和学习的方式。让我向你展示一种在TensorFlow中构建神经网络的不同方式，那就是和之前一样，你将创建第一层和创建第二层。但现在不是你手动获取数据并将其传递给第一层，然后从第一层获取激活并可能传递给第二层。我们可以告诉TensorFlow我们希望它取第一层和第二层并将它们串在一起形成神经网络。这就是TensorFlow中sequential函数所做的，它说，在TensorFlow中请通过顺序地将我刚刚创建的这两层串在一起为我创建一个神经网络。事实证明，使用sequential框架，TensorFlow可以为你做很多工作。假设你有一个像左边这样的训练集。这是咖啡示例。然后你可以将训练数据作为输入X并将它们放入NP数组。这是一个四乘二的矩阵和目标标签。Y可以写成如下。这只是一个四维数组。Y这组目标可以存储为像1001这样的数组，对应于四个训练示例。事实证明，给定存储在这个矩阵X和这个数组Y中的数据X和Y。如果你想训练这个神经网络，你需要做的就是调用两个函数，你需要调用model.compile带一些参数。我们下周会详细讨论这个，所以现在不用担心。然后你需要调用model.fit(X, Y)，它告诉TensorFlow取这个通过顺序地将第一层和第二层串在一起创建的神经网络，并在数据X和Y上训练它。但我们下周会学习如何做的细节，然后最后你如何在这个神经网络上进行推理？如果你有一个新示例，比如X new，它是带有这两个特征的NP数组，你如何进行前向传播，而不是必须自己一层一层地做，你只需要在X new上调用model predict，这将为你输出给定这个输入值X的相应a2值。所以model predict使用你使用sequential函数编译的这个新网络为你执行前向传播和推理。现在我想把顶部的这三行代码再简化一点，就是在TensorFlow中编码时。按照惯例，我们不显式地将这两层分配给两个变量，layer one和layer two如下。但按照惯例，我通常只会写这样的代码，当我们说模型是将几层串在一起的sequential模型。顺序地，其中第一层是一个有三个单元和Sigmoid激活的dense层，第二层是一个有一个单元和同样是Sigmoid激活函数的dense层。所以如果你看其他人的TensorFlow代码，你经常看到它看起来更像这样，而不是显式地分配给这些layer one和layer two变量。就是这样。这几乎就是你在TensorFlow中训练以及对神经网络进行推理所需的代码。我们下周会详细讨论训练部分，这两个组合的编译器和fit函数。让我们也为数字分类示例重做这个。所以之前我们有X，在这个输入中，layer one是一个层，a one等于。他们想要应用于X，以此类推通过第二层和第三层，以便尝试分类一个数字，使用这个新的编码约定，使用TensorFlow sequential函数，你可以改为指定什么是第一层、第二层、第三层，并告诉TensorFlow为你将这些层串在一起成为一个新网络，和之前一样。然后你可以将数据存储在矩阵中并运行compile函数并拟合模型如下。同样，下周会详细讨论。最后要进行推理或做出预测，你可以在X new上使用model predict，与之前看到的咖啡分类网络类似，按照惯例，不是像这样显式地分配layer one、layer two、layer three，我们更常见的是只取这些层并将它们直接放入sequential函数中。所以你最终得到这个更紧凑的代码，它只是告诉TensorFlow，为我创建一个顺序地将这三层串在一起的模型，然后其余代码的工作方式与之前相同。这就是你如何在TensorFlow中构建神经网络。现在我知道，当你学习这些技术时，有时有人可能会要求你实现这五行代码，然后你输入五行代码，然后有人说恭喜你只用五行代码。你构建了这个疯狂复杂的先进神经网络，有时这让你想知道，我到底用这五行代码做了什么？我希望你从机器学习专项课程中获得的一件事是能够使用像TensorFlow这样的尖端库来高效地完成你的工作。但我真的不希望你只是调用五行代码而不真正了解代码实际上在底层做了什么。所以在下一个视频中，我将让你回去并与你分享你如何自己从头开始实现。在Python中进行前向传播，这样你就可以自己理解整个事情。在实践中，大多数机器学习工程师实际上并不经常在Python中实现前向传播，我们只是使用像TensorFlow和Python这样的库，但因为我想让你自己理解这些算法是如何工作的，这样如果出了问题，你可以自己思考，你可能需要改变什么，什么可能有效，什么可能无效。让我们也来看看你需要从头开始实现前向传播需要做什么，因为那样，即使你在调用一个库并让它高效运行并在你的应用中做伟大的事情，我希望你在脑海深处也对你的代码实际上在做什么有更深入的理解，所以让我们进入下一个视频。

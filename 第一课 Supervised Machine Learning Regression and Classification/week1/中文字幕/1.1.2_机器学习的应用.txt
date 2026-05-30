@@ -1,0 +1,144 @@
+In this class, you learn about the state of the art and also practice implementing machine learning
+在这门课程中，你将学习最先进的技术，并亲自实践实现机器学习
+algorithms yourself. You learn about the most important machine
+算法。你将学习最重要的机器
+learning algorithms, some of which are exactly what's being used in large AI or large tech companies
+学习算法，其中一些正是当今大型 AI 或大型科技公司正在使用的，
+today and you get a sense of what is the
+你将了解
+state of the art in AI. Beyond learning the algorithms
+AI 的最先进水平是什么。除了学习算法
+though, in this class, you also learn all the
+之外，在这门课程中，你还将学习所有
+important practical tips and tricks for making
+使它们表现良好的重要实用技巧和诀窍。
+them perform well. You get to implement
+你将亲自实现
+them and see how they work for yourself. Why is machine learning
+它们，看看它们如何为你工作。为什么机器学习
+so widely used today? Machine Learning had grown up as a sub-field of AI or
+今天如此广泛使用？机器学习作为 AI 或
+artificial intelligence. We wanted to build
+人工智能的一个子领域发展起来。我们想要构建
+intelligent machines. It turns out that there are a few basic things that we
+智能机器。事实证明，我们可以编程让机器做一些基本的
+could program a machine to do, such as how to find the
+事情，比如如何找到
+shortest path from a to b, like in your GPS. But for the most part, we just
+从 a 到 b 的最短路径，就像你的 GPS。但在大多数情况下，我们只是
+did not know how to write an explicit program to do many of the more
+不知道如何编写一个显式程序来做许多更有趣的
+interesting things, such as perform web search, recognize human speech, diagnose diseases from X-rays or
+事情，比如执行网络搜索、识别人类语音、从 X 光片诊断疾病或
+build a self-driving car. The only way we knew
+构建自动驾驶汽车。我们知道的唯一
+how to do these things was to have a machine
+做这些事情的方法是让机器
+learn to do it by itself. For me, when I founded and was leading the
+自己学习去做。对我来说，当我创立并领导
+Google Brain Team, I worked on problems
+Google Brain 团队时，我从事语音识别、
+like speech recognition, computer vision for Google Maps, Street View images
+计算机视觉用于 Google Maps 街景图像
+and advertising, or leading AI by two. I worked on everything from
+和广告等问题，或者领导 AI 两个项目。我从事了从
+AI for augmented reality to combating payment forwards to leading a
+增强现实 AI 到打击支付欺诈再到领导
+self-driving car team. Most recently, a landing AI, AI fund in the
+自动驾驶汽车团队的所有工作。最近，在 Landing AI、AI Fund 和
+Stanford University up again to work on the
+斯坦福大学，我再次从事工厂、大规模农业、
+applications in the factory, large-scale agriculture,
+医疗保健、电子商务和其他问题中的
+health care, e-commerce, and other problems. Today, there are
+应用。今天，有成千上万，也许数百万人在从事机器学习应用工作，
+hundreds of thousands, perhaps millions of people working on machine
+他们可以告诉你他们使用机器学习工作的
+learning applications who could tell you in the stories about their work with
+故事。
+machine learning. When you've learned
+当你学习了
+these skills, I hope that you too will
+这些技能后，我希望你也能
+find the great fun to dabble in exciting different
+发现涉足令人兴奋的不同
+applications and maybe even
+应用甚至
+different industries. In fact, I find it
+不同行业的巨大乐趣。事实上，我觉得很难想到任何行业
+hard to think of any industry that
+现在或不久的将来机器学习不会以重大方式触及的
+machine learning is unlikely to touch in a significant way now
+任何行业。
+or in the near future. Looking even further
+展望更遥远的
+into the future, many people, including me, are excited about
+未来，许多人，包括我，对
+the AI dream of someday building machines as
+有朝一日构建像你我一样智能的机器的 AI 梦想感到兴奋。
+intelligent as you or me. This is sometimes called Artificial General
+这有时被称为通用人工智能
+Intelligence or AGI. I think AGI has
+或 AGI。我认为 AGI
+been overhyped and we're still a long way
+被过度炒作，我们离那个目标还有很长的路
+away from that goal. I don't know. It'll take 50 years or 500 years
+要走。我不知道。实现那个目标可能需要 50 年或 500 年
+or longer to get there. But mostly AI researchers believe that the best way to get closer toward that goal is by
+或更长时间。但大多数 AI 研究人员认为，接近那个目标的最佳方法是
+using learning algorithms. Maybe ones that take
+使用学习算法。也许是一些从
+some inspiration from how the human brain works. You also hear a
+人脑工作方式中获得灵感的算法。你还将
+little more about this Quest for AGI
+在本课程后面听到更多关于这个 AGI 探索的
+later in this course. According to a
+内容。根据麦肯锡的一项
+study by McKinsey, AI and machine learning
+研究，AI 和机器学习
+is estimated to create an additional 13
+预计到 2023 年每年将创造额外的 13
+trillion US dollars of value annually
+万亿美元的价值。
+by the year 2023. Even though machine learning
+尽管机器学习
+is already creating tremendous amounts of value
+已经在软件行业创造了巨大的价值，
+in the software industry, I think there could be even vastly greater
+我认为在软件行业之外的零售、旅游、交通、汽车、材料
+value that has yet to be created outside the
+制造等行业中，可能还有更大的
+software industry in sectors such as retail, travel, transportation, automotive, materials
+价值尚未被创造出来。
+manufacturing, and so on. Because of the massive
+由于这么多
+untapped opportunities across so many
+不同行业中存在巨大的未开发机会，
+different sectors, today there is a vast
+今天对这种技能组合有巨大的
+unfulfilled demand for this skill set. That's why this is
+未满足需求。这就是为什么现在
+such a great time to be learning about
+是学习机器学习的绝佳
+machine learning. If you find machine learning
+时机。如果你觉得机器学习应用很令人兴奋，
+applications exciting, I hope you stick with
+我希望你坚持
+me through this class. I can almost
+和我一起学习这门课程。我几乎可以
+guarantee that you'll find mastering these
+保证你会发现掌握这些
+skills worthwhile. In the next video, we'll look at a more formal definition of
+技能是值得的。在下一个视频中，我们将看看什么是机器学习的更正式定义。
+what is machine learning. And we'll begin to talk about the main types of machine learning
+我们将开始讨论机器学习问题和算法的主要类型。
+problems and algorithms. You pick up some of the main machine learning
+你将掌握一些主要的机器学习
+terminology and start to get a sense of what are the
+术语，并开始了解有哪些不同的算法以及何时
+different algorithms and when each one
+每种算法
+might be appropriate. So let's go on to
+可能是合适的。所以让我们继续
+the next video.
+下一个视频。

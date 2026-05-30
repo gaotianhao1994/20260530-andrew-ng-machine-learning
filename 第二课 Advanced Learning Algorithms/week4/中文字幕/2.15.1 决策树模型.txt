@@ -1,0 +1,108 @@
+# Decision Tree Model 决策树模型
+
+## 英文原文
+
+Welcome to the final week of this course on Advanced Learning Algorithms. One to the learning algorithm is this very powerful why we use many applications, also used by many to win machine learning competitions is decision trees and tree ensembles. Despite all the successes of decision trees, they somehow haven't received that much attention in academia, and so you may not hear about decision trees nearly that much, but it is a tool well worth having in your toolbox.
+
+## 中文翻译
+
+### 知识点：决策树简介
+
+**是什么？**
+决策树是一种监督学习算法，通过树状结构进行决策，每个内部节点表示一个特征测试，每个分支表示测试结果，每个叶节点表示一个类别或值。
+
+**为什么？**
+- 直观易懂，可解释性强
+- 可以处理分类和回归问题
+- 在机器学习竞赛中表现出色
+
+**追问：为什么决策树在学术界关注较少？**
+- 理论基础相对简单
+- 但在实际应用中非常有效
+- 是机器学习工程师必备工具
+
+## 英文原文
+
+To explain how decision trees work, I'm going to use as a running example this week a cat classification example. You are running a cat adoption center and given a few features, you want to train a classifier to quickly tell you if an animal is a cat or not. I have here 10 training examples. Associated with each of these 10 examples, we're going to have features regarding the animal's ear shape, face shape, whether it has whiskers, and then the ground truth label that you want to predict this animal cat.
+
+## 中文翻译
+
+### 知识点：决策树示例
+
+**问题：猫分类器**
+- 特征：耳形（尖/垂）、脸形（圆/非圆）、胡须（有/无）
+- 标签：是否是猫
+
+**数据集：**
+| 耳形 | 脸形 | 胡须 | 猫? |
+|------|------|------|-----|
+| 尖   | 圆   | 有   | 是  |
+| 垂   | 非圆 | 有   | 是  |
+| ...  | ...  | ...  | ... |
+
+**为什么？**
+这是一个二分类问题，特征是分类变量（取有限离散值）。
+
+## 英文原文
+
+What is a decision tree? Here's an example of a model that you might get after training a decision tree learning algorithm on the data set that you just saw. The model that is output by the learning algorithm looks like a tree, and a picture like this is what computer scientists call a tree.
+
+Every one of these ovals or rectangles is called a node in the tree. If you haven't seen computer scientists' definitions of trees before, it may seem non-intuitive that the roots of the tree is at the top and the leaves of the tree are down at the bottom. Maybe one way to think about this is this is more akin to an indoor hanging plant, which is why the roots are up top, and then the leaves tend to fall down to the bottom of the tree.
+
+## 中文翻译
+
+### 知识点：决策树结构
+
+**树的组成部分：**
+1. **根节点（Root Node）**：最顶层的节点
+2. **决策节点（Decision Nodes）**：椭圆形，根据特征做决策
+3. **叶节点（Leaf Nodes）**：矩形，做出最终预测
+
+**为什么根在上、叶在下？**
+- 计算机科学的习惯定义
+- 类似室内悬挂植物
+- 方便从上到下阅读
+
+## 英文原文
+
+The way this model works is if you have a new test example, she has a cat where the ear-shaped has pointy, face shape is round, and whiskers are present. The way this model will look at this example and make a classification decision is will start with this example at this topmost node of the tree, this is called the root node of the tree, and we will look at the feature written inside, which is ear shape. Based on the value of the ear shape of this example we'll either go left or go right.
+
+## 中文翻译
+
+### 知识点：决策树预测过程
+
+**预测步骤：**
+1. 从根节点开始
+2. 查看当前节点的特征
+3. 根据特征值选择分支
+4. 重复直到到达叶节点
+5. 叶节点给出预测结果
+
+**例子：**
+- 耳形=尖 → 向左
+- 脸形=圆 → 向左
+- 到达叶节点 → 预测"是猫"
+
+**为什么？**
+决策树通过一系列简单决策，将复杂问题分解为多个简单问题。
+
+## 英文原文
+
+Seems like there are lots of different decision trees one could build for a given application. How do you get an algorithm to learn a specific decision tree based on a training set?
+
+## 中文翻译
+
+### 知识点：决策树学习问题
+
+**问题：**
+对于给定应用，可以构建很多不同的决策树。如何让算法从训练集学习一个特定的决策树？
+
+**目标：**
+- 在所有可能的决策树中
+- 选择一个在训练集上表现好的
+- 同时能泛化到新数据
+
+**追问：为什么有多个决策树？**
+- 特征选择顺序不同
+- 分裂条件不同
+- 树的深度不同

@@ -1,0 +1,143 @@
+Let's look at some
+concrete numbers for what J-train and JCV might be, and see how you can judge if a learning algorithm has
+high bias or high variance. For the examples in this video, I'm going to use as a running
+example the application of speech recognition which is something I've worked on
+multiple times over the years. Let's take a look. A
+lot of users doing web search on a
+mobile phone will use speech recognition
+rather than type on the tiny keyboards on
+our phones because speaking to a phone is
+often faster than typing. Typical audio that's
+a web search engine we get would be like this, "What is today's weather?" Or like this, "Coffee shops near me." It's the job of the speech recognition algorithms to output the transcripts whether it's today's weather or
+coffee shops near me. Now, if you were to train a speech recognition system and measure the training error, and the training
+error means what's the percentage of audio clips in your training set that
+the algorithm does not transcribe correctly
+in its entirety. Let's say the training error for this data-set is
+10.8 percent meaning that it transcribes it perfectly for 89.2 percent of
+your training set, but makes some mistake in 10.8 percent of
+your training set. If you were to also measure your speech recognition
+algorithm's performance on a separate
+cross-validation set, let's say it gets
+14.8 percent error. If you were to look at these numbers it looks like the training error
+is really high, it got 10 percent wrong, and then the cross-validation
+error is higher but getting 10 percent of even
+your training set wrong that seems pretty high. It seems like that 10 percent
+error would lead you to conclude it has high bias because it's not doing
+well on your training set, but it turns out
+that when analyzing speech recognition
+it's useful to also measure one other
+thing which is what is the human level of performance? In other words, how
+well can even humans transcribe speech accurately
+from these audio clips? Concretely, let's
+say that you measure how well fluent speakers can transcribe audio
+clips and you find that it is 10.6 percent, and you find that human
+level performance achieves 10.6 percent error. Why is human level
+error so high? It turns out that
+for web search, there are a lot of audio
+clips that sound like this, "I'm going to navigate
+to [inaudible]." There's a lot of
+noisy audio where really no one can accurately transcribe what was said because of the
+noise in the audio. If even a human makes
+10.6 percent error, then it seems difficult to expect a learning algorithm
+to do much better. In order to judge if the
+training error is high, it turns out to be
+more useful to see if the training error is much higher than a human
+level of performance, and in this example it does just 0.2 percent
+worse than humans. Given that humans are
+actually really good at recognizing speech I think if I can build a speech recognition
+system that achieves 10.6 percent error matching human performance
+I'd be pretty happy, so it's just doing a little
+bit worse than humans. But in contrast, the
+gap or the difference between JCV and J-train
+is much larger. There's actually a four
+percent gap there, whereas previously
+we had said maybe 10.8 percent error means
+this is high bias. When we benchmark it to
+human level performance, we see that the
+algorithm is actually doing quite well on
+the training set, but the bigger problem is the cross-validation
+error is much higher than the
+training error which is why I would conclude that this algorithm actually has more of a variance problem
+than a bias problem. It turns out when judging if the training error is high is often useful to establish a baseline level of performance, and by baseline level
+of performance I mean what is the level of error you can
+reasonably hope your learning algorithm to
+eventually get to. One common way to establish a baseline level of performance
+is to measure how well humans can do on
+this task because humans are really good at
+understanding speech data, or processing images or
+understanding texts. Human level performance is often a good benchmark when you
+are using unstructured data, such as: audio, images, or texts. Another way to estimate a baseline level
+of performance is if there's some
+competing algorithm, maybe a previous implementation that someone else has
+implemented or even a competitor's
+algorithm to establish a baseline level of performance
+if you can measure that, or sometimes you might guess
+based on prior experience. If you have access to this baseline level of
+performance that is, what is the level of error you can reasonably
+hope to get to or what is the desired level of performance that you want
+your algorithm to get to? Then when judging if an algorithm has high
+bias or variance, you would look at the baseline
+level of performance, and the training error, and the cross-validation error. The two key quantities
+to measure are then: what is the difference between training error and the baseline level that
+you hope to get to. This is 0.2, and if this is large then you would say you have
+a high bias problem. You will then also look at this gap between
+your training error and your cross-validation error, and if this is high then you will conclude you have a
+high variance problem. That's why in this example we concluded we have a
+high variance problem, whereas let's look at
+the second example. If the baseline level
+of performance; that is human level performance,
+and training error, and cross validation
+error look like this, then this first gap is 4.4 percent and so
+there's actually a big gap. The training error
+is much higher than what humans can
+do and what we hope to get to whereas the
+cross-validation error is just a little bit bigger
+than the training error. If your training error and cross validation
+error look like this, I will say this
+algorithm has high bias. By looking at these numbers, training error and
+cross validation error, you can get a sense
+intuitively or informally of the degree to which
+your algorithm has a high bias or
+high variance problem. Just to summarize,
+this gap between these first two
+numbers gives you a sense of whether you
+have a high bias problem, and the gap between these
+two numbers gives you a sense of whether you have
+a high variance problem. Sometimes the baseline level of performance could
+be zero percent. If your goal is to achieve perfect performance
+than the baseline level of performance it
+could be zero percent, but for some applications like the speech recognition
+application where some audio is just noisy then
+the baseline level of a performance could be
+much higher than zero. The method described
+on this slide will give you a better read in terms of whether your algorithm suffers from bias or variance. By the way, it is possible for your algorithms to have high
+bias and high variance. Concretely, if you get
+numbers like these, then the gap between the baseline and the
+training error is large. That would be a 4.6 percent, and the gap between training error and cross
+validation error is also large. This is 4.2 percent. If it looks like this
+you will conclude that your algorithm has high
+bias and high variance, although hopefully
+this won't happen that often for your
+learning applications. To summarize, we've seen that looking at whether
+your training error is large is a way to tell if
+your algorithm has high bias, but on applications
+where the data is sometimes just noisy
+and is infeasible or unrealistic to
+ever expect to get a zero error then it's useful to establish this baseline
+level of performance. Rather than just asking is
+my training error a lot, you can ask is my training error large relative to what I hope
+I can get to eventually, such as, is my training large relative to what
+humans can do on the task? That gives you a more
+accurate read on how far away you are in terms of your training error from
+where you hope to get to. Then similarly, looking at whether your
+cross-validation error is much larger than
+your training error, gives you a sense
+of whether or not your algorithm may have a high
+variance problem as well. In practice, this is how I often will look at these
+numbers to judge if my learning algorithm has a high bias or high
+variance problem. Now, to further hone our intuition about how a
+learning algorithm is doing, there's one other
+thing that I found useful to think about which
+is the learning curve. Let's take a look at what
+that means in the next video.
+让我们看看J-train和JCV可能是什么的一些具体数字，看看你如何判断学习算法是否有高偏差或高方差。对于本视频中的例子，我将使用语音识别应用作为运行示例，这是我多年来多次研究的东西。让我们来看看。许多在手机上进行网络搜索的用户会使用语音识别，而不是在我们手机的小键盘上打字，因为对着手机说话通常比打字快。网络搜索引擎获得的典型音频可能是这样的，"今天天气怎么样？"或者像这样，"我附近的咖啡店。"语音识别算法的工作是输出转录，无论是今天天气还是我附近的咖啡店。现在，如果你要训练一个语音识别系统并测量训练误差，训练误差意味着你的训练集中有多少百分比的音频片段算法没有完全正确地转录。假设这个数据集的训练误差是10.8%，这意味着它对你的训练集的89.2%完美转录，但在你的训练集的10.8%中犯了一些错误。如果你还要在单独的交叉验证集上测量你的语音识别算法的性能，假设它得到14.8%的误差。如果你要看这些数字，看起来训练误差真的很高，它有10%的错误，然后交叉验证误差更高，但即使你的训练集有10%的错误，那似乎也相当高。看起来10%的误差会让你得出结论它有高偏差，因为它在你的训练集上做得不好，但事实证明，在分析语音识别时，测量另一件事也很有用，那就是人类水平的性能是多少？换句话说，即使是人类也能从这些音频片段中准确地转录语音吗？具体来说，假设你测量流利说话者转录音频片段的能力，你发现它是10.6%，你发现人类水平性能达到10.6%的误差。为什么人类水平误差这么高？事实证明，对于网络搜索，有很多音频片段听起来像这样，"我要导航到[听不清]。"有很多嘈杂的音频，真的没有人能准确地转录所说的内容，因为音频中有噪音。如果即使是人类也犯10.6%的错误，那么期望学习算法做得更好似乎很困难。为了判断训练误差是否高，事实证明查看训练误差是否比人类水平性能高得多更有用，在这个例子中，它只比人类差0.2%。鉴于人类实际上非常擅长识别语音，我想如果我能构建一个达到10.6%误差匹配人类性能的语音识别系统，我会很高兴，所以它只是比人类做得差一点。但相比之下，JCV和J-train之间的差距或差异要大得多。那里实际上有4%的差距，而之前我们说也许10.8%的误差意味着这是高偏差。当我们将其与人类水平性能进行基准比较时，我们看到算法实际上在训练集上做得相当好，但更大的问题是交叉验证误差比训练误差高得多，这就是为什么我会得出结论，这个算法实际上更多的是方差问题而不是偏差问题。事实证明，在判断训练误差是否高时，建立性能基准水平通常很有用，所谓基准水平性能，我的意思是你合理地希望你的学习算法最终达到的误差水平是多少。建立性能基准水平的一种常见方法是测量人类在这项任务上能做得多好，因为人类非常擅长理解语音数据，或处理图像或理解文本。当你使用非结构化数据时，人类水平性能通常是一个很好的基准，例如：音频、图像或文本。估计性能基准水平的另一种方法是是否存在某种竞争算法，也许是其他人实现的先前实现，甚至是竞争对手的算法来建立性能基准水平，如果你可以测量它，或者有时你可能会根据先前的经验猜测。如果你可以访问这个性能基准水平，即你合理地希望达到的误差水平是多少，或者你希望你的算法达到的期望性能水平是多少？然后在判断算法是否有高偏差或方差时，你会查看性能基准水平、训练误差和交叉验证误差。然后要测量的两个关键量是：训练误差与你希望达到的基准水平之间的差异是多少。这是0.2，如果这很大，那么你会说你有高偏差问题。然后你还要查看训练误差和交叉验证误差之间的差距，如果这很高，那么你会得出结论你有高方差问题。这就是为什么在这个例子中我们得出结论我们有高方差问题，而让我们看第二个例子。如果性能基准水平，即人类水平性能、训练误差和交叉验证误差看起来像这样，那么第一个差距是4.4%，所以实际上有一个很大的差距。训练误差比人类能做的和我们要希望达到的要高得多，而交叉验证误差只比训练误差大一点。如果你的训练误差和交叉验证误差看起来像这样，我会说这个算法有高偏差。通过查看这些数字，训练误差和交叉验证误差，你可以直观地或非正式地了解你的算法在多大程度上有高偏差或高方差问题。总结一下，这两个数字之间的差距让你了解你是否有高偏差问题，这两个数字之间的差距让你了解你是否有高方差问题。有时性能基准水平可能是零%。如果你的目标是实现完美性能，那么性能基准水平可能是零%，但对于某些应用，如语音识别应用，其中一些音频只是嘈杂的，那么性能基准水平可能远高于零。本幻灯片上描述的方法将给你一个更好的读数，关于你的算法是否受到偏差或方差的影响。顺便说一句，你的算法可能同时有高偏差和高方差。具体来说，如果你得到像这样的数字，那么基准和训练误差之间的差距很大。那将是4.6%，训练误差和交叉验证误差之间的差距也很大。这是4.2%。如果看起来像这样，你会得出结论你的算法有高偏差和高方差，尽管希望这对你的学习应用不会经常发生。总结一下，我们已经看到，查看你的训练误差是否大是判断你的算法是否有高偏差的一种方法，但在数据有时只是嘈杂的应用上，期望得到零误差是不可行或不现实的，那么建立这个性能基准水平是有用的。不是只问我的训练误差是否很大，你可以问我的训练误差相对于我希望最终达到的目标是否大，例如，我的训练相对于人类在这项任务上能做的有多大？这给你一个更准确的读数，关于你的训练误差离你希望达到的目标有多远。然后类似地，查看你的交叉验证误差是否比你的训练误差大得多，让你了解你的算法是否可能有高方差问题。在实践中，这就是我经常如何查看这些数字来判断我的学习算法是否有高偏差或高方差问题。现在，为了进一步磨练我们对学习算法如何做的直觉，还有一件事我发现思考它很有用，那就是学习曲线。让我们在下一个视频中看看这意味着什么。

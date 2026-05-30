@@ -1,0 +1,177 @@
+Let's look in this video at the process of how
+让我们在这个视频中看看监督学习
+supervised learning works. Supervised learning algorithm
+是如何工作的过程。监督学习算法
+will input a dataset and then what exactly does it
+将输入一个数据集，然后它到底
+do and what does it output? Let's find out in this video. Recall that a training set in supervised learning includes
+做什么，输出什么？让我们在这个视频中找出答案。回想一下，监督学习中的训练集包括
+both the input features, such as the size
+输入特征，如房屋大小，
+of the house and also the output targets, such as the price of the house. The output targets are the right answers to the
+以及输出目标，如房屋价格。输出目标是
+model we'll learn from. To train the model, you feed the training set, both the input features and the output targets to
+模型将学习的正确答案。为了训练模型，你将训练集，包括输入特征和输出目标，
+your learning algorithm. Then your supervised
+输入到你的学习算法。然后你的监督
+learning algorithm will produce some function. We'll write this
+学习算法将产生某个函数。我们将这个
+function as lowercase f, where f stands for function. Historically, this
+函数写成小写 f，其中 f 代表函数。历史上，这个
+function used to be called a hypothesis, but I'm just going to call it
+函数曾经被称为假设，但在这门课中我将简单地称之为
+a function f in this class. The job with f is
+函数 f。f 的工作是
+to take a new input x and output and estimate
+接收一个新的输入 x 并输出一个估计值
+or a prediction, which I'm going to call y-hat, and it's written like the variable y with this
+或预测，我将其称为 y-hat，它写成变量 y 上面带有这个
+little hat symbol on top. In machine learning,
+小帽子符号。在机器学习中，
+the convention is that y-hat is the estimate or
+惯例是 y-hat 是 y 的估计值或
+the prediction for y. The function f is
+预测。函数 f
+called the model. X is called the input
+称为模型。X 称为输入
+or the input feature, and the output of the model
+或输入特征，模型的输出
+is the prediction, y-hat. The model's prediction is
+是预测，y-hat。模型的预测是
+the estimated value of y. When the symbol is
+y 的估计值。当符号只是
+just the letter y, then that refers to the target, which is the actual true
+字母 y 时，它指的是目标，即训练集中的实际真实
+value in the training set. In contrast, y-hat
+值。相比之下，y-hat
+is an estimate. It may or may not be
+是一个估计值。它可能是也可能不是
+the actual true value. Well, if you're
+实际真实值。好吧，如果你正在
+helping your client to sell the house, well, the true price of the house is unknown until they sell it. Your model f, given the size, outputs the price which
+帮助你的客户出售房子，那么房子的真实价格在出售之前是未知的。你的模型 f，给定大小，输出价格，这是
+is the estimator, that is the prediction of
+估计值，即
+what the true price will be. Now, when we design a
+真实价格的预测。现在，当我们设计
+learning algorithm, a key question is, how are we going to
+学习算法时，一个关键问题是，我们将如何
+represent the function f? Or in other words, what is the math formula we're
+表示函数 f？或者换句话说，我们将使用什么数学公式来
+going to use to compute f? For now, let's stick with
+计算 f？目前，让我们坚持
+f being a straight line. You're function can
+f 是一条直线。你的函数可以
+be written as f_w, b of x equals, I'm going to use w times x plus b. I'll define w and b soon. But for now, just know
+写成 f_w, b of x 等于，我将使用 w 乘以 x 加 b。我很快会定义 w 和 b。但目前，只需知道
+that w and b are numbers, and the values chosen for
+w 和 b 是数字，为
+w and b will determine the prediction y-hat based
+w 和 b 选择的值将基于
+on the input feature x. This f_w b of x means f is a function
+输入特征 x 确定预测 y-hat。这个 f_w b of x 意味着 f 是一个
+that takes x as input, and depending on the
+以 x 为输入的函数，根据
+values of w and b, f will output some value
+w 和 b 的值，f 将输出某个
+of a prediction y-hat. As an alternative
+预测 y-hat 的值。作为
+to writing this, f_w, b of x, I'll sometimes just
+写这个 f_w, b of x 的替代方案，我有时只会
+write f of x without explicitly including w
+写 f of x，而不在子脚本中明确包含 w
+and b into subscript. Is just a simpler
+和 b。这只是一个更简单的
+notation that means exactly the same
+符号，意思与 f_w b of x 完全相同
+thing as f_w b of x. Let's plot the training set on the graph where the
+。让我们在图表上绘制训练集，其中
+input feature x is on the horizontal axis and the output target y is
+输入特征 x 在横轴上，输出目标 y
+on the vertical axis. Remember, the algorithm
+在纵轴上。记住，算法
+learns from this data and generates the best-fit line
+从这些数据中学习并生成最佳拟合线
+like maybe this one here. This straight line is
+，可能像这里的这条。这条直线是
+the linear function f_w b of x equals
+线性函数 f_w b of x 等于
+w times x plus b. Or more simply, we can
+w 乘以 x 加 b。或者更简单，我们可以
+drop w and b and just write f of x equals wx plus b. Here's what this
+省略 w 和 b，只写 f of x 等于 wx 加 b。这就是这个
+function is doing, it's making predictions
+函数正在做的事情，它正在使用 x 的直线
+for the value of y using a streamline
+函数对 y 的值进行
+function of x. You may ask, why are we
+预测。你可能会问，为什么我们要
+choosing a linear function, where linear function is
+选择线性函数，线性函数只是
+just a fancy term for a straight line instead of some non-linear function
+直线的花哨术语，而不是一些非线性函数
+like a curve or a parabola? Well, sometimes you want to fit more complex non-linear
+如曲线或抛物线？好吧，有时你想拟合更复杂的非线性
+functions as well, like a curve like this. But since this
+函数，像这样的曲线。但由于这个
+linear function is relatively simple and
+线性函数相对简单且
+easy to work with, let's use a line as a foundation that
+易于使用，让我们以直线作为基础，最终
+will eventually help you to get to more complex
+将帮助你获得更复杂的
+models that are non-linear. This particular
+非线性模型。这个特定的
+model has a name, it's called linear regression. More specifically, this is linear regression
+模型有一个名字，它叫做线性回归。更具体地说，这是单变量
+with one variable, where the phrase one
+线性回归，其中短语"单
+variable means that there's a single input
+变量"意味着只有一个输入
+variable or feature x, namely the size of the house. Another name for a
+变量或特征 x，即房屋大小。只有一个输入变量的线性模型的另一个名称是
+linear model with one input variable is
+univariate linear regression, where uni means one in Latin, and where variate
+单变量线性回归，其中 uni 在拉丁语中意为"一"，variate
+means variable. Univariate is just a fancy
+意为"变量"。Univariate 只是说
+way of saying one variable. In a later video, you'll also see a variation
+单变量的花哨方式。在后面的视频中，你还将看到回归的一个变体，
+of regression where you'll want to make a
+你将希望基于
+prediction based not just on the size of a house, but on a bunch of other
+不仅仅是房屋大小，而是你可能知道的关于房屋的许多其他
+things that you may know about the house
+事情来进行预测，
+such as number of bedrooms and other features. By the way, when you're
+如卧室数量和其他特征。顺便说一句，当你
+done with this video, there is another optional lab. You don't need to
+完成这个视频后，还有另一个可选实验。你不需要
+write any code. Just review it, run the
+编写任何代码。只需查看它，运行
+code and see what it does. That will show you
+代码并看看它做什么。那将向你展示
+how to define in Python a straight line function. The lab will let you
+如何在 Python 中定义直线函数。实验将让你
+choose the values of w and b to try to fit
+选择 w 和 b 的值来尝试拟合
+the training data. You don't have to do the
+训练数据。如果你不想，你不必做
+lab if you don't want to, but I hope you play
+实验，但我希望你在看完这个视频后
+with it when you're done watching this video. That's linear regression. In order for you
+玩一下。这就是线性回归。为了让你
+to make this work, one of the most important
+能够使其工作，你必须做的最重要的事情之一是构建代价函数。
+things you have to do is construct a cost function. The idea of a cost
+代价函数的概念是机器学习中最普遍和最重要的
+function is one of the most universal
+思想之一，
+and important ideas in machine learning, and is used in both
+它被用于线性回归和训练世界上许多最先进的 AI 模型。
+linear regression and in training many of the most advanced AI models in the world. Let's go on to the next
+让我们继续下一个
+video and take a look at how you can construct
+视频，看看如何构建
+a cost function.
+代价函数。

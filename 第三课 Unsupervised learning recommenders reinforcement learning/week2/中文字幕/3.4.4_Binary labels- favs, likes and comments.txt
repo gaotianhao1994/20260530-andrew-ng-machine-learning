@@ -1,0 +1,221 @@
+# Binary labels: favs, likes and clicks 二元标签：收藏、点赞和点击
+
+## 英文原文
+
+Many important applications of recommender systems or collective filtering algorithms involved binary labels where instead of a user giving you a one to five star or zero to five star rating, they just somehow give you a sense of they like this item or they did not like this item.
+
+Let's take a look at how to generalize the algorithm you've seen to this setting. The process we'll use to generalize the algorithm will be very much reminiscent to how we have gone from linear regression to logistic regression, to predicting numbers to predicting a binary label back in course one, let's take a look.
+
+## 中文翻译
+
+### 知识点：二元标签问题
+
+**是什么？**
+在许多推荐系统中，用户不给出具体评分（如1-5星），而是给出二元反馈：喜欢/不喜欢。
+
+**为什么？**
+- 用户更愿意点击/点赞，而不是评分
+- 隐式反馈更容易获取
+- 数据量更大
+
+**追问：为什么二元标签比评分更常见？**
+- 评分需要用户主动思考
+- 点击/点赞是自然行为
+- 隐式反馈无处不在
+
+## 英文原文
+
+Here's an example of a collaborative filtering data set with binary labels. A one the notes that the user liked or engaged with a particular movie. So label one could mean that Alice watched the movie Love at last all the way to the end and watch romance forever all the way to the end. But after playing a few minutes of nonstop car chases decided to stop the video and move on. Or it could mean that she explicitly hit like or favorite on an app to indicate that she liked these movies. But after checking out nonstop car chasers and swords versus karate did not hit like. And the question mark usually means the user has not yet seen the item and so they weren't in a position to decide whether or not to hit like or favorite on that particular item.
+
+## 中文翻译
+
+### 知识点：二元标签数据示例
+
+**数据格式：**
+```
+           用户1  用户2  用户3  用户4
+电影1        1      ?      0      ?
+电影2        1      1      0      ?
+电影3        ?      ?      ?      ?
+电影4        0      0      1      0
+电影5        0      0      1      1
+```
+
+**标签含义：**
+- 1：用户喜欢/观看完整/点赞
+- 0：用户不喜欢/中途退出/未点赞
+- ?：用户未看过
+
+**为什么？**
+- 更符合实际用户行为
+- 数据更容易获取
+
+## 英文原文
+
+So the question is how can we take the collaborative filtering algorithm that you saw in the last video and get it to work on this dataset. And by predicting how likely Alice, Bob carol and Dave are to like the items that they have not yet rated, we can then decide how much we should recommend these items to them. There are many ways of defining what is the label one and what is the label zero, and what is the label question mark in collaborative filtering with binary labels.
+
+Let's take a look at a few examples. In an online shopping website, the label could denote whether or not user j chose to purchase an item after they were exposed to it, after they were shown the item. So one would denote that they purchase it zero would denote that they did not purchase it. And the question mark would denote that they were not even shown were not even exposed to the item.
+
+## 中文翻译
+
+### 知识点：二元标签的定义方式
+
+**1. 在线购物：**
+- 1：用户购买了商品
+- 0：用户看到但未购买
+- ?：用户未看到该商品
+
+**为什么？**
+- 购买行为是最强的兴趣信号
+- 可以直接转化为收入
+
+## 英文原文
+
+Or in a social media setting, the labels one or zero could denote did the user favorite or like an item after they were shown it. And question mark would be if they have not yet been shown the item
+
+or many sites instead of asking for explicit user rating will use the user behavior to try to guess if the user like the item. So for example, you can measure if a user spends at least 30 seconds of an item. And if they did, then assign that a label one because the user found the item engaging or if a user was shown an item but did not spend at least 30 seconds with it, then assign that a label zero. Or if the user was not shown the item yet, then assign it a question mark.
+
+## 中文翻译
+
+### 知识点：更多二元标签定义
+
+**2. 社交媒体：**
+- 1：用户点赞/收藏
+- 0：用户看到但未互动
+- ?：用户未看到
+
+**3. 基于行为时间：**
+- 1：用户停留超过30秒
+- 0：用户停留少于30秒
+- ?：用户未看到
+
+**为什么？**
+- 隐式反馈更自然
+- 不需要用户额外操作
+- 数据量大
+
+## 英文原文
+
+Another way to generate a rating implicitly as a function of the user behavior will be to see that the user click on an item. This is often done in online advertising where if the user has been shown an ad, if they clicked on it assign it the label one, if they did not click assign it the label zero and the question mark were referred to if the user has not even been shown that ad in the first place.
+
+So often these binary labels will have a rough meaning as follows. A label of one means that the user engaged after being shown an item And engaged could mean that they clicked or spend 30 seconds or explicitly favorite or like to purchase the item.
+
+A zero will reflect the user not engaging after being shown the item, the question mark will reflect the item not yet having been shown to the user.
+
+## 中文翻译
+
+### 知识点：点击率（CTR）
+
+**4. 在线广告：**
+- 1：用户点击了广告
+- 0：用户看到但未点击
+- ?：用户未看到广告
+
+**标签含义总结：**
+- 1：用户参与/互动
+- 0：用户未参与
+- ?：用户未曝光
+
+**为什么点击率重要？**
+- 直接影响广告收入
+- 可以优化广告投放
+- 是在线广告的核心指标
+
+## 英文原文
+
+So given these binary labels, let's look at how we can generalize our algorithm which is a lot like linear regression from the previous couple videos to predicting these binary outputs. Previously we were predicting label yij as wj.xi+b. So this was a lot like a linear regression model.
+
+For binary labels, we're going to predict that the probability of yijb=1 is given by not wj.xi+b. But it said by g of this formula, where now g(z) 1/(1 +e to the -z). So this is the logistic function just like we saw in logistic regression. And what we would do is take what was a lot like a linear regression model and turn it into something that would be a lot like a logistic regression model where will now predict the probability of yij being 1 that is of the user having engaged with or like the item using this model.
+
+## 中文翻译
+
+### 知识点：从线性回归到逻辑回归
+
+**原来的模型（评分）：**
+$$预测评分 = w^{(j)} \cdot x^{(i)} + b^{(j)}$$
+
+**新模型（二元标签）：**
+$$P(y^{(i,j)}=1) = g(w^{(j)} \cdot x^{(i)} + b^{(j)})$$
+
+其中 g(z) = 1/(1+e^(-z)) 是逻辑函数（sigmoid函数）
+
+**为什么？**
+- 类似从线性回归到逻辑回归的转变
+- 输出概率而非具体值
+- 适合二元分类问题
+
+**追问：为什么用sigmoid函数？**
+- 将任意实数映射到[0,1]
+- 输出可以解释为概率
+- 梯度下降优化效果好
+
+## 英文原文
+
+In order to build this algorithm, we'll also have to modify the cost function from the squared error cost function to the cost function that is more appropriate for binary labels for a logistic regression like model. So previously, this was the cost function that we had where this term play their role similar to f(x), the prediction of the algorithm. When you now have binary labels, yij when the labels are one or zero or question mark, then the prediction f(x) becomes instead of wj.xi+b j it becomes g of this where g is the logistic function.
+
+And similar to when we had derived logistic regression, we had written out the following loss function for a single example which was at the loss if the algorithm predicts f(x) and the true label was y, the loss was this. It was -y log f-y log 1-f. This is also sometimes called the binary cross entropy cost function.
+
+## 中文翻译
+
+### 知识点：二元交叉熵损失函数
+
+**损失函数（单个样本）：**
+$$Loss = -y \log(f) - (1-y) \log(1-f)$$
+
+其中 f = g(w^(j) · x^(i) + b^(j))
+
+**为什么不用平方误差？**
+- 平方误差在逻辑回归中非凸
+- 可能有多个局部最小值
+- 交叉熵损失是凸函数，优化更容易
+
+**追问：为什么交叉熵损失是凸函数？**
+- 由最大似然估计推导而来
+- 对数似然的负数
+- 保证全局最优解
+
+## 英文原文
+
+But this is a standard cost function that we used for logistic regression as was for the binary classification problems when we're training neural networks. And so to adapt this to the collaborative filtering setting, let me write out the cost function which is now a function of all the parameters w and b as well as all the parameters x which are the features of the individual movies or items of. We now need to sum over all the pairs ij where riij=1 notice this is just similar to the summation up on top.
+
+And now instead of this squared error cost function, we're going to use that loss function. There's a function of f(x), yij. Where f(x) here? That's my abbreviation. My shorthand for g(wj.x1+bj). As we plug this into here, then this gives you the cost function they could use for collaborative filtering on binary labels.
+
+## 中文翻译
+
+### 知识点：协同过滤的二元标签代价函数
+
+**代价函数：**
+$$J(w,b,x) = \sum_{(i,j):r(i,j)=1} [-y^{(i,j)} \log(f^{(i,j)}) - (1-y^{(i,j)}) \log(1-f^{(i,j)})] + \frac{\lambda}{2}\sum_j\sum_k(w_k^{(j)})^2 + \frac{\lambda}{2}\sum_i\sum_k(x_k^{(i)})^2$$
+
+其中 f^(i,j) = g(w^(j) · x^(i) + b^(j))
+
+**为什么？**
+- 适合二元标签
+- 最大化似然估计
+- 加入正则化防止过拟合
+
+## 英文原文
+
+So that's it. That's how you can take the linear regression, like collaborative filtering algorithm and generalize it to work with binary labels. And this actually very significantly opens up the set of applications you can address with this algorithm.
+
+Now, even though you've seen the key structure and cost function of the algorithm, there are also some implementation, all tips that will make your algorithm work much better. Let's go on to the next video to take a look at some details of how you implement it and some little modifications that make the algorithm run much faster. Let's go on to the next video.
+
+## 中文翻译
+
+### 知识点：二元标签的应用场景
+
+**适用场景：**
+- 点击率预测（CTR）
+- 购买预测
+- 点赞/收藏预测
+- 观看完成预测
+
+**为什么重要？**
+- 大多数实际推荐系统使用二元标签
+- 数据更容易获取
+- 更符合用户自然行为
+
+**追问：二元标签相比评分有什么缺点？**
+- 信息量较少（只有正/负）
+- 无法表达偏好程度
+- 可能存在噪声（误点击等）

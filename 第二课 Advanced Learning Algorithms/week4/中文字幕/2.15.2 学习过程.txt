@@ -1,0 +1,171 @@
+# The Learning Process 学习过程
+
+## 英文原文
+
+The process of building a decision tree given a training set has a few steps. In this video, let's take a look at the overall process of what you need to do to build a decision tree. Given a training set of 10 examples of cats and dogs like you saw in the last video. The first step of decision tree learning is, we have to decide what feature to use at the root node. That is the first node at the very top of the decision tree.
+
+## 中文翻译
+
+### 知识点：决策树构建流程
+
+**是什么？**
+构建决策树是一个递归过程，从根节点开始，逐步分裂节点直到满足停止条件。
+
+**为什么？**
+决策树通过分层决策来划分数据，每一步都选择最优分裂，使数据更"纯净"。
+
+**追问：为什么从根节点开始？**
+- 根节点包含所有训练数据
+- 每次分裂将数据分成子集
+- 子集递归处理，形成树结构
+
+## 英文原文
+
+The first key decision was, how do you choose what features to use to split on at each node? At the root node, as well as on the left branch and the right branch of the decision tree, we had to decide if there were a few examples at that node comprising a mix of cats and dogs. Do you want to split on the ear-shaped feature or the facial feature or the whiskers feature? We'll see in the next video, that decision trees will choose what feature to split on in order to try to maximize purity.
+
+## 中文翻译
+
+### 知识点：特征选择
+
+**是什么？**
+在每个节点选择一个特征进行分裂，将数据分成子集。
+
+**为什么？**
+选择能够最大化"纯度"的特征，使分裂后的子集更接近单一类别。
+
+**追问：为什么最大化纯度？**
+- 纯度高的节点更容易做出正确预测
+- 减少分类错误
+- 使树更简洁高效
+
+## 英文原文
+
+By purity, I mean, you want to get to what subsets, which are as close as possible to all cats or all dogs. For example, if we had a feature that said, does this animal have cat DNA, we don't actually have this feature. But if we did, we could have split on this feature at the root node, which would have resulted in five out of five cats in the left branch and zero of the five cats in the right branch. Both these left and right subsets of the data are completely pure, meaning that there's only one class, either cats only or not cats only in both of these left and right sub-branches.
+
+## 中文翻译
+
+### 知识点：纯度（Purity）
+
+**是什么？**
+纯度指节点中样本属于单一类别的程度。100%纯度意味着所有样本属于同一类别。
+
+**例子：**
+- 完美特征（如"是否有猫DNA"）→ 100%纯度
+- 实际特征（如"耳形"）→ 部分纯度
+
+**为什么？**
+- 纯节点可以直接做出预测
+- 无需进一步分裂
+- 决策更准确
+
+## 英文原文
+
+The second key decision you need to make when building a decision tree is to decide when do you stop splitting. The criteria that we use just now was until I know there's either 100 percent, all cats or a 100 percent of dogs and not cats. Because at that point is seems natural to build a leaf node that just makes a classification prediction.
+
+## 中文翻译
+
+### 知识点：停止条件
+
+**是什么？**
+决定何时停止分裂节点，创建叶节点。
+
+**常见停止条件：**
+1. 节点100%属于单一类别（纯度达标）
+2. 树达到最大深度
+3. 信息增益低于阈值
+4. 节点样本数低于阈值
+
+**为什么？**
+- 防止过拟合
+- 控制树的大小
+- 提高泛化能力
+
+**追问：为什么这些条件能防止过拟合？**
+- 限制树的复杂度
+- 避免学习噪声
+- 保持模型的泛化能力
+
+## 英文原文
+
+One reason you might want to limit the depth of the decision tree is to make sure for us to tree doesn't get too big and unwieldy and second, by keeping the tree small, it makes it less prone to overfitting.
+
+## 中文翻译
+
+### 知识点：树的深度与过拟合
+
+**是什么？**
+树的深度是从根节点到某节点的跳数。根节点深度为0。
+
+**为什么限制深度？**
+- 防止树过于复杂
+- 减少过拟合风险
+- 提高计算效率
+
+**追问：为什么深度大容易过拟合？**
+- 深度大 → 决策规则复杂
+- 可能学习训练数据中的噪声
+- 对新数据泛化能力差
+
+## 英文原文
+
+Another criteria you might use to decide to stop splitting might be if the improvements in the priority score, which you see in a later video of below a certain threshold. If splitting a node results in minimum improvements to purity or you see later is actually decreases in impurity. But if the gains are too small, they might not bother. Again, both to keep the trees smaller and to reduce the risk of overfitting.
+
+## 中文翻译
+
+### 知识点：信息增益阈值
+
+**是什么？**
+如果分裂带来的纯度提升（信息增益）太小，就不值得继续分裂。
+
+**为什么？**
+- 小增益可能来自噪声
+- 增加复杂度但不增加预测能力
+- 简化模型
+
+## 英文原文
+
+Finally, if the number of examples that a node is below a certain threshold, then you might also decide to stop splitting. For example, if at the root node we have split on the face shape feature, then the right branch will have had just three training examples with one cat and two dogs and rather than splitting this into even smaller subsets, if you decided not to split further sense of examples with just three of your examples, then you will just create a decision node.
+
+## 中文翻译
+
+### 知识点：最小样本数阈值
+
+**是什么？**
+如果节点中的样本数太少，停止分裂。
+
+**为什么？**
+- 样本太少 → 统计意义不足
+- 容易过拟合
+- 分裂结果不可靠
+
+**追问：为什么小样本不可靠？**
+- 可能不代表真实分布
+- 分裂决策基于噪声
+- 泛化能力差
+
+## 英文原文
+
+When I look at decision tree learning algorithms myself, sometimes I feel like, boy, there's a lot of different pieces and lots of different things going on in this algorithm. Part of the reason it might feel is in the evolution of decision trees. There was one researcher that proposed a basic version of decision trees and then a different researcher said, oh, we can modify this thing this way, such as his new criteria for splitting. Then a different researcher comes up with a different thing like, oh, maybe we should stop sweating when it reaches a certain maximum depth. Over the years, different researchers came up with different refinements to the algorithm.
+
+## 中文翻译
+
+### 知识点：决策树算法的演进
+
+**是什么？**
+决策树算法是多年研究的积累，不同研究者提出了不同的改进。
+
+**历史演进：**
+1. 基本决策树
+2. 新的分裂准则（如信息增益）
+3. 停止条件（如最大深度）
+4. 剪枝技术
+
+**为什么？**
+- 每个改进解决特定问题
+- 组合起来形成强大算法
+- 开源库提供好的默认值
+
+**追问：为什么算法看起来"复杂"？**
+- 多年研究的积累
+- 不同研究者的贡献
+- 但各部分协调工作

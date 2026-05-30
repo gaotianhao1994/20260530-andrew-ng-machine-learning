@@ -1,0 +1,80 @@
+# Making Recommendations 推荐系统简介
+
+## 英文原文
+
+Welcome to this second to last week of the machine learning specialization. I'm really happy that together, almost all the way to the finish line. What we'll do this week is discuss recommended systems. This is one of the topics that has received quite a bit of attention in academia. But the commercial impact and the actual number of practical use cases of recommended systems seems to me to be even vastly greater than the amount of attention it has received in academia.
+
+Every time you go to an online shopping website like Amazon or a movie streaming sites like Netflix or go to one of the apps or sites that do food delivery. Many of these sites will recommend things to you that they think you may want to buy or movies they think you may want to watch or restaurants that they think you may want to try out.
+
+And for many companies, a large fraction of sales is driven by their recommended systems. So today for many companies, the economics or the value driven by recommended systems is very large and so what we're doing this week is take a look at how they work. So with that let's dive in and take a look at what is a recommended system.
+
+## 中文翻译
+
+### 知识点：推荐系统的重要性
+
+**是什么？**
+推荐系统是一种信息过滤系统，预测用户对物品的评分或偏好，并据此推荐相关物品。
+
+**为什么？**
+- 商业价值巨大：许多公司的大部分销售额来自推荐
+- 用户体验提升：帮助用户发现感兴趣的内容
+- 信息过滤：解决信息过载问题
+
+**追问：为什么推荐系统比学术关注度更重要？**
+- 直接影响公司收入
+- 每天服务数十亿用户
+- 是互联网产品的核心功能之一
+
+## 英文原文
+
+预测电影排名的例子
+
+I'm going to use as a running example, the application of predicting movie ratings. So say you run a large movie streaming website and your users have rated movies using one to five stars. And so in a typical recommended system you have a set of users, here we have four users Alice, Bob Carol and Dave. Which have numbered users 1,2,3,4. As well as a set of movies Love at last, Romance forever, Cute puppies of love and then Nonstop car chases and Sword versus karate. And what the users have done is rated these movies one to five stars. Or in fact to make some of these examples a little bit easier. I'm not going to let them rate the movies from zero to five stars.
+
+## 中文翻译
+
+### 知识点：推荐系统问题定义
+
+**符号说明：**
+- n_u：用户数量
+- n_m：电影数量
+- r(i,j) = 1：用户j对电影i进行了评分
+- y(i,j)：用户j对电影i的评分
+
+**问题：**
+给定部分用户对部分电影的评分，预测用户对未评分电影的评分。
+
+**为什么？**
+- 帮助用户发现可能喜欢的电影
+- 提高用户满意度和留存率
+- 增加平台收入
+
+## 英文原文
+
+The notation I'm going to use is I'm going to use nu to denote the number of users. So in this example nu is equal to four because you have four users and nm to denote the number of movies or really the number of items. So in this example nm is equal to five because we have five movies.
+
+I'm going to set r(i,j)=1, if user j has rated movie i. So for example, use a one Dallas Alice has rated movie one but has not rated movie three and so r(1,1) =1, because she has rated movie one, but r( 3,1)=0 because she has not rated movie number three.
+
+Then finally I'm going to use y(i,j). J to denote the rating given by user j to movie i. So for example, this rating here would be that movie three was rated by user 2 to be equal to four. Notice that not every user rates every movie and it's important for the system to know which users have rated which movies. That's why we're going to define r(i,j)=1 if user j has rated movie i and will be equal to zero if user j has not rated movie i.
+
+## 中文翻译
+
+### 知识点：推荐系统数据结构
+
+**评分矩阵：**
+```
+           用户1  用户2  用户3  用户4
+电影1        5      ?      0      ?
+电影2        5      4      0      ?
+电影3        ?      ?      ?      ?
+电影4        0      0      5      0
+电影5        0      0      5      4
+```
+
+**问题：**
+- ? 表示用户未评分
+- 目标是预测这些缺失的评分
+
+**为什么？**
+- 用户通常只对少数物品评分
+- 需要预测用户对未评分物品的偏好

@@ -1,0 +1,120 @@
+Let's see an example of running gradient descent.
+让我们看一个运行梯度下降的例子。
+Here's the housing price prediction problem.
+这是房价预测问题。
+Here's the training data.
+这是训练数据。
+Now let's run gradient descent to find values for w and b.
+现在让我们运行梯度下降来找到 w 和 b 的值。
+This will cause the model to fit the data.
+这将使模型拟合数据。
+Let's look at the gradient descent process.
+让我们看看梯度下降的过程。
+Initialize w and b.
+初始化 w 和 b。
+Then iteratively update w and b.
+然后迭代更新 w 和 b。
+Each step reduces the cost J.
+每一步都降低代价 J。
+Eventually converges to the minimum.
+最终收敛到最小值。
+Here's the final line fit.
+这是最终的直线拟合。
+It seems to fit the data well.
+看起来很好地拟合了数据。
+The model can now predict prices for new houses.
+模型现在可以预测新房子的价格。
+For instance, if a friend has a 1250 square foot house,
+例如，如果一个朋友有一所 1250 平方英尺的房子，
+the model predicts a price of around $250,000.
+模型预测价格约为 25 万美元。
+To be more precise, the gradient descent
+更准确地说，梯度下降
+process is called batch gradient descent.
+过程被称为批量梯度下降。
+The term batch gradient descent refers
+术语批量梯度下降指的是
+to the fact that on every step of gradient descent, we're looking
+在梯度下降的每一步，我们都在看
+at all of the training examples, instead of just a subset
+所有的训练示例，而不是只看训练数据的子集。
+of the training data. So in computing gradient descent,
+所以在计算梯度下降时，
+when computing derivatives, we're computing the sum from i = 1 to m.
+当计算导数时，我们计算从 i = 1 到 m 的和。
+And batch gradient descent is
+批量梯度下降是
+looking at the entire batch of training examples at each update.
+在每次更新时查看整个批次的训练示例。
+I know that batch gradient descent may
+我知道批量梯度下降可能
+not be the most intuitive name, but this is what people in the machine
+不是最直观的名称，但这是机器
+learning community call it. If you've heard of
+学习社区中人们的称呼。如果你听说过
+the newsletter The Batch, that's published by DeepLearning.AI. The newsletter The batch was also named
+DeepLearning.AI 发布的通讯 The Batch。通讯 The batch 也是以机器学习中的这个概念命名的。
+for this concept in machine learning. And it turns out that there are other
+事实证明还有其他
+versions of gradient descent that do not look at the entire training set, but instead looks at smaller subsets of
+版本的梯度下降，它们不看整个训练集，而是在每次更新步骤时看训练数据的较小子集。
+the training data at each update step. But we'll use batch gradient descent for
+但我们将在线性回归中使用批量梯度下降。
+linear regression. So that's it for linear regression. Congratulations on getting through
+这就是线性回归。恭喜你完成了
+your first machine learning model. I hope you go and celebrate or I don't
+你的第一个机器学习模型。我希望你去庆祝或者我不知道
+know maybe take a nap in your hammock. In the optional lab that
+也许在你的吊床上小睡一会儿。在这个视频之后的
+follows this video. You'll see a review of the gradient
+可选实验中。你将看到梯度
+descent algorithm as well as how to implement it in code. You'll also see a plot that shows how
+下降算法的回顾以及如何在代码中实现它。你还将看到一个图表，显示
+the cost decreases as you continue training more iterations. And you'll also see a contour plot, seeing how the cost gets closer
+随着你继续训练更多迭代，代价如何降低。你还将看到一个等高线图，看到随着梯度下降找到越来越好的
+to the global minimum as gradient descent finds better and
+w 和 b 参数值，代价如何接近全局最小值。
+better values for the parameters w and b. So remember that to do the optional lab.
+所以记住要做可选实验。
+You just need to read and run the code. You will not need to write
+你只需要阅读和运行代码。你不需要自己写
+any code yourself and I hope you take a few moments to do that.
+任何代码，我希望你花一点时间做这件事。
+And also become familiar with the gradient
+还要熟悉梯度
+descent code because this will help you to implement this and
+下降代码，因为这将帮助你在将来自己实现这个和
+similar algorithms in the future yourself. Thanks for sticking with me through
+类似的算法。感谢你坚持和我一起完成
+the end of this last video for the first week and congratulations for
+第一周最后一个视频的结尾，恭喜你
+making it all the way here. You're on your way to becoming
+一路走到这里。你正在成为一名
+a machine learning person. In addition to the optional labs,
+机器学习从业者。除了可选实验，
+if you haven't done so yet. I hope you also check out the practice
+如果你还没有这样做。我希望你也查看练习
+quizzes, which are a nice way that you can double check your own
+测验，这是你可以再次检查自己对概念理解的好方法。
+understanding of the concepts. It's also totally fine, if you don't
+如果你第一次没有全部答对也完全没关系。
+get them all right the first time. And you can also take the quizzes multiple
+你也可以多次参加测验，
+times until you get the score that you want. You now know how to implement linear
+直到你得到你想要的分数。你现在知道如何实现单变量
+regression with one variable and that brings us to the close of this week. Next week, we'll learn to make linear
+线性回归，这标志着本周的结束。下周，我们将学习使线性
+regression much more powerful instead of one feature like size of a house, you learn how to get it to
+回归变得更强大，而不是像房屋大小这样的一个特征，你将学习如何让它与许多特征一起工作。
+work with lots of features. You'll also learn how to get
+你还将学习如何让它拟合非线性曲线。
+it to fit nonlinear curves. These improvements will make the algorithm
+这些改进将使算法
+much more useful and valuable. Lastly, we'll also go over some
+更加有用和有价值。最后，我们还将介绍一些
+practical tips that will really help for getting linear regression to
+实用技巧，这些技巧将真正帮助线性回归在实际应用中工作。
+work on practical applications. I'm really happy to have you
+很高兴你能和我一起在这门课程中，
+here with me in this class and I look forward to seeing you next week.
+我期待下周见到你。

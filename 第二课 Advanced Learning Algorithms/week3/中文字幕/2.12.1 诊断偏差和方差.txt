@@ -1,0 +1,162 @@
+The typical workflow
+of developing a machine learning
+system is that you have an idea and
+you train the model, and you almost
+always find that it doesn't work as well
+as you wish yet. When I'm training a
+machine learning model, it pretty much never works
+that well the first time. Key to the process of building machine learning
+system is how to decide what to do next in order to improve
+his performance. I've found across many
+different applications that looking at the bias and variance of a learning
+algorithm gives you very good guidance
+on what to try next. Let's take a look
+at what this means. You might remember
+this example from the first course on
+linear regression. Where given this dataset, if you were to fit a
+straight line to it, it doesn't do that well. We said that this algorithm has high bias or that it
+underfits this dataset. If you were to fit a
+fourth-order polynomial, then it has high-variance
+or it overfits. In the middle if you fit
+a quadratic polynomial, then it looks pretty good. Then I said that was just right. Because this is a problem
+with just a single feature x, we could plot the function
+f and look at it like this. But if you had more features, you can't plot f and visualize whether it's
+doing well as easily. Instead of trying to
+look at plots like this, a more systematic way to diagnose or to find out if your algorithm
+has high bias or high variance will be to
+look at the performance of your algorithm on
+the training set and on the cross validation set. In particular, let's look
+at the example on the left. If you were to compute J_train, how well does the algorithm
+do on the training set? Not that well. I'd say J train here would be high
+because there are actually pretty large errors between the examples and the actual
+predictions of the model. How about J_cv? J_cv would be if we had
+a few new examples, maybe examples like that, that the algorithm had
+not previously seen. Here the algorithm
+also doesn't do that well on examples that it
+had not previously seen, so J_cv will also be high. One characteristic of an
+algorithm with high bias, something that is under fitting, is that it's not even doing that well on
+the training set. When J_train is high, that is your strong indicator that this algorithm
+has high bias. Let's now look at the
+example on the right. If you were to compute J_train, how well is this doing
+on the training set? Well, it's actually doing
+great on the training set. Fits the training
+data really well. J_train here will be low. But if you were to evaluate this model on other houses
+not in the training set, then you find that J_cv, the cross-validation
+error, will be quite high. A characteristic signature or a characteristic Q that
+your algorithm has high variance will be of J_cv is much higher
+than J_train. In other words, it does
+much better on data it has seen than on data
+it has not seen. This turns out to be a strong indicator that your
+algorithm has high variance. Again, the point of
+what we're doing is that I'm computing J_train and J_cv and seeing if J _train is high or if J_cv is
+much higher than J_train. This gives you a sense, even if you can't
+plot to function f, of whether your algorithm has
+high bias or high variance. Finally, the chase
+in the middle. If you look at J_train, it's pretty low,
+so this is doing quite well on the training set. If you were to look at
+a few new examples, like those from, say, your cross-validation set, you find that J_cv is
+also a pretty low. J_train not being too high indicates this doesn't have
+a high bias problem and J_cv not being much worse than J_train this indicates that it doesn't have a high
+variance problem either. Which is why the quadratic model seems to be a pretty good
+one for this application. Let me share with you another
+view of bias and variance. To summarize, when d equals
+1 for a linear polynomial, J_train was high
+and J_cv was high. When d equals 4, J train was low, but J_cv is high. When d equals 2, both were pretty low. Let's now take a different
+view on bias and variance. In particular, on
+the next slide I'd like to show you how J_train and J_cv variance as a function of the degree of the
+polynomial you're fitting. Let me draw a figure where the horizontal
+axis, this d here, will be the degree of polynomial that we're fitting to the data. Over on the left we'll correspond
+to a small value of d, like d equals 1, which corresponds to
+fitting straight line. Over to the right we'll
+correspond to, say, d equals 4 or even
+higher values of d. We're fitting this
+high order polynomial. So if you were to
+plot J train or W, B as a function of the
+degree of polynomial, what you find is that as you fit a higher and higher
+degree polynomial, here I'm assuming we're
+not using regularization, but as you fit a higher and
+higher order polynomial, the training error
+will tend to go down because when you have a very
+simple linear function, it doesn't fit the
+training data that well, when you fit a
+quadratic function or third order polynomial or
+fourth-order polynomial, it fits the training
+data better and better. As the degree of
+polynomial increases, J train will typically go down. Next, let's look at J_cv, which is how well does it do on data that it did
+not get to fit to? What we saw was
+when d equals one, when the degree of
+polynomial was very low, J_cv was pretty high
+because it underfits, so it didn't do well on
+the cross validation set. Here on the right as well, when the degree of polynomial
+is very large, say four, it doesn't do well on the
+cross-validation set either, and so it's also high. But if d was in-between say, a second-order polynomial, then it actually
+did much better. If you were to vary the
+degree of polynomial, you'd actually get a curve
+that looks like this, which comes down and
+then goes back up. Where if the degree of
+polynomial is too low, it underfits and so doesn't
+do the cross validation set, if it is too high, it overfits and also doesn't do well on the cross
+validation set. Is only if it's
+somewhere in the middle, that is just right, which is why the
+second-order polynomial in our example ends up with a lower cross-validation
+error and neither high bias
+nor high-variance. To summarize, how
+do you diagnose bias and variance in
+your learning algorithm? If your learning algorithm has high bias or it has
+undefeated data, the key indicator will
+be if J train is high. That corresponds to this
+leftmost portion of the curve, which is where J train as high. Usually you have J train and J_cv will be close
+to each other. How do you diagnose if
+you have high variance? While the key indicator
+for high-variance will be if J_cv is much greater than J train does double greater than sign in math
+refers to a much greater than, so this is greater, and this means much greater. This rightmost portion
+of the plot is where J_cv is much greater
+than J train. Usually J train
+will be pretty low, but the key indicator is whether J_cv is much greater
+than J train. That's what happens when we had fit a very high order polynomial
+to this small dataset. Even though we've just
+seen buyers in the areas, it turns out, in some cases, is possible to simultaneously have high bias and
+have high-variance. You won't see this happen that much for linear regression, but it turns out that if you're training
+a neural network, there are some
+applications where unfortunately you have high
+bias and high variance. One way to recognize
+that situation will be if J train is high, so you're not doing that well on the training set,
+but even worse, the cross-validation
+error is again, even much larger than
+the training set. The notion of high bias
+and high variance, it doesn't really happen for linear models
+applied to one deep. But to give intuition
+about what it looks like, it would be as if for
+part of the input, you had a very complicated
+model that overfit, so it overfits to
+part of the inputs. But then for some reason, for other parts of the input, it doesn't even fit the
+training data well, and so it underfits
+for part of the input. In this example, which
+looks artificial because it's a single
+feature input, we fit the training
+set really well and we overfit in
+part of the input, and we don't even fit
+the training data well, and we underfit the
+part of the input. That's how in some
+applications you can unfortunate end up with both
+high bias and high variance. The indicator for
+that will be if the algorithm does poorly
+on the training set, and it even does much worse
+than on the training set. For most learning applications, you probably have
+primarily a high bias or high variance problem rather than both
+at the same time. But it is possible sometimes they're both
+at the same time. I know that there's
+a lot of process, there are a lot of
+concepts on the slides, but the key takeaways are, high bias means is not even doing well on
+the training set, and high variance means, it does much worse on the cross validation set
+and the training set. Whenever I'm training a
+machine learning algorithm, I will almost always
+try to figure out to what extent
+the algorithm has a high bias or underfitting versus a high-variance
+when overfitting problem. This will give good guidance, as we'll see later this week, on how you can improve the
+performance of the algorithm. But first, let's take a look at how regularization
+effects the bias and variance of a learning algorithm
+because that will help you better understand when you
+should use regularization. Let's take a look at
+that in the next video.
+开发机器学习系统的典型工作流程是你有一个想法，你训练模型，你几乎总是发现它还没有像你希望的那样工作。当我训练机器学习模型时，它几乎从来没有第一次就工作得那么好。构建机器学习系统过程的关键是如何决定下一步做什么来改进其性能。我在许多不同的应用中发现，查看学习算法的偏差和方差可以给你关于下一步尝试什么的非常好的指导。让我们看看这意味着什么。你可能还记得第一门课程中关于线性回归的这个例子。给定这个数据集，如果你要用直线拟合它，它做得不是很好。我们说这个算法有高偏差或它对这个数据集欠拟合。如果你要用四次多项式拟合，那么它有高方差或它过拟合。在中间，如果你用二次多项式拟合，那么它看起来相当不错。然后我说那是刚刚好。因为这是一个只有单个特征x的问题，我们可以绘制函数f并像这样查看它。但如果你有更多特征，你不能绘制f并轻松地可视化它是否做得很好。不是试图看这样的图，诊断或找出你的算法是否有高偏差或高方差的更系统的方法是查看你的算法在训练集和交叉验证集上的性能。特别是，让我们看左边的例子。如果你要计算J_train，算法在训练集上做得如何？不是很好。我会说这里的J train会很高，因为示例和模型的实际预测之间存在相当大的误差。J_cv呢？J_cv将是我们有一些新示例，也许是像那样的示例，算法以前没有见过的。在这里，算法在它以前没有见过的示例上也做得不是很好，所以J_cv也会很高。有高偏差的算法的一个特征，即欠拟合的东西，是它在训练集上甚至做得不是很好。当J_train很高时，这是你的算法有高偏差的强烈指示。现在让我们看右边的例子。如果你要计算J_train，这在训练集上做得如何？嗯，它在训练集上实际上做得很好。非常适合训练数据。这里的J_train会很低。但如果你要在不在训练集中的其他房屋上评估这个模型，那么你会发现J_cv，即交叉验证误差，会相当高。你的算法有高方差的特征标志或特征Q将是J_cv比J_train高得多。换句话说，它在它见过的数据上比在它没见过的数据上做得好得多。这被证明是你的算法有高方差的强烈指示。同样，我们正在做的重点是我在计算J_train和J_cv，看看J_train是否高，或者J_cv是否比J_train高得多。这给你一种感觉，即使你不能绘制函数f，你的算法是否有高偏差或高方差。最后，中间的情况。如果你看J_train，它相当低，所以这在训练集上做得相当好。如果你要看一些新示例，比如来自你的交叉验证集的那些，你会发现J_cv也相当低。J_train不太高表明这没有高偏差问题，J_cv不比J_train差太多表明它也没有高方差问题。这就是为什么二次模型似乎是这个应用的一个相当好的模型。让我与你分享偏差和方差的另一种观点。总结一下，当d等于1表示线性多项式时，J_train很高，J_cv很高。当d等于4时，J train很低，但J_cv很高。当d等于2时，两者都相当低。现在让我们对偏差和方差采取不同的观点。特别是，在下一张幻灯片上，我想向你展示J_train和J_cv如何作为你拟合的多项式次数的函数变化。让我画一个图，其中水平轴，这里的d，将是我们拟合数据的多项式次数。左边将对应于d的小值，如d等于1，对应于拟合直线。右边将对应于，比如说，d等于4甚至更高的d值。我们正在拟合这个高阶多项式。所以如果你要绘制J train或W, B作为多项式次数的函数，你发现的是，当你拟合越来越高次数的多项式时，这里我假设我们没有使用正则化，但当你拟合越来越高阶的多项式时，训练误差往往会下降，因为当你有一个非常简单的线性函数时，它不太适合训练数据，当你拟合二次函数或三阶多项式或四阶多项式时，它越来越适合训练数据。随着多项式次数的增加，J train通常会下降。接下来，让我们看看J_cv，即它在没有拟合的数据上做得如何？我们看到的是，当d等于1时，当多项式次数非常低时，J_cv相当高，因为它欠拟合，所以它在交叉验证集上做得不好。在右边也是，当多项式次数非常大，比如4时，它在交叉验证集上也做得不好，所以它也很高。但如果d在中间，比如二阶多项式，那么它实际上做得好得多。如果你要改变多项式次数，你实际上会得到一条看起来像这样的曲线，它下降然后又上升。如果多项式次数太低，它欠拟合，所以在交叉验证集上做得不好，如果它太高，它过拟合，在交叉验证集上也做得不好。只有当它在中间某处时，才是刚刚好，这就是为什么我们例子中的二阶多项式最终具有较低的交叉验证误差，既没有高偏差也没有高方差。总结一下，你如何诊断学习算法中的偏差和方差？如果你的学习算法有高偏差或它有欠拟合数据，关键指示将是J train是否高。这对应于曲线的最左边部分，即J train高的地方。通常你的J train和J_cv会彼此接近。你如何诊断你是否有高方差？高方差的关键指示将是J_cv是否远大于J train，数学中的双大于号表示远大于，所以这是大于，这意味着远大于。图的最右边部分是J_cv远大于J train的地方。通常J train会相当低，但关键指示是J_cv是否远大于J train。这就是当我们用非常高阶的多项式拟合这个小数据集时发生的情况。尽管我们刚刚在区域中看到了买家，事实证明，在某些情况下，可能同时有高偏差和高方差。你不会在线性回归中经常看到这种情况，但事实证明，如果你正在训练神经网络，有一些应用不幸地你有高偏差和高方差。识别这种情况的一种方式将是如果J train很高，所以你在训练集上做得不是很好，但更糟糕的是，交叉验证误差再次比训练集大得多。高偏差和高方差的概念，它实际上不会发生在应用于一个深度的线性模型上。但为了给出它看起来像什么的直觉，它就像对于部分输入，你有一个非常复杂的模型过拟合，所以它对部分输入过拟合。但由于某种原因，对于其他部分的输入，它甚至不能很好地拟合训练数据，所以它对部分输入欠拟合。在这个例子中，它看起来是人工的，因为它是单个特征输入，我们很好地拟合了训练集，我们在部分输入上过拟合，我们甚至不能很好地拟合训练数据，我们对部分输入欠拟合。这就是在某些应用中你可能不幸地最终同时具有高偏差和高方差的方式。那个的指示将是如果算法在训练集上做得不好，而且它甚至比在训练集上做得更差。对于大多数学习应用，你可能主要有高偏差或高方差问题，而不是同时两者都有。但有时它们可能同时存在。我知道幻灯片上有很多过程，有很多概念，但关键要点是，高偏差意味着它在训练集上甚至做得不好，高方差意味着它在交叉验证集上比在训练集上做得差得多。每当我训练机器学习算法时，我几乎总是试图弄清楚算法在多大程度上有高偏差或欠拟合与高方差过拟合问题。这将给我们将在本周晚些时候看到的关于如何改进算法性能的良好指导。但首先，让我们看看正则化如何影响学习算法的偏差和方差，因为这将帮助你更好地理解何时应该使用正则化。让我们在下一个视频中看看。

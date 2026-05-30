@@ -1,0 +1,85 @@
+# Welcome 英文原文
+
+Welcome to this third and final course of this specialization on unsupervised learning, recommender systems, and reinforcement learning.
+
+Give an extra set of tools
+
+Whereas in the first two courses, we spent a lot of time on supervised learning, in this third and final course, we'll talk about a new set of techniques that goes beyond supervised learning and we'll give you an extra set of powerful tools that I hope you enjoy adding to your tool sets and by the time you finish this course and finish this specialization, I think you'll be well on your way to being an expert in machine learning.
+
+Let's take a look. This week we'll start with supervised learning. In particular, you'll learn about clustering algorithms, which is a way of grouping data into clusters, as well as anomaly detection.
+
+Both of these are techniques used by many companies today, in important commercial applications.
+
+By the end of this week, you know how these algorithms work and be able to get them to work with yourself as well.
+
+In the second week, you will learn about recommender systems. When you go to a online shopping websites or a video streaming website, how does it recommend products or movies to you?
+
+Recommender systems is one of the most commercially important machine learning technologies, is moving many billions of dollars worth of value or products or other things around, is one of the technologies that receives surprisingly little attention from academia, despite how important it is.
+
+But in the second week, I hope you learn how these systems work and be able to implement one for yourself. If you are curious about how online ads systems work, the description of recommender systems will also give you a sense for how those large online ad tech companies decide what ads to show you.
+
+In the third and final week of this course, you'll learn about reinforcement learning. You may have read in the news about reinforcement learning being great at playing a variety of video games, even outperforming humans.
+
+I've also used reinforcement learning many times myself to control a variety of different robots.
+
+Even though reinforcement learning is a new and emerging technology, that is, the number of commercial applications of reinforcement learning is not nearly as large as the other techniques covered in this week or in previous weeks, is a technology that is exciting and is opening up a new frontier to what you can get learning algorithms to do.
+
+In the final week, you implement a reinforcement learning yourself and use it to land a simulated moon lander. When you see that working for yourself with your own code, later in this course, I think you'll be impressed by what you can get reinforcement learning to do.
+
+I'm really excited to be here with you to talk about unsupervised learning, recommender systems, and reinforcement learning.
+
+Let's go on to the next video where you learn about an important unsupervised learning algorithm called a clustering algorithm.
+
+## 中文翻译
+
+### 知识点：课程概述
+
+**是什么？**
+这是机器学习专项课程的第三门也是最后一门课程,涵盖无监督学习、推荐系统和强化学习三大主题。
+
+**为什么？**
+前两门课程主要关注监督学习,而实际应用中存在大量无监督学习场景。这门课程补充了监督学习之外的重要技术工具集,帮助学习者成为更全面的机器学习专家。
+
+**追问**:为什么需要学习这些技术?
+- 监督学习需要标注数据,成本高昂
+- 无监督学习可以从无标签数据中发现模式
+- 推荐系统和强化学习有巨大的商业价值和应用前景
+
+### 知识点：本周学习内容
+
+**是什么？**
+本周将学习两个关键的无监督学习算法:聚类算法和异常检测。
+
+**为什么？**
+聚类算法可以将数据自动分组,异常检测可以识别异常事件,这两种技术在许多公司的重要商业应用中被广泛使用。
+
+**追问**:为什么先学习这两种算法?
+- 它们是无监督学习的基础算法
+- 有大量实际商业应用场景
+- 相对容易理解和实现
+
+### 知识点：推荐系统
+
+**是什么？**
+推荐系统是第二周的学习内容,用于在线购物网站和视频流媒体网站推荐产品或电影。
+
+**为什么？**
+推荐系统是商业价值最大的机器学习技术之一,每年影响数十亿美元的产品销售,但在学术界受到的关注相对较少。
+
+**追问**:为什么推荐系统商业价值巨大?
+- 直接影响用户购买决策
+- 提高用户体验和平台粘性
+- 为企业带来显著收入增长
+
+### 知识点：强化学习
+
+**是什么？**
+强化学习是第三周的学习内容,可以用于玩游戏、控制机器人、着陆模拟月球着陆器等。
+
+**为什么？**
+强化学习是一项令人兴奋的新兴技术,正在开辟学习算法能力的新前沿,尽管目前商业应用相对较少,但潜力巨大。
+
+**追问**:为什么强化学习商业应用较少?
+- 技术相对新颖,还在发展中
+- 需要大量训练和试错
+- 适用于特定场景(如机器人控制、游戏)

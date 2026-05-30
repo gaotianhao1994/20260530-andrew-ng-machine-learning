@@ -1,0 +1,84 @@
+# Summary and thank you 总结与感谢
+
+## 英文原文
+
+Congratulations on reaching the end of this specialization on machine learning. You've come a long way. In the first course, you learned about supervised learning, including linear regression and logistic regression, as well as practical aspects of machine learning like how to split data into training, cross-validation, and test sets.
+
+In the second course, you learned about neural networks and deep learning. You learned how to build and train neural networks, and also about practical advice for building machine learning systems, like bias and variance, and learning curves.
+
+In this third course, you learned about unsupervised learning, including clustering and anomaly detection. You also learned about recommender systems, and finally, reinforcement learning. You've now learned about the major types of machine learning: supervised learning, unsupervised learning, and reinforcement learning.
+
+Machine learning is a powerful technology that is transforming many industries. I hope you'll use what you've learned to build exciting applications and to make a positive impact on the world.
+
+Thank you for taking this specialization. It has been a pleasure to be your instructor. I hope you enjoyed learning about machine learning as much as I enjoyed teaching it. Best wishes for your future endeavors in machine learning!
+
+## 中文翻译
+
+### 知识点：课程总结
+
+**第一课：监督学习**
+- 线性回归
+- 逻辑回归
+- 数据划分（训练集、交叉验证集、测试集）
+
+**第二课：深度学习**
+- 神经网络
+- 偏差与方差
+- 学习曲线
+- 实践建议
+
+**第三课：无监督学习与强化学习**
+- 聚类
+- 异常检测
+- 推荐系统
+- 强化学习
+
+**为什么？**
+你现在掌握了机器学习的三大支柱：监督学习、无监督学习和强化学习。
+
+**追问：下一步应该做什么？**
+- 实践项目
+- 深入学习特定领域
+- 关注最新研究进展
+
+### 知识点：机器学习的力量
+
+**是什么？**
+机器学习是一项强大的技术，正在改变许多行业。
+
+**应用领域：**
+- 医疗健康
+- 金融
+- 交通
+- 娱乐
+- 更多...
+
+**为什么？**
+机器学习可以从数据中学习模式，做出预测和决策。
+
+**追问：如何产生积极影响？**
+- 解决实际问题
+- 提高效率
+- 改善生活质量
+- 负责任地使用技术
+
+### 知识点：感谢与祝福
+
+**感谢：**
+- 感谢你完成这个专项课程
+- 很荣幸能成为你的导师
+- 希望你享受学习的过程
+
+**祝福：**
+- 祝你在机器学习的道路上取得成功
+- 希望你用所学知识创造价值
+- 期待看到你的成就
+
+**为什么？**
+学习是一段旅程，你已经迈出了重要的一步。
+
+**追问：学习的意义是什么？**
+- 掌握新技能
+- 解决问题
+- 创造价值
+- 终身成长

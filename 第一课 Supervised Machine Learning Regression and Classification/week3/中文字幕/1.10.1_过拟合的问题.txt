@@ -1,0 +1,28 @@
+In this video, let's look at the problem of overfitting.
+在这个视频中，让我们看看过拟合问题。
+Overfitting is a problem that can occur when training machine learning models.
+过拟合是训练机器学习模型时可能出现的问题。
+Let's look at an example using linear regression. Suppose we have a training set like this.
+让我们看一个使用线性回归的例子。假设我们有一个像这样的训练集。
+If we fit a straight line to this data, it might not capture the pattern well. This is called underfitting or high bias.
+如果我们用直线拟合这些数据，它可能无法很好地捕捉模式。这被称为欠拟合或高偏差。
+If we fit a quadratic function, it might fit the data well and generalize to new examples.
+如果我们用二次函数拟合，它可能很好地拟合数据并能推广到新示例。
+But if we fit a very high-degree polynomial, it might fit the training data perfectly but fail to generalize to new examples. This is called overfitting or high variance.
+但如果我们用非常高次的多项式拟合，它可能完美地拟合训练数据，但无法推广到新示例。这被称为过拟合或高方差。
+Overfitting occurs when the model fits the training data too well, including the noise, and doesn't generalize well to new, unseen data.
+当模型过于贴合训练数据（包括噪声）并且不能很好地推广到新的、未见过的数据时，就会发生过拟合。
+Similarly, overfitting can occur in classification problems. If we have a decision boundary that's too complex, it might overfit the training data.
+同样，过拟合也可能发生在分类问题中。如果我们的决策边界太复杂，它可能会过拟合训练数据。
+The key challenge in machine learning is to find a model that generalizes well to new examples, not just fitting the training data.
+机器学习的关键挑战是找到一个能很好地推广到新示例的模型，而不仅仅是拟合训练数据。
+There are several ways to address overfitting:
+有几种方法可以解决过拟合：
+1. Collect more training data - More data can help the model learn the true pattern rather than noise.
+1. 收集更多训练数据 - 更多数据可以帮助模型学习真正的模式而不是噪声。
+2. Use fewer features - If you have many features, you can select a subset of the most relevant ones.
+2. 使用更少的特征 - 如果你有很多特征，你可以选择最相关的特征子集。
+3. Use regularization - This technique discourages the model from learning overly complex patterns.
+3. 使用正则化 - 这种技术阻止模型学习过于复杂的模式。
+In the next video, we'll look at how regularization can help address overfitting.
+在下一个视频中，我们将看看正则化如何帮助解决过拟合。

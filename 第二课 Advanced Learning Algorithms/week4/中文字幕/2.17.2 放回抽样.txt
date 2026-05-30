@@ -1,0 +1,143 @@
+# Sampling with Replacement 有放回采样
+
+## 英文原文
+
+In order to build a tree ensemble, we're going to need a technique called sampling with replacement. Let's take a look at what that means. In order to illustrate how sampling with replacement works, I'm going to show you a demonstration of sampling with replacement using four tokens that are colored red, yellow, green, and blue.
+
+## 中文翻译
+
+### 知识点：有放回采样
+
+**是什么？**
+有放回采样是指从数据集中随机抽取样本，每次抽取后将样本放回，使得同一样本可能被多次选中。
+
+**为什么？**
+- 创建与原数据集相似但不同的新数据集
+- 为构建多个不同的决策树提供基础
+- 增加模型多样性
+
+**追问：为什么需要"有放回"？**
+- 如果不放回，每次得到相同的样本
+- 有放回允许样本重复
+- 产生不同的训练集
+
+## 英文原文
+
+I'm going to sample four times with replacement out of this bag. What that means, I'm going to shake it up, and can't see when I'm picking, pick out one token, turns out to be green. The term with replacement means that if I take out the next token, I'm going to take this, and put it back in, and shake it up again, and then take on another one, yellow. Replace it. That's a little replacement part. Then go again, blue replace it again, and then pick on one more, which is blue again. That sequence of tokens I got was green, yellow, blue, blue. Notice that I got blue twice, and didn't get red even a single time.
+
+## 中文翻译
+
+### 知识点：采样过程示例
+
+**演示：**
+袋中有4个彩色标记：红、黄、绿、蓝
+
+采样4次（有放回）：
+1. 取出绿色 → 放回
+2. 取出黄色 → 放回
+3. 取出蓝色 → 放回
+4. 取出蓝色 → 放回
+
+结果：绿、黄、蓝、蓝
+
+**关键观察：**
+- 蓝色被选中2次
+- 红色一次都没被选中
+
+**为什么？**
+- 有放回使得每个样本每次被选中的概率相同
+- 产生随机性和多样性
+
+## 英文原文
+
+If you were to repeat this sampling with replacement procedure multiple times, if you were to do it again, you might get red, yellow, red, green, or green, green, blue, red. Or you might also get red, blue, yellow, green. Notice that the with replacement part of this is critical because if I were not replacing a token every time I sample, then if I were to pour four tokens from my bag of four, I will always just get the same four tokens.
+
+## 中文翻译
+
+### 知识点：采样的随机性
+
+**多次采样结果示例：**
+- 第1次：绿、黄、蓝、蓝
+- 第2次：红、黄、红、绿
+- 第3次：绿、绿、蓝、红
+- 第4次：红、蓝、黄、绿
+
+**为什么"有放回"很关键？**
+- 无放回：总是得到相同的4个标记
+- 有放回：每次结果不同
+- 产生多样性
+
+**追问：为什么多样性重要？**
+- 不同训练集 → 不同决策树
+- 多个树投票 → 更稳健的预测
+- 减少单一模型的偏差
+
+## 英文原文
+
+The way that sampling with replacement applies to building an ensemble of trees is as follows. We are going to construct multiple random training sets that are all slightly different from our original training set. In particular, we're going to take our 10 examples of cats and dogs. We're going to put the 10 training examples in a theoretical bag. Please don't actually put a real cat or dog in a bag. That sounds inhumane, but you can take a training example and put it in a theoretical bag if you want.
+
+## 中文翻译
+
+### 知识点：应用于决策树集成
+
+**是什么？**
+将有放回采样应用于创建多个不同的训练集，每个训练集用于训练一棵决策树。
+
+**过程：**
+1. 将10个训练样本放入"虚拟袋子"
+2. 有放回地采样10次
+3. 得到新的训练集（可能包含重复样本）
+
+**为什么？**
+- 创建多个相似但不同的训练集
+- 训练多个不同的决策树
+- 组合成更强大的模型
+
+## 英文原文
+
+I'm using this theoretical bag, we're going to create a new random training set of 10 examples of the exact same size as the original data set. The way we'll do so is we're reaching and pick out one random training example. Let's say we get this training example. Then we put it back into the bag, and then again randomly pick out one training example and so you get that. You pick again and again and again. Notice now this fifth training example is identical to the second one that we had out there. But that's fine. You keep going and keep going, and we get another repeats the example, and so on and so forth. Until eventually you end up with 10 training examples, some of which are repeats. You notice also that this training set does not contain all 10 of the original training examples, but that's okay.
+
+## 中文翻译
+
+### 知识点：构建随机训练集
+
+**过程详解：**
+1. 从10个样本中随机选1个 → 放回
+2. 重复10次
+3. 得到新训练集（可能包含重复样本）
+
+**特点：**
+- 新训练集大小与原训练集相同
+- 可能包含重复样本
+- 可能缺少某些原始样本
+
+**为什么？**
+- 每个训练集略有不同
+- 训练出的决策树也不同
+- 组合后更稳健
+
+**追问：为什么允许重复和缺失？**
+- 这是统计学的特性
+- 产生多样性
+- 通过多次采样，每个样本被选中的期望次数相同
+
+## 英文原文
+
+That is part of the sampling with replacement procedure. The process of sampling with replacement, lets you construct a new training set that's a little bit similar to, but also pretty different from your original training set. It turns out that this would be the key building block for building an ensemble of trees. Let's take a look in the next video and how you could do that.
+
+## 中文翻译
+
+### 知识点：有放回采样的意义
+
+**是什么？**
+有放回采样是构建决策树集成的关键技术。
+
+**为什么重要？**
+- 创建多样化的训练集
+- 训练多样化的决策树
+- 组合成更强大的模型
+
+**追问：为什么这比单一决策树更好？**
+- 单一决策树对数据变化敏感
+- 多个树投票减少方差
+- 提高预测稳定性

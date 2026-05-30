@@ -1,0 +1,219 @@
+# Classification with Multiple Outputs 多标签分类（可选）
+
+## 英文原文
+
+You've learned about multi-class classification, where the output label Y can be any one of two or potentially many more than two possible categories. There's a different type of classification problem called a multi-label classification problem, which is where associate of each image, they could be multiple labels.
+
+## 中文翻译
+
+### 知识点：多标签分类
+
+**是什么？**
+多标签分类是指每个输入可以同时属于多个类别。
+
+**与多分类的区别：**
+- 多分类：每个输入属于一个类别
+- 多标签：每个输入属于多个类别
+
+**示例：**
+- 图像识别：一张图片中有猫和狗
+- 文本分类：一篇文章可能同时属于体育和政治
+
+## 英文原文
+
+Let me show you what I mean by that. If you're building a self-driving car or maybe a driver assistance system, then given a picture of what's in front of your car, you may want to ask a question like, is there a car or at least one car? Or is there a bus, or is there a pedestrian or are there any pedestrians?
+
+## 中文翻译
+
+### 知识点：自动驾驶示例
+
+**场景：**
+自动驾驶汽车的视觉系统
+
+**需要检测的对象：**
+- 汽车
+- 公交车
+- 行人
+
+**输出：**
+每个对象的存在与否（是/否）
+
+**示例：**
+```
+输入：前方道路图片
+输出：[汽车=是, 公交车=否, 行人=是]
+```
+
+## 英文原文
+
+In this case, there is a car, there is no bus, and there is at least one pedestrian or in this second image, no cars, no buses and yes to pedestrians and yes car, yes bus and no pedestrians. These are examples of multi-label classification problems because associated with a single input, image X are three different labels corresponding to whether or not there are any cars, buses, or pedestrians in the image.
+
+## 中文翻译
+
+### 知识点：多标签示例
+
+**示例1：**
+- 图片内容：有汽车，无公交车，有行人
+- 标签：[1, 0, 1]
+
+**示例2：**
+- 图片内容：无汽车，无公交车，有行人
+- 标签：[0, 0, 1]
+
+**示例3：**
+- 图片内容：有汽车，有公交车，无行人
+- 标签：[1, 1, 0]
+
+**为什么是多标签？**
+- 每个标签都是独立的二分类
+- 多个标签可以同时为真
+- 输出是向量而不是标量
+
+## 英文原文
+
+In this case, the target of the Y is actually a vector of three numbers, and this is as distinct from multi-class classification, where for, say handwritten digit classification, Y was just a single number, even if that number could take on 10 different possible values.
+
+## 中文翻译
+
+### 知识点：输出格式
+
+**多标签分类：**
+- 输出：向量
+- 每个元素是0或1
+- 长度等于类别数
+
+**多分类：**
+- 输出：标量
+- 取值范围：0到类别数-1
+
+**示例：**
+- 多标签：[1, 0, 1]（汽车=是，公交车=否，行人=是）
+- 多分类：2（数字2）
+
+## 英文原文
+
+How do you build a neural network for multi-label classification? One way to go about it is to just treat this as three completely separate machine learning problems. You could build one neural network to decide, are there any cars? The second one to detect buses and the third one to detect pedestrians.
+
+## 中文翻译
+
+### 知识点：解决方案1：多个独立网络
+
+**方法：**
+为每个标签训练一个独立的二分类网络。
+
+**架构：**
+- 网络1：检测汽车
+- 网络2：检测公交车
+- 网络3：检测行人
+
+**优点：**
+- 独立训练，互不影响
+- 可以针对每个任务单独调优
+
+**缺点：**
+- 计算资源消耗大
+- 无法共享特征提取
+- 训练和部署复杂
+
+## 英文原文
+
+But there's another way to do this, which is to train a single neural network to simultaneously detect all three of cars, buses, and pedestrians, which is, if your neural network architecture, looks like this, there's input X. First hidden layer offers a^1, second hidden layer offers a^2, and then the final output layer, in this case, we'll have three output neurals and we'll output a^3, which is going to be a vector of three numbers.
+
+## 中文翻译
+
+### 知识点：解决方案2：单网络多输出
+
+**架构：**
+```
+输入 X
+    ↓
+隐藏层1 → a^1
+    ↓
+隐藏层2 → a^2
+    ↓
+输出层 → a^3 = [a1, a2, a3]
+```
+
+**输出层：**
+- 3个输出神经元
+- 每个对应一个类别
+- 使用sigmoid激活函数
+
+**为什么？**
+- 共享特征提取
+- 计算效率高
+- 训练和部署简单
+
+## 英文原文
+
+Because we're solving three binary classification problems, so is there a car? Is there a bus? Is there a pedestrian? You can use a sigmoid activation function for each of these three nodes in the output layer, and so a^3 in this case will be a_1^3, a_2^3, and a_3^3, corresponding to whether or not the learning [inaudible] as a car and no bus, and no pedestrians in the image.
+
+## 中文翻译
+
+### 知识点：输出层设计
+
+**输出层：**
+- 每个输出神经元对应一个标签
+- 使用sigmoid激活函数
+- 输出范围：(0, 1)
+
+**解释：**
+- 每个神经元独立输出概率
+- 0.5为阈值，超过0.5视为存在
+- 多个标签可以同时为真
+
+**代码示例：**
+```python
+model = Sequential([
+    Dense(25, activation='relu'),
+    Dense(15, activation='relu'),
+    Dense(3, activation='sigmoid')  # 3个输出，sigmoid
+])
+```
+
+## 英文原文
+
+Multi-class classification and multi-label classification are sometimes confused with each other, and that's why in this video I want to share with you just a definition of multi-label classification problems as well, so that depending on your application, you could choose the right one for the job you want to do.
+
+## 中文翻译
+
+### 知识点：两种分类的区别
+
+**对比表格：**
+
+| 特性 | 多分类 | 多标签 |
+|-----|-------|-------|
+| 标签数量 | 一个 | 多个 |
+| 输出类型 | 标量 | 向量 |
+| 输出激活 | Softmax | Sigmoid |
+| 损失函数 | 分类交叉熵 | 二元交叉熵 |
+| 示例 | 数字识别 | 自动驾驶对象检测 |
+
+**如何选择？**
+- 每个输入只属于一个类别 → 多分类
+- 每个输入可以属于多个类别 → 多标签
+
+## 英文原文
+
+So that's it for multi-label classification. I find that sometimes multi-class classification and multi-label classification are confused with other, which is why I wanted to expressively, in this video, share with you what is multi-label classification, so that depending on your application you can choose to write to for the job that you want to do.
+
+## 中文翻译
+
+### 知识点：总结
+
+**多标签分类关键点：**
+
+1. **输出格式**：向量，每个元素是0或1
+2. **激活函数**：sigmoid（每个输出独立）
+3. **损失函数**：二元交叉熵
+4. **预测**：每个输出独立判断，超过阈值为正
+
+**应用场景：**
+- 图像多目标检测
+- 文本多主题分类
+- 产品多属性标注
+
+**为什么重要？**
+- 现实中很多问题是多标签的
+- 正确识别问题类型才能选择正确的模型
+- 避免混淆多分类和多标签

@@ -1,0 +1,237 @@
+# Improved Implementation of Softmax Softmax的改进实现
+
+## 英文原文
+
+The implementation that you saw in the last video of a neural network with a softmax layer will work okay. But there's an even better way to implement it. Let's take a look at what can go wrong with that implementation and also how to make it better.
+
+## 中文翻译
+
+### 知识点：数值稳定性问题
+
+**问题：**
+直接实现Softmax可能遇到数值精度问题。
+
+**为什么？**
+- 计算机使用有限精度浮点数
+- 指数运算可能溢出或下溢
+- 影响训练稳定性
+
+**追问：什么是数值溢出/下溢？**
+- 溢出：数值太大，超出表示范围
+- 下溢：数值太小，变为0
+- 都会导致计算错误
+
+## 英文原文
+
+Let me show you two different ways of computing the same quantity in a computer. Option 1, we can set x equals to 2/10,000. Option 2, we can set x equals 1 plus 1/10,000 minus 1 minus 1/10,000. If you simplify this expression, this turns out to be equal to 2/10,000.
+
+## 中文翻译
+
+### 知识点：数值精度示例
+
+**示例：**
+```python
+# 方法1：直接计算
+x1 = 2/10000
+# 结果：0.0002
+
+# 方法2：间接计算
+x2 = (1 + 1/10000) - (1 - 1/10000)
+# 结果：可能不是精确的0.0002
+```
+
+**为什么不同？**
+- 方法2涉及中间步骤
+- 每步都有舍入误差
+- 误差累积
+
+## 英文原文
+
+Because the computer has only a finite amount of memory to store each number, called a floating-point number in this case, depending on how you decide to compute the value 2/10,000, the result can have more or less numerical round-off error.
+
+## 中文翻译
+
+### 知识点：浮点数精度
+
+**浮点数限制：**
+- 有限位数表示
+- 存在舍入误差
+- 精度有限
+
+**常见问题：**
+- 大数吃小数：1e10 + 1 = 1e10
+- 溢出：e^1000 = inf
+- 下溢：e^-1000 = 0
+
+**追问：为什么这影响机器学习？**
+- 损失函数计算可能出错
+- 梯度计算可能不准确
+- 影响训练效果
+
+## 英文原文
+
+It turns out that while the way we have been computing the cost function for softmax is correct, there's a different way of formulating it that reduces these numerical round-off errors, leading to more accurate computations within TensorFlow.
+
+## 中文翻译
+
+### 知识点：改进方法
+
+**核心思想：**
+让TensorFlow优化计算顺序，减少数值误差。
+
+**方法：**
+- 不单独计算Softmax
+- 将Softmax和损失函数合并
+- TensorFlow自动优化
+
+**为什么有效？**
+- TensorFlow可以重排计算顺序
+- 避免中间结果的数值问题
+- 数学上等价但更稳定
+
+## 英文原文
+
+In TensorFlow, the recommended way is to use a linear activation for the output layer and specify from_logits=True in the loss function:
+
+```python
+model = Sequential([
+    Dense(25, activation='relu'),
+    Dense(15, activation='relu'),
+    Dense(10, activation='linear')  # 注意：linear而不是softmax
+])
+
+model.compile(
+    loss=SparseCategoricalCrossentropy(from_logits=True),
+    optimizer='adam'
+)
+```
+
+## 中文翻译
+
+### 知识点：推荐的TensorFlow实现
+
+**代码示例：**
+```python
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Dense
+from tensorflow.keras.losses import SparseCategoricalCrossentropy
+
+model = Sequential([
+    Dense(25, activation='relu'),
+    Dense(15, activation='relu'),
+    Dense(10, activation='linear')  # 输出logits
+])
+
+model.compile(
+    loss=SparseCategoricalCrossentropy(from_logits=True),
+    optimizer='adam'
+)
+```
+
+**关键点：**
+- 输出层使用`linear`激活
+- 损失函数设置`from_logits=True`
+- TensorFlow内部优化计算
+
+## 英文原文
+
+What this does is it sets the output layer to just use a linear activation function and it puts both the activation function (softmax) as well as the cross-entropy loss into the specification of the loss function.
+
+## 中文翻译
+
+### 知识点：from_logits=True的含义
+
+**工作原理：**
+1. 输出层输出logits（未归一化的分数）
+2. 损失函数内部计算Softmax
+3. TensorFlow优化计算顺序
+
+**为什么更好？**
+- 避免中间步骤的数值问题
+- 更稳定的梯度计算
+- 数学上等价
+
+**追问：什么是logits？**
+- 神经网络的原始输出
+- 未经过激活函数
+- 也叫"未归一化的对数概率"
+
+## 英文原文
+
+One downside of this code is it becomes a little bit less legible. But this causes TensorFlow to have a little bit less numerical roundoff error.
+
+## 中文翻译
+
+### 知识点：权衡
+
+**优点：**
+- 数值更稳定
+- 训练更可靠
+- 结果更准确
+
+**缺点：**
+- 代码可读性降低
+- 需要理解logits概念
+- 预测时需要额外步骤
+
+**为什么值得？**
+- 稳定性很重要
+- 避免训练失败
+- 提高最终性能
+
+## 英文原文
+
+After you've trained the model, when you're actually making a prediction, please be aware that if you were to calculate predictions equals model applied to say a new example X, these predictions are no longer A_1 through A_10. These are instead z_1 through z_10. If you want to get the probabilities, you still have to take these numbers and apply the softmax function to them.
+
+## 中文翻译
+
+### 知识点：预测时的注意事项
+
+**预测代码：**
+```python
+import tensorflow as tf
+
+# 获取logits
+logits = model.predict(X_new)
+
+# 转换为概率
+probabilities = tf.nn.softmax(logits)
+
+# 获取预测类别
+prediction = np.argmax(probabilities)
+```
+
+**为什么需要额外步骤？**
+- 模型输出的是logits
+- 需要手动应用Softmax
+- 才能得到概率分布
+
+**追问：为什么不直接输出概率？**
+- 训练时数值稳定性更重要
+- 预测时多一步计算可以接受
+- 这是工程上的权衡
+
+## 英文原文
+
+You now know how to do multi-class classification with a softmax output layer and also how to do it in a numerically stable way.
+
+## 中文翻译
+
+### 知识点：总结
+
+**两种实现方式对比：**
+
+| 方式 | 输出层激活 | 损失函数 | 数值稳定性 |
+|-----|-----------|---------|-----------|
+| 简单方式 | softmax | SparseCategoricalCrossentropy() | 一般 |
+| 推荐方式 | linear | SparseCategoricalCrossentropy(from_logits=True) | 更好 |
+
+**推荐流程：**
+1. 训练时使用`from_logits=True`
+2. 预测时手动应用Softmax
+3. 使用argmax获取预测类别
+
+**为什么？**
+- 数值稳定性至关重要
+- 避免训练中的数值问题
+- 保证训练成功

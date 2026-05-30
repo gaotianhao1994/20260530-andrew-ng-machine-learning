@@ -1,0 +1,158 @@
+So supervised learning algorithms learn to
+所以监督学习算法学习预测
+predict input, output or X to Y mapping. And in the last video you saw
+输入、输出或 X 到 Y 的映射。在上一个视频中你看到
+that regression algorithms, which is a type of supervised learning
+回归算法，这是一种监督学习算法，
+algorithm learns to predict numbers out of infinitely many possible numbers. There's a second major type of supervised
+学习从无限多个可能的数字中预测数字。还有第二种主要类型的监督
+learning algorithm called a classification algorithm. Let's take a look at what this means. Take breast cancer detection as
+学习算法称为分类算法。让我们看看这意味着什么。以乳腺癌检测作为
+an example of a classification problem. Say you're building
+分类问题的一个例子。假设你正在构建
+a machine learning system so that doctors can have a diagnostic
+一个机器学习系统，以便医生有一个诊断
+tool to detect breast cancer. This is important because early detection
+工具来检测乳腺癌。这很重要，因为早期发现
+could potentially save a patient's life. Using a patient's medical records
+可能挽救患者的生命。使用患者的医疗记录
+your machine learning system tries to figure out if a tumor that is a lump is
+你的机器学习系统试图弄清楚肿瘤，即肿块，是
+malignant meaning cancerous or dangerous. Or if that tumor, that lump is benign,
+恶性的，意味着癌变或危险。或者那个肿瘤，那个肿块是良性的，
+meaning that it's just a lump that isn't cancerous and
+意味着它只是一个肿块，不是癌变的，
+isn't that dangerous? Some of my friends have actually been
+也不是那么危险？我的一些朋友实际上一直在
+working on this specific problem. So maybe your dataset has
+研究这个具体问题。所以也许你的数据集有
+tumors of various sizes. And these tumors are labeled
+各种大小的肿瘤。这些肿瘤被标记
+as either benign, which I will designate in
+为良性，我将在本例中
+this example with a 0 or malignant, which will designate
+用 0 表示，或恶性，我将在本例中
+in this example with a 1. You can then plot your data
+用 1 表示。然后你可以在这样的图表上绘制数据
+on a graph like this where the horizontal axis represents
+，其中横轴代表
+the size of the tumor and the vertical axis takes
+肿瘤的大小，纵轴只取
+on only two values 0 or 1 depending on whether the tumor
+两个值 0 或 1，取决于肿瘤
+is benign, 0 or malignant 1. One reason that this is different from
+是良性，0 还是恶性 1。这与回归不同的一个原因是
+regression is that we're trying to predict only a small number of possible outputs or
+我们试图只预测少量可能的输出或
+categories. In this case two possible outputs 0 or 1, benign or malignant. This is different from regression
+类别。在这种情况下，两个可能的输出 0 或 1，良性或恶性。这与回归不同，
+which tries to predict any number, all of the infinitely many
+回归试图预测任何数字，所有无限多个
+number of possible numbers. And so the fact that there
+可能的数字。所以只有
+are only two possible outputs is what makes this classification. Because there are only
+两个可能的输出这一事实使得这成为分类。因为在这个例子中只有
+two possible outputs or two possible categories in this example, you can also plot this data
+两个可能的输出或两个可能的类别，你也可以像这样在一条线上绘制这个数据
+set on a line like this. Right now, I'm going to use two
+。现在，我将使用两种
+different symbols to denote the category using a circle an O
+不同的符号来表示类别，用圆圈 O
+to denote the benign examples and a cross to denote the malignant examples. And if new patients walks in for
+表示良性示例，用叉号表示恶性示例。如果有新患者进来进行
+a diagnosis and they have a lump that is this size,
+诊断，他们有一个这么大的肿块，
+then the question is, will your system classify this
+那么问题是，你的系统会将这个
+tumor as benign or malignant? It turns out that in classification
+肿瘤分类为良性还是恶性？事实证明，在分类
+problems you can also have more than two possible output categories. Maybe you're learning algorithm can
+问题中，你也可以有两个以上可能的输出类别。也许你的学习算法可以
+output multiple types of cancer diagnosis if it turns out to be malignant. So let's call two different types
+输出多种类型的癌症诊断，如果结果是恶性的。让我们把两种不同类型的
+of cancer type 1 and type 2. In this case the average would
+癌症称为类型 1 和类型 2。在这种情况下，算法会有
+have three possible output categories it could predict. And by the way in classification,
+三个可能的输出类别可以预测。顺便说一下，在分类中，
+the terms output classes and output categories are often
+术语输出类和输出类别经常
+used interchangeably. So what I say class or
+互换使用。所以当我说类或
+category when referring to the output, it means the same thing. So to summarize classification
+类别来指代输出时，它们意味着同一件事。所以总结一下，分类
+algorithms predict categories. Categories don't have to be numbers. It could be non numeric for example, it can predict whether a picture
+算法预测类别。类别不必是数字。它可以是非数字的，例如，它可以预测图片
+is that of a cat or a dog. And it can predict if a tumor is benign or
+是猫还是狗。它可以预测肿瘤是良性还是
+malignant. Categories can also be numbers like 0,
+恶性的。类别也可以是数字，如 0、
+1 or 0, 1, 2. But what makes classification
+1 或 0、1、2。但是使分类
+different from regression when you're interpreting the numbers
+在解释数字时与回归不同的是，分类预测少量有限的
+is that classification predicts a small finite limited set of possible
+可能输出类别集合，如 0、1 和 2，而不是
+output categories such as 0, 1 and 2 but not all possible numbers
+所有可能的数字
+in between like 0.5 or 1.7. In the example of supervised
+，如 0.5 或 1.7。在我们一直在看的监督学习示例中，
+learning that we've been looking at, we had only one input value
+我们只有一个输入值
+the size of the tumor. But you can also use more than one
+肿瘤的大小。但你也可以使用多个
+input value to predict an output. Here's an example,
+输入值来预测输出。这里有一个例子，
+instead of just knowing the tumor size, say you also have each
+除了知道肿瘤大小，假设你还有每个
+patient's age in years. Your new data set now has two inputs,
+患者的年龄（以年为单位）。你的新数据集现在有两个输入，
+age and tumor size. What in this new dataset we're going to
+年龄和肿瘤大小。在这个新数据集中，我们将
+use circles to show patients whose tumors are benign and crosses to show the
+用圆圈表示肿瘤良性的患者，用叉号表示
+patients with a tumor that was malignant. So when a new patient comes in, the doctor
+肿瘤恶性的患者。所以当新患者来时，医生
+can measure the patient's tumor size and also record the patient's age. And so given this, how can we predict if this patient's
+可以测量患者的肿瘤大小并记录患者的年龄。那么考虑到这些，我们如何预测这个患者的
+tumor is benign or malignant? Well, given the day said like this,
+肿瘤是良性还是恶性？好吧，给定这样的数据，
+what the learning algorithm might do is find some boundary that separates out
+学习算法可能会做的是找到一些边界来分离
+the malignant tumors from the benign ones. So the learning algorithm has to
+恶性肿瘤和良性肿瘤。所以学习算法必须
+decide how to fit a boundary line through this data. The boundary line found by the learning
+决定如何通过这些数据拟合边界线。学习算法找到的边界线
+algorithm would help the doctor with the diagnosis. In this case the tumor is
+将帮助医生进行诊断。在这种情况下，肿瘤
+more likely to be benign. From this example we have seen how
+更可能是良性的。从这个例子中，我们看到了如何使用
+to inputs the patient's age and tumor size can be used. In other machine learning problems often
+两个输入，患者的年龄和肿瘤大小。在其他机器学习问题中，通常需要
+many more input values are required. My friends who worked on breast cancer
+更多的输入值。我研究乳腺癌
+detection use many additional inputs, like the thickness of the tumor clump,
+检测的朋友们使用了许多额外的输入，如肿瘤团的厚度、
+uniformity of the cell size, uniformity of the cell shape and so on. So to recap supervised learning
+细胞大小的均匀性、细胞形状的均匀性等。所以回顾一下，监督学习
+maps input x to output y, where the learning algorithm learns
+将输入 x 映射到输出 y，其中学习算法从
+from the quote right answers. The two major types of supervised learning
+所谓的正确答案中学习。监督学习的两种主要类型
+our regression and classification. In a regression application like
+是回归和分类。在像预测房价这样的回归应用中，
+predicting prices of houses, the learning algorithm has to predict numbers from
+学习算法必须从无限多个可能的输出数字中预测数字。
+infinitely many possible output numbers. Whereas in classification the learning
+而在分类中，学习
+algorithm has to make a prediction of a category,
+算法必须预测一个类别，
+all of a small set of possible outputs. So you now know what is
+所有一个小集合的可能输出。所以你现在知道什么是
+supervised learning, including both regression and
+监督学习，包括回归和
+classification. I hope you're having fun. Next there's a second major
+分类。我希望你玩得开心。接下来有第二种主要
+type of machine learning called unsupervised learning. Let's go on to the next
+类型的机器学习称为无监督学习。让我们继续下一个
+video to see what that is
+视频看看那是什么

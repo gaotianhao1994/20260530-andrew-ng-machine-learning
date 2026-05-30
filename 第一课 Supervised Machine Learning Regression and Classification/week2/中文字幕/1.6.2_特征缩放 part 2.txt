@@ -1,0 +1,44 @@
+Let's look at how you can
+让我们看看如何
+implement feature scaling, to take features that take on very different
+实现特征缩放，将取非常不同
+ranges of values and skill them to have
+值范围的特征缩放为具有
+comparable ranges of values to each other. How do you actually
+彼此相当的范围值。你实际上如何
+scale features? Well, if x_1 ranges
+缩放特征？好吧，如果 x_1 范围
+from 3-2,000, one way to get a scale
+从 3 到 2,000，获得缩放
+version of x_1 is to take each original x1_ value
+版本 x_1 的一种方法是取每个原始 x1_ 值
+and divide by 2,000, the maximum of the range. The scale x_1 will range
+并除以 2,000，范围的最大值。缩放的 x_1 将范围
+from 0.15 up to one. Similarly, since x_2
+从 0.15 到 1。同样，由于 x_2
+ranges from 0-5, you can calculate a
+范围从 0 到 5，你可以通过取每个原始 x_2
+scale version of x_2 by taking each original x_2
+并除以 5 来计算缩放版本的 x_2，
+and dividing by five, which is again the maximum. So the scale is x_2 will
+这也是最大值。所以缩放的 x_2 将
+now range from 0-1. If you plot the scale to
+现在范围从 0 到 1。如果你在图表上绘制缩放的
+x_1 and x_2 on a graph, it might look like this. In addition to dividing
+x_1 和 x_2，它可能看起来像这样。除了除以
+by the maximum, you can also do what's
+最大值之外，你还可以做所谓的
+called mean normalization. What this looks like is, you start with the original
+均值归一化。这看起来像是，你从原始
+features and then you re-scale them so that both of them are centered
+特征开始，然后重新缩放它们，使它们都以
+around zero. Whereas before they only had
+零为中心。而之前它们只有
+values greater than zero, now they have both negative
+大于零的值，现在它们有负
+and positive values that may be usually between
+和正值，通常可能在
+negative one and plus one. To calculate the mean
+负一和正一之间。为了计算 x_1 的均值
+normalization of x_1, first find the average, also called the mean of
+归一化，首先找到训练集上 x_1 的平均值，也称为均值，让我们称这个均值为 Mu_1，这是希腊字母 Mu。例如，你可能发现特征 1 的平均值 Mu_1 是 600 平方英尺。让我们取每个 x_1，减去均值 Mu_1，然后除以差值 2,000 减去 300，其中 2,000 是最大值，300 是最小值，如果你这样做，你会得到归一化的 x_1 范围从负 0.18 到 0.82。同样，为了均值归一化 x_2，你可以计算特征 2 的平均值。例如，Mu_2 可能是 2.3。然后你可以取每个 x_2，减去 Mu_2 并除以 5 减去 0。同样，最大值 5 减去均值，即 0。均值归一化的 x_2 现在范围从负 0.46 到 0.54。如果你使用均值归一化的 x_1 和 x_2 绘制训练数据，它可能看起来像这样。还有最后一种常见的重新缩放方法叫做 Z 分数归一化。为了实现 Z 分数归一化，你需要计算每个特征的所谓标准差。如果你不知道什么是标准差，不用担心，本课程不需要你知道。或者如果你听说过正态分布或钟形曲线，有时也称为高斯分布，这就是正态分布的标准差的样子。但如果你没听说过这个，你也不需要担心。但如果你确实知道什么是标准差，那么为了实现 Z 分数归一化，你首先计算均值 Mu，以及每个特征的标准差，通常用小写希腊字母 Sigma 表示。例如，也许特征 1 的标准差是 450，均值是 600，那么为了 Z 分数归一化 x_1，取每个 x_1，减去 Mu_1，然后除以标准差，我将用 Sigma 1 表示。你可能会发现 Z 分数归一化的 x_1 现在范围从负 0.67 到 3.1。同样，如果你计算第二个特征的标准差为 1.4，均值为 2.3，那么你可以计算 x_2 减去 Mu_2 除以 Sigma_2，在这种情况下，Z 分数归一化的 x_2 可能现在范围从负 1.6 到 1.9。如果你在图表上绘制归一化的 x_1 和 x_2 上的训练数据，它可能看起来像这样。作为经验法则，当执行特征缩放时，你可能想要旨在使特征范围从大约负一到大约正一，对于每个特征 x。但这些值，负一和正一可以稍微宽松一些。如果特征范围从负 3 到正 3 或负 0.3 到正 0.3，所有这些都是完全可以的。如果你有一个特征 x_1 最终在 0 和 3 之间，那不是问题。如果你想，你可以重新缩放它，但如果你不重新缩放它，它也应该可以工作。或者如果你有一个不同的特征 x_2，其值在负 2 和正 0.5 之间，同样，那没问题，重新缩放它没有坏处，但如果你不处理它可能也没问题。但如果另一个特征，像这里的 x_3，范围从负 100 到正 100，那么这取非常不同的值范围，比如从大约负一到正一。你可能最好重新缩放这个特征 x_3，使其范围更接近负一到正一。同样，如果你有一个特征 x_4 取非常小的值，比如在负 0.001 和正 0.001 之间，那么这些值太小了。这意味着你可能想要重新缩放它。最后，如果你的特征 x_5，比如医院患者体温的测量值范围从 98.6 到 105 华氏度怎么办？在这种情况下，这些值大约是 100，与其他缩放特征相比实际上相当大，这实际上会导致梯度下降运行得更慢。在这种情况下，特征重新缩放可能会有帮助。执行特征重新缩放几乎没有任何坏处。如有疑问，我鼓励你直接执行它。这就是特征缩放。有了这个小技术，你通常能够让梯度下降运行得更快。这就是特征缩放。无论有没有特征缩放，当你运行梯度下降时，你怎么知道，你怎么检查梯度下降是否真的在工作？它是否为你找到全局最小值或接近它的东西。在下一个视频中，让我们看看如何识别梯度下降是否收敛，然后在那个视频之后，这将导致讨论如何为梯度下降选择一个好的学习率。

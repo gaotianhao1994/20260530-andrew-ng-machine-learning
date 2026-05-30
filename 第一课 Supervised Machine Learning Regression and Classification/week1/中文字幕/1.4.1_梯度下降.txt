@@ -1,0 +1,86 @@
+Welcome back. In the last video, we saw visualizations of the cost function j
+欢迎回来。在上一个视频中，我们看到了代价函数 j 的可视化，
+and how you can try different choices of
+以及你如何尝试不同的
+the parameters w and b and see what cost
+参数 w 和 b 的选择，看看它们给你什么代价
+value they get you. It would be nice if we had a more systematic way to
+值。如果我们有一种更系统的方法来
+find the values of w and b, that results in the
+找到导致最小可能代价 j of w, b 的 w 和 b 的值，那就太好了。
+smallest possible cost, j of w, b. It turns out there's
+事实证明有一种
+an algorithm called gradient descent that
+叫做梯度下降的算法
+you can use to do that. Gradient descent is used all over the place
+你可以用来做到这一点。梯度下降在机器学习中被广泛使用，
+in machine learning, not just for linear regression, but for training
+不仅用于线性回归，还用于训练
+for example some of the most advanced
+例如一些最先进的
+neural network models, also called deep
+神经网络模型，也称为深度
+learning models. Deep learning models
+学习模型。深度学习模型
+are something you learned about in
+是你在第二门课程中学习的内容。
+the second course. Learning these two of
+学习梯度下降将为你提供机器学习中最重要的构建块之一。
+gradient descent will set you up with one of the most important building blocks
+in machine learning. Here's an overview of what we'll do with gradient descent. You have the cost
+这是我们将用梯度下降做的事情的概述。你有这里右边的代价
+function j of w, b right here that you
+函数 j of w, b，你
+want to minimize. In the example
+想要最小化。在我们目前看到的例子中，
+we've seen so far, this is a cost function
+这是线性回归的代价函数，
+for linear regression, but it turns out that
+但事实证明梯度下降是一个你可以用来尝试
+gradient descent is an algorithm that you can use to try to
+最小化任何函数的算法，不仅仅是线性回归的代价函数。
+minimize any function, not just a cost function
+for linear regression. Just to make this discussion on gradient descent more general, it turns out that
+为了使关于梯度下降的讨论更一般化，事实证明
+gradient descent applies to more
+梯度下降适用于更一般的
+general functions, including other cost
+函数，包括与具有
+functions that work with models that have
+两个以上参数的模型一起工作的其他代价函数。
+more than two parameters. For instance, if you
+例如，如果你
+have a cost function J as a function of w_1, w_2 up to w_n and b, your objective is to minimize j over the parameters
+有一个作为 w_1, w_2 直到 w_n 和 b 的函数的代价函数 J，你的目标是在参数
+w_1 to w_n and b. In other words, you
+w_1 到 w_n 和 b 上最小化 j。换句话说，你
+want to pick values for w_1 through w_n and b, that gives you the smallest
+想要选择 w_1 到 w_n 和 b 的值，给你最小的
+possible value of j. It turns out that
+可能 j 值。事实证明
+gradient descent is an algorithm
+梯度下降是一个
+that you can apply to try to minimize this
+你可以应用来尝试最小化这个
+cost function j as well. What you're going to do
+代价函数 j 的算法。你要做的是
+is just to start off with some initial
+只是从一些初始的
+guesses for w and b. In linear regression,
+w 和 b 的猜测开始。在线性回归中，
+it won't matter too much what the initial value are, so a common choice is
+初始值是什么不太重要，所以一个常见的选择是
+to set them both to 0. For example, you can set w to 0 and b to 0 as the initial guess. With the gradient
+将它们都设置为 0。例如，你可以将 w 设置为 0，b 设置为 0 作为初始猜测。有了梯度
+descent algorithm, what you're going to do is, you'll keep on changing the
+下降算法，你要做的是，你将继续每次稍微改变
+parameters w and b a bit every time to try to
+参数 w 和 b 以尝试
+reduce the cost j of w, b until hopefully j settles
+降低代价 j of w, b，直到希望 j 稳定
+at or near a minimum. One thing I should note is
+在或接近最小值。我应该注意的一件事是
+that for some functions j that may not be a bow
+对于某些可能不是弓
+shape or a hammock shape, it is possible for there to be more than one possible minimum. Let's take a look
+形或吊床形的函数 j，可能有多个可能的最小值。让我们看一个更复杂的表面图 j 的例子，看看梯度在做什么。这个函数不是平方误差代价函数。对于使用平方误差代价函数的线性回归，你总是得到弓形或吊床形。但这是如果你在训练神经网络模型时可能得到的一种代价函数。注意轴，即底部的 w 和 b 轴。对于不同的 w 和 b 值，你会得到这个表面上的不同点 j of w, b，其中某点表面的高度是代价函数的值。现在，让我们想象这个表面图实际上是一个稍微起伏的户外公园或高尔夫球场的视图，其中高点是山丘，低点是山谷。我想让你想象一下，如果你愿意的话，你正站在山上的这个点。如果这有助于你放松，想象那里有很多非常漂亮的绿草和蝴蝶和花朵，这是一个非常好的山丘。你的目标是从这里开始，尽可能高效地到达这些山谷之一的底部。梯度下降算法做的是，你将旋转 360 度环顾四周，问自己，如果我要在一个方向上迈出一小步，我想尽可能快地下山到一个山谷。我选择什么方向迈出那一小步？好吧，如果你想尽可能高效地走下山，事实证明，如果你站在山上的这个点环顾四周，你会注意到迈出下一步下山的最佳方向大致是那个方向。在数学上，这是最速下降的方向。这意味着当你迈出一小步时，这比你在任何其他方向上迈出的小步都能让你更快地下山。迈出第一步后，你现在在这里山上的这个点。现在让我们重复这个过程。站在这个新点上，你将再次旋转 360 度，问自己，我将朝什么方向迈出下一小步以便下山？如果你这样做并迈出另一步，你最终会朝那个方向移动一点，你可以继续。从这个新点，你可以再次环顾四周，决定什么方向会让你最快地下山。迈出另一步，再迈一步，等等，直到你发现自己在这个山谷的底部，在这个局部最小值，就在这里。你刚才做的是经历了梯度下降的多个步骤。事实证明，梯度下降有一个有趣的性质。记住你可以通过选择参数 w 和 b 的起始值来选择表面上的起始点。当你刚才执行梯度下降时，你是从这里这个点开始的。现在，想象如果你再次尝试梯度下降，但这次你选择一个不同的起始点，通过选择将你的起始点放在右边几步之遥的参数。如果你然后重复梯度下降过程，这意味着你环顾四周，在最速上升方向迈出一小步，所以你最终到了这里。然后你再次环顾四周，迈出另一步，等等。如果你第二次运行梯度下降，从我们第一次做的右边几步开始，那么你最终会到一个完全不同的山谷。右边这个不同的最小值。第一个和第二个山谷的底部都被称为局部最小值。因为如果你开始下第一个山谷，梯度下降不会带你到第二个山谷，如果你开始下第二个山谷也是如此，你会留在那个第二个最小值，而不会找到通往第一个局部最小值的路。这是梯度下降算法的一个有趣性质，你稍后会了解更多。在这个视频中，你看到了梯度下降如何帮助你下山。在下一个视频中，让我们看看你可以实现以使梯度下降工作的数学表达式。让我们继续下一个视频。

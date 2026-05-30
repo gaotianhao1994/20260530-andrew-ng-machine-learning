@@ -1,0 +1,199 @@
+Machine learning is creating tremendous economic value today. I think 99 percent of
+机器学习今天正在创造巨大的经济价值。我认为今天机器学习创造的
+the economic value created by machine
+经济价值的 99% 来自于
+learning today is through one type
+一种类型的机器学习，称为
+of machine learning, which is called
+监督学习。让我们来看看
+supervised learning. Let's take a look
+这意味着什么。
+at what that means. Supervised machine learning or more commonly,
+监督机器学习或更常见的说法，
+supervised learning, refers to algorithms
+监督学习，指的是学习
+that learn x to y or input to output mappings. The key characteristic of
+x 到 y 或输入到输出映射的算法。监督学习的关键特征是
+supervised learning is that you give your learning algorithm
+你给学习算法
+examples to learn from. That includes the right
+示例来学习。其中包括正确
+answers, whereby right answer, I mean, the correct label
+答案，所谓正确答案，我的意思是给定输入 x 的正确标签
+y for a given input x, and is by seeing
+y，正是通过看到
+correct pairs of input x and desired
+正确的输入 x 和期望的
+output label y that the learning algorithm
+输出标签 y 的配对，学习算法
+eventually learns to take just the input
+最终学会只接受输入
+alone without the output label and gives a reasonably accurate prediction
+而没有输出标签，并给出相当准确的预测
+or guess of the output. Let's look at some examples. If the input x is an email and the output
+或对输出的猜测。让我们看一些例子。如果输入 x 是一封电子邮件，输出
+y is this email, spam or not spam, this gives you your spam filter. Or if the input is
+y 是这封邮件是垃圾邮件还是非垃圾邮件，这给你垃圾邮件过滤器。或者如果输入是
+an audio clip and the algorithm's job is
+一个音频片段，算法的工作是
+output the text transcript, then this is speech recognition. Or if you want to
+输出文本转录，那么这就是语音识别。或者如果你想
+input English and have it output to
+输入英语并让它输出
+corresponding Spanish, Arabic, Hindi,
+相应的西班牙语、阿拉伯语、印地语、
+Chinese, Japanese, or something else translation, then that's machine translation. Or the most lucrative form
+中文、日语或其他语言的翻译，那就是机器翻译。或者今天最有利可图的监督学习形式
+of supervised learning today is probably used
+可能用于
+in online advertising. Nearly all the large
+在线广告。几乎所有大型
+online ad platforms have a learning algorithm that
+在线广告平台都有一个学习算法，
+inputs some information about an ad and some
+输入一些关于广告的信息和一些
+information about you and then tries to figure out if you will click
+关于你的信息，然后试图弄清楚你是否会点击
+on that ad or not. Because by showing
+那个广告。因为通过向你展示
+you ads they're just slightly more
+你稍微更有
+likely to click on, for these large
+可能点击的广告，对于这些大型
+online ad platforms, every click is revenue, this actually drives a lot of revenue for these companies. This is something I once
+在线广告平台来说，每次点击都是收入，这实际上为这些公司带来了大量收入。这是我曾经
+done a lot of work on, maybe not the most
+做过很多工作的事情，也许不是最
+inspiring application, but it certainly has a
+令人鼓舞的应用，但它确实在某些国家产生了
+significant economic impact in some countries today. Or if you want to build
+重大的经济影响。或者如果你想构建
+a self-driving car, the learning algorithm
+自动驾驶汽车，学习算法
+would take as input an image and some
+将接收图像和一些
+information from other sensors such as a radar or other things and then try
+来自其他传感器（如雷达或其他东西）的信息作为输入，然后尝试
+to output the position of, say, other cars so that your self-driving car can safely drive around
+输出其他汽车的位置，以便你的自动驾驶汽车可以安全地在
+the other cars. Or take manufacturing. I've actually done
+其他汽车周围行驶。或者以制造业为例。我实际上在
+a lot of work in this sector at learning AI. You can have a learning
+Landing AI 在这个领域做了很多工作。你可以让学习
+algorithm takes as input a picture of a
+算法接收一张
+manufactured product, say a cell phone that just
+制造产品的图片，比如刚刚
+rolled off the production line and have the learning
+下生产线的手机，并让学习
+algorithm output whether or not
+算法输出是否存在
+there is a scratch, dent, or other defect
+划痕、凹痕或其他缺陷
+in the product. This is called visual
+在产品中。这被称为视觉
+inspection and it's helping manufacturers reduce or prevent defects in their products. In all of these applications, you will first train your
+检测，它帮助制造商减少或防止产品缺陷。在所有这些应用中，你首先用输入 x 和正确答案的示例训练你的
+model with examples of inputs x and the right answers, that is the labels y. After the model has
+模型，即标签 y。在模型从这些输入、
+learned from these input, output, or x and y pairs, they can then take a
+输出或 x 和 y 配对中学习后，它们可以接受一个
+brand new input x, something it has
+全新的输入 x，它从未见过的东西，
+never seen before, and try to produce the appropriate
+并尝试产生适当的
+corresponding output y. Let's dive more deeply
+相应输出 y。让我们更深入地
+into one specific example. Say you want to predict housing prices based on
+研究一个具体例子。假设你想根据
+the size of the house. You've collected
+房屋大小预测房价。你收集了
+some data and say you plot the data and
+一些数据，并绘制数据，
+it looks like this. Here on the horizontal axis is the size of the
+看起来像这样。这里横轴是房屋的
+house in square feet. Yes, I live in the United States where we still use square feet. I know most of the world
+大小，以平方英尺为单位。是的，我住在美国，我们仍然使用平方英尺。我知道世界上大多数
+uses square meters. Here on the vertical axis is
+国家使用平方米。这里纵轴是
+the price of the house in, say, thousands of dollars. With this data, let's say a
+房屋价格，比如以千美元为单位。有了这些数据，假设
+friend wants to know what's the price for their
+一个朋友想知道他们
+750 square foot house. How can the learning
+750 平方英尺房子的价格。学习
+algorithm help you? One thing a learning algorithm might be able to do is say, for the straight line to the data and reading
+算法如何帮助你？学习算法可能能够做的一件事是，拟合一条直线到数据，并
+off the straight line, it looks like your
+从直线上读取，看起来你
+friend's house could be sold for maybe about, I don't know, $150,000. But fitting a
+朋友的房子可能可以卖大约，我不知道，15 万美元。但拟合
+straight line isn't the only learning
+直线不是唯一可以使用的
+algorithm you can use. There are others that could work better for this application. For example, routed and
+学习算法。还有其他可能更适合这个应用的算法。例如，与其
+fitting a straight line, you might decide that it's
+拟合直线，你可能决定
+better to fit a curve, a function that's slightly more complicated or more complex
+拟合一条曲线，一个比直线稍微复杂或更复杂的函数
+than a straight line. If you do that and make
+更好。如果你这样做并
+a prediction here, then it looks like, well, your friend's house could be
+在这里进行预测，那么看起来，好吧，你朋友的房子可能可以
+sold for closer to $200,000. One of the things you
+卖到接近 20 万美元。你在本课程后面将看到的
+see later in this class is how you can decide whether
+事情之一是如何决定是否
+to fit a straight line, a curve, or another function that is even
+拟合直线、曲线或其他更复杂的
+more complex to the data. Now, it doesn't seem
+函数到数据。现在，选择
+appropriate to pick the one that gives your
+给你
+friend the best price, but one thing you
+朋友最高价格的似乎不合适，但你将看到的一件事是
+see is how to get an algorithm to systematically choose the most
+如何让算法系统地选择最适合
+appropriate line or curve or other thing
+的直线或曲线或其他东西
+to fit to this data. What you've seen
+来拟合这些数据。你在本幻灯片中看到的
+in this slide is an example of
+是监督学习的一个例子。
+supervised learning. Because we gave the
+因为我们给了
+algorithm a dataset in which the so-called
+算法一个数据集，其中所谓的
+right answer, that is the label or the correct price y is given
+正确答案，即标签或正确的价格 y 被给出
+for every house on the plot. The task of the learning
+给图上的每栋房子。学习算法的任务是
+algorithm is to produce more of
+产生更多这些
+these right answers, specifically predicting what is the likely price for other houses like
+正确答案，特别是预测其他像你朋友的房子这样的房子的可能价格。
+your friend's house. That's why this is
+这就是为什么这是
+supervised learning. To define a little
+监督学习。为了定义更多
+bit more terminology, this housing price prediction is the particular type of
+术语，这个房价预测是监督学习的一种特定类型，
+supervised learning called regression. By regression, I
+称为回归。所谓回归，我的
+mean we're trying to predict a number from infinitely many possible numbers such as the house
+意思是我们试图从无限多个可能的数字中预测一个数字，比如我们例子中的房价，
+prices in our example, which could be 150,000 or 70,000 or 183,000 or any
+可能是 150,000 或 70,000 或 183,000 或
+other number in between. That's supervised
+之间的任何其他数字。这就是监督
+learning, learning input, output, or x to y mappings. You saw in this
+学习，学习输入、输出或 x 到 y 的映射。你在本
+video an example of regression where the task
+视频中看到了一个回归的例子，其中任务是
+is to predict number. But there's also a
+预测数字。但还有第二种主要类型的监督学习问题
+second major type of supervised learning problem
+称为分类。让我们在下一个视频中看看
+called classification. Let's take a look at what
+这意味着什么。
+that means in the next video.

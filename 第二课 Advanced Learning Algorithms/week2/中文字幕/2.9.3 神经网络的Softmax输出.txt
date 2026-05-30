@@ -1,0 +1,202 @@
+# Neural Network with Softmax Output 带Softmax输出的神经网络
+
+## 英文原文
+
+Let's look at how to build a neural network with a softmax output layer for multiclass classification. We'll use the handwritten digit recognition example where we want to classify digits 0-9.
+
+## 中文翻译
+
+### 知识点：Softmax输出层
+
+**是什么？**
+用于多分类问题的输出层，输出各类别的概率分布。
+
+**示例问题：**
+手写数字识别（0-9共10个类别）
+
+**为什么需要Softmax？**
+- 输出概率分布
+- 所有类别概率和为1
+- 选择概率最高的类别作为预测
+
+## 英文原文
+
+The architecture is similar to what we've seen before, but the output layer has 10 units (one for each digit) and uses softmax activation. The hidden layers still use ReLU activation.
+
+## 中文翻译
+
+### 知识点：网络架构
+
+**架构设计：**
+```
+输入层：784个单元（28×28像素图像展平）
+    ↓
+隐藏层1：25个单元，ReLU激活
+    ↓
+隐藏层2：15个单元，ReLU激活
+    ↓
+输出层：10个单元，Softmax激活
+```
+
+**为什么隐藏层用ReLU？**
+- 计算效率高
+- 梯度传播好
+- 实践效果最佳
+
+**为什么输出层用Softmax？**
+- 10个类别需要10个输出
+- Softmax输出概率分布
+- 概率和为1，便于解释
+
+## 英文原文
+
+Let's see the TensorFlow implementation:
+```python
+model = Sequential([
+    Dense(25, activation='relu'),
+    Dense(15, activation='relu'),
+    Dense(10, activation='softmax')
+])
+```
+
+## 中文翻译
+
+### 知识点：TensorFlow实现
+
+**完整代码：**
+```python
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Dense
+
+model = Sequential([
+    Dense(25, activation='relu', input_shape=(784,)),
+    Dense(15, activation='relu'),
+    Dense(10, activation='softmax')
+])
+
+model.compile(
+    loss='sparse_categorical_crossentropy',
+    optimizer='adam',
+    metrics=['accuracy']
+)
+
+model.fit(X_train, y_train, epochs=10)
+```
+
+**关键参数：**
+- `input_shape=(784,)`：输入是展平的图像
+- `Dense(10)`：10个类别
+- `activation='softmax'`：输出概率分布
+
+## 英文原文
+
+The output of the softmax layer is a vector of 10 probabilities. For example, if the input is an image of the digit 2, the output might look like:
+[0.01, 0.02, 0.85, 0.03, 0.01, 0.02, 0.02, 0.02, 0.01, 0.01]
+
+This means the model thinks there's an 85% chance it's digit 2.
+
+## 中文翻译
+
+### 知识点：输出解读
+
+**输出示例：**
+```
+输入：手写数字"2"的图像
+输出：[0.01, 0.02, 0.85, 0.03, 0.01, 0.02, 0.02, 0.02, 0.01, 0.01]
+       类别:  0     1     2     3     4     5     6     7     8     9
+```
+
+**解读：**
+- 类别2的概率最高（85%）
+- 预测结果：数字2
+
+**追问：为什么其他类别概率不是0？**
+- Softmax输出是概率分布
+- 模型有不确定性
+- 相似形状可能有相似概率
+
+## 英文原文
+
+To make a prediction, we simply take the index with the highest probability:
+```python
+prediction = np.argmax(model.predict(X_new))
+```
+
+## 中文翻译
+
+### 知识点：预测
+
+**预测代码：**
+```python
+import numpy as np
+
+# 获取概率分布
+probabilities = model.predict(X_new)
+
+# 获取预测类别
+prediction = np.argmax(probabilities)
+```
+
+**为什么用argmax？**
+- 返回最大值的索引
+- 对应概率最高的类别
+- 就是模型的预测结果
+
+## 英文原文
+
+The loss function for multiclass classification is categorical cross-entropy. If the true label is y and the predicted probability for class y is a_y, the loss is:
+Loss = -log(a_y)
+
+## 中文翻译
+
+### 知识点：损失函数
+
+**分类交叉熵公式：**
+$$L = -\sum_{j=1}^{N} y_j \log(a_j)$$
+
+**简化形式（真实类别为y）：**
+$$L = -\log(a_y)$$
+
+**为什么？**
+- 真实类别概率越高，损失越低
+- 鼓励模型给出高置信度预测
+- 概率为1时损失为0
+
+**示例：**
+```
+真实类别：2
+预测概率：a_2 = 0.85
+损失 = -log(0.85) = 0.07
+```
+
+## 英文原文
+
+In summary, for multiclass classification:
+1. Output layer has N units (one per class)
+2. Use softmax activation
+3. Use categorical cross-entropy loss
+4. Predict by taking argmax of output probabilities
+
+## 中文翻译
+
+### 知识点：总结
+
+**多分类网络设计要点：**
+
+| 要点 | 说明 |
+|-----|------|
+| 输出层单元数 | N（类别数） |
+| 输出层激活 | Softmax |
+| 损失函数 | Categorical Cross-Entropy |
+| 预测方法 | argmax(概率分布) |
+
+**完整流程：**
+```
+数据准备 → 构建模型 → 编译 → 训练 → 预测
+```
+
+**为什么这样设计？**
+- 输出层单元数匹配类别数
+- Softmax确保概率和为1
+- 交叉熵适合概率输出
+- argmax选择最可能类别

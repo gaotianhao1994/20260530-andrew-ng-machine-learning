@@ -1,0 +1,55 @@
+One of the reasons that
+deep learning researchers have been able to scale
+up neural networks, and thought really
+large neural networks over the last decade, is because neural networks
+can be vectorized. They can be implemented very efficiently using
+matrix multiplications. It turns out that parallel computing
+hardware, including GPUs, but also some CPU
+functions are very good at doing very large
+matrix multiplications. In this video, we'll
+take a look at how these vectorized implementations
+of neural networks work. Without these ideas, I
+don't think deep learning would be anywhere near a
+success and scale today. Here on the left is the
+code that you had seen previously of how you would
+implement forward prop, or forward propagation, in a single layer. X here is the input, W, the weights of
+the first, second, and third neurons, say, parameters B, and then this is the same code as
+which we saw before. This will output three numbers, say, like that. If you actually implement
+this computation, you get 1, 0, 1. It turns out you can develop a vectorized implementation
+of this function as follows. Set X to be equal to this. Notice the double
+square brackets. This is now a 2D array,
+like in TensorFlow. W is the same as before, and B, I'm now using B, is also a one by three 2D array. Then it turns out that
+all of these steps, this for loop inside, can be replaced with just
+a couple of lines of code, Z equals np.matmul. Matmul is how NumPy carries
+out matrix multiplication. Where now X and W
+are both matrices, and so you just
+multiply them together. It turns out that this for loop, all of these lines
+of code can be replaced with just a
+couple of lines of code, which gives a vectorized
+implementation of this function. You compute Z, which is now a matrix again, as numpy.matmul
+between A in and W, where here A in and
+W are both matrices, and matmul is how NumPy carries out a matrix
+multiplication. It multiplies two
+matrices together, and then adds the
+matrix B to it. Then A out is equal to the
+activation function g, that is the sigmoid function, applied element-wise
+to this matrix Z, and then you finally
+return A out. This is what the
+code looks like. Notice that in the
+vectorized implementation, all of these quantities, x, which is fed into the value
+of A in as well as W, B, as well as Z and A out, all of these are now 2D arrays. All of these are matrices. This turns out to be a very efficient
+implementation of one step of forward propagation through a dense layer
+in the neural network. This is code for a vectorized implementation of forward prop in a
+neural network. But what is this code doing and how does
+it actually work? What is this matmul
+actually doing? In the next two videos, both also optional, we'll go over matrix
+multiplication and how that works. If you're familiar
+with linear algebra, if you're familiar with
+vectors, matrices, transposes, and matrix multiplications, you can safely just
+quickly skim over these two videos and jump to
+the last video of this week. Then in the last video of
+this week, also optional, we'll dive into more
+detail to explain how matmul gives you this
+vectorized implementation. Let's go onto the next video, where we'll take a look at
+what matrix multiplication is.
+深度学习研究人员在过去十年中能够扩展神经网络并构建真正大型神经网络的原因之一是神经网络可以被向量化。它们可以使用矩阵乘法非常高效地实现。事实证明，并行计算硬件，包括GPU，以及一些CPU功能非常擅长执行非常大的矩阵乘法。在本视频中，我们将看看神经网络的这些向量化实现是如何工作的。没有这些想法，我认为深度学习不会取得今天这样的成功和规模。左边是你之前看到的关于你如何在单层中实现前向传播或前向传播的代码。这里的X是输入，W是第一个、第二个和第三个神经元的权重，比如，参数B，然后这与我们之前看到的代码相同。这将输出三个数字，比如那样。如果你实际实现这个计算，你会得到1、0、1。事实证明你可以如下开发这个函数的向量化实现。将X设置为等于这个。注意双方括号。这现在是一个2D数组，就像在TensorFlow中一样。W和以前一样，B，我现在使用B，也是一个一乘三的2D数组。然后事实证明，所有这些步骤，里面的这个for循环，可以被几行代码替换，Z等于np.matmul。Matmul是NumPy执行矩阵乘法的方式。现在X和W都是矩阵，所以你只需将它们相乘。事实证明，这个for循环，所有这些代码行可以被几行代码替换，这给出了这个函数的向量化实现。你计算Z，这现在又是一个矩阵，作为A in和W之间的numpy.matmul，这里A in和W都是矩阵，matmul是NumPy执行矩阵乘法的方式。它将两个矩阵相乘，然后将矩阵B加到它上面。然后A out等于激活函数g，即Sigmoid函数，逐元素应用于这个矩阵Z，然后你最终返回A out。这就是代码的样子。注意在向量化实现中，所有这些量，x，它被输入到A in的值以及W、B，以及Z和A out，所有这些现在都是2D数组。所有这些都是矩阵。这被证明是神经网络中通过dense层进行前向传播一步的非常高效的实现。这是神经网络中前向传播的向量化实现的代码。但是这段代码在做什么，它实际上是如何工作的？这个matmul实际上在做什么？在接下来的两个视频中，也都是可选的，我们将介绍矩阵乘法及其工作原理。如果你熟悉线性代数，如果你熟悉向量、矩阵、转置和矩阵乘法，你可以安全地快速浏览这两个视频并跳到本周的最后一个视频。然后在本周的最后一个视频中，也是可选的，我们将更详细地解释matmul如何给你这个向量化实现。让我们进入下一个视频，我们将看看矩阵乘法是什么。

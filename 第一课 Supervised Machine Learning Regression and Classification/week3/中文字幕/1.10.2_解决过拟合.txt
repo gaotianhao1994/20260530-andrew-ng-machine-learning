@@ -1,0 +1,35 @@
+In the last video, we saw the problem of overfitting.
+在上一个视频中，我们看到了过拟合问题。
+In this video, let's look at some ways to address overfitting.
+在这个视频中，让我们看看解决过拟合的一些方法。
+There are three main approaches to address overfitting:
+有三种主要方法可以解决过拟合：
+1. Collect more training data
+1. 收集更多训练数据
+2. Use fewer features (feature selection)
+2. 使用更少的特征（特征选择）
+3. Use regularization
+3. 使用正则化
+Let's look at each of these approaches.
+让我们看看每种方法。
+First, collecting more training data can help reduce overfitting. With more data, the model has more examples to learn from, and it's less likely to overfit to noise in a small dataset.
+首先，收集更多训练数据可以帮助减少过拟合。有了更多数据，模型有更多示例可以学习，不太可能过拟合小数据集中的噪声。
+Second, using fewer features can help. If you have many features, some of them might not be relevant or might cause overfitting. By selecting only the most relevant features, you can reduce overfitting.
+其次，使用更少的特征可以帮助。如果你有很多特征，其中一些可能不相关或可能导致过拟合。通过只选择最相关的特征，你可以减少过拟合。
+Third, regularization is a technique that adds a penalty term to the cost function to discourage the model from learning overly complex patterns.
+第三，正则化是一种向代价函数添加惩罚项的技术，用于阻止模型学习过于复杂的模式。
+Regularization works by adding a term to the cost function that penalizes large parameter values. This encourages the model to keep the parameters small, which leads to simpler models that are less likely to overfit.
+正则化通过向代价函数添加一个惩罚大参数值的项来工作。这鼓励模型保持参数较小，从而导致更简单的模型，不太可能过拟合。
+For example, in linear regression, the regularized cost function might look like:
+例如，在线性回归中，正则化代价函数可能看起来像：
+J(w,b) = (1/2m) * Σ(f(x^(i)) - y^(i))^2 + (λ/2m) * Σw_j^2
+The first term is the original cost function, and the second term is the regularization term. λ is the regularization parameter that controls the strength of regularization.
+第一项是原始代价函数，第二项是正则化项。λ 是控制正则化强度的正则化参数。
+If λ is very large, the model will keep all parameters very small, which might lead to underfitting.
+如果 λ 非常大，模型将保持所有参数非常小，这可能导致欠拟合。
+If λ is very small or zero, the regularization has little effect, and the model might overfit.
+如果 λ 非常小或为零，正则化几乎没有效果，模型可能会过拟合。
+By choosing an appropriate value for λ, we can balance between underfitting and overfitting.
+通过为 λ 选择适当的值，我们可以在欠拟合和过拟合之间取得平衡。
+In the next video, we'll look at how to implement regularization in the cost function.
+在下一个视频中，我们将看看如何在代价函数中实现正则化。

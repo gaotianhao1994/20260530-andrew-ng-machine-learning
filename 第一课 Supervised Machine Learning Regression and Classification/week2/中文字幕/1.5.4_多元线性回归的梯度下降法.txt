@@ -1,0 +1,15 @@
+I've learned about
+我学习了
+gradient descents about multiple linear regression
+多元线性回归的梯度下降和向量化。让我们把它们放在一起，使用向量化实现多元线性回归的梯度下降。这
+and also vectorization. Let's put it all together to implement gradient descent for multiple linear regression with vectorization. This
+会很酷。让我们快速回顾一下多元线性
+would be cool. Let's quickly review what multiple linear
+回归的样子。使用我们之前的符号，看看如何
+regression look like. Using our previous notation, let's see how you
+使用向量符号更简洁地编写它。我们有参数 w_1
+can write it more succinctly using
+vector notation. We have parameters w_1
+到 w_n 以及 b。但与其将 w_1 到 w_n 看作单独的数字，即单独的参数，让我们开始将
+to w_n as well as b. But instead of thinking of w_1 to w_n as separate numbers, that is separate parameters, let's start to collect
+所有 w 收集到一个向量 w 中，这样现在 w 是一个长度为 n 的向量。我们只是要将这个模型的参数看作向量 w 和 b，其中 b 仍然是一个数字，和以前一样。而之前我们必须找到多元线性回归像这样，现在使用向量符号，我们可以将模型写成 f_w, b of x 等于向量 w 与向量 x 的点积加上 b。记住这里的点积意味着什么。我们的代价函数可以定义为 J of w_1 through w_n, b。但与其将 J 看作这些不同参数 w_j 和 b 的函数，我们将 J 写成参数向量 w 和数字 b 的函数。这个 w_1 到 w_n 被这个向量 W 替换，J 现在接收这个向量 w 和一个数字 b 作为输入，返回一个数字。这是梯度下降的样子。我们将重复更新每个参数 w_j 为 w_j 减去 Alpha 乘以代价 J 的导数，其中 J 有参数 w_1 到 w_n 和 b。再次强调，我们只是将其写成向量 w 和数字 b 的 J。让我们看看实现梯度下降时这是什么样子，特别是让我们看看导数项。我们会看到，与只有一个特征相比，梯度下降在有多个特征时变得有点不同。这是当我们有一个特征的梯度下降时的样子。我们有 w 的更新规则和 b 的单独更新规则。希望这些对你来说很熟悉。这里的项是代价函数 J 关于参数 w 的导数。同样，我们有参数 b 的更新规则，对于单变量回归，我们只有一个特征。我们称那个特征为 xi，没有任何下标。现在，这是我们有 n 个特征的新符号，其中 n 是两个或更多。我们得到梯度下降的这个更新规则。将 w_1 更新为 w_1 减去 Alpha 乘以这里的这个表达式，这个公式实际上是代价 J 关于 w_1 的导数。右边关于 J 关于 w_1 的导数公式看起来与左边一个特征的情况非常相似。误差项仍然取预测 f of x 减去目标 y。一个区别是 w 和 x 现在是向量，就像左边的 w 现在变成右边的 w_1，左边的 xi 现在变成右边的 xi_1。类似地，这个更新规则用于 w_2，以此类推，直到 w_n。再次强调，这里的 x_i 是一个向量，包含 x_1、x_2，...，x_n。这个公式是代价 J 关于 w_2 的导数。最后，参数 b 的更新规则看起来像这样。再次强调，这里的 x_i 是一个包含所有特征的向量。所以这是多元线性回归的梯度下降算法。希望这看起来很熟悉。这里我们有参数 w1 到 wn 以及 b。我们想要更新 w1，设置 w1 等于 w1 减去学习率 alpha 乘以这个项，然后更新 w2，设置 w2 等于 w2 减去 alpha 乘以这个项，以此类推，直到 wn，更新 wn 等于 wn 减去 alpha 乘以这个项。然后更新 b。再次强调，这里我们使用向量 w，其中包含参数 w1 到 wn。使用向量化，你可以用一行代码实现整个 for 循环，w 等于 w 减去 alpha 乘以 d。其中 d 是一个包含导数项的向量。你不需要编写 for 循环，而是可以使用向量化在一行代码中同时更新所有 n 个参数。这更简洁，运行也更快。这就是向量化。现在，让我们看看向量化如何帮助实现多元线性回归的梯度下降。这是多元线性回归的梯度下降算法。希望这看起来很熟悉。这里我们有参数 w1 到 wn 以及 b。我们想要更新 w1，设置 w1 等于 w1 减去学习率 alpha 乘以这个项，然后更新 w2，设置 w2 等于 w2 减去 alpha 乘以这个项，以此类推，直到 wn，更新 wn 等于 wn 减去 alpha 乘以这个项。然后更新 b。再次强调，这里我们使用向量 w，其中包含参数 w1 到 wn。使用向量化，你可以用一行代码实现整个 for 循环，w 等于 w 减去 alpha 乘以 d。其中 d 是一个包含导数项的向量。你不需要编写 for 循环，而是可以使用向量化在一行代码中同时更新所有 n 个参数。这更简洁，运行也更快。这就是向量化。

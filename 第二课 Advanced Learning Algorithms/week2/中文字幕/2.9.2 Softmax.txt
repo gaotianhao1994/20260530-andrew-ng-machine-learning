@@ -1,0 +1,176 @@
+# Softmax Softmax函数
+
+## 英文原文
+
+Let's dive deeper into the softmax function. Softmax is a generalization of the sigmoid function to multiple classes. It takes a vector of raw scores (called logits) and converts them into probabilities.
+
+## 中文翻译
+
+### 知识点：Softmax函数
+
+**是什么？**
+Softmax将一组数值转换为概率分布，所有输出为正且和为1。
+
+**公式：**
+$$softmax(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{N} e^{z_j}}$$
+
+**为什么叫Softmax？**
+- "Soft"：输出是平滑的概率分布
+- "Max"：选择概率最大的类别
+- 相比"hard max"（直接选最大），更平滑可微
+
+**追问：什么是logits？**
+- 神经网络输出的原始分数
+- 未经激活函数处理
+- 也叫"未归一化的对数概率"
+
+## 英文原文
+
+The key properties of softmax are:
+1. All outputs are between 0 and 1
+2. All outputs sum to 1
+3. The largest input gets the largest probability
+4. It's differentiable, which is important for backpropagation
+
+## 中文翻译
+
+### 知识点：Softmax特性
+
+**四个关键特性：**
+
+| 特性 | 说明 |
+|-----|------|
+| 输出为正 | 所有输出在(0, 1)之间 |
+| 和为1 | 概率分布的必要条件 |
+| 保序性 | 最大输入对应最大概率 |
+| 可微分 | 支持反向传播训练 |
+
+**为什么重要？**
+- 输出为正：符合概率定义
+- 和为1：形成完整概率分布
+- 保序性：保持相对大小关系
+- 可微分：可以计算梯度
+
+## 英文原文
+
+Let's see why softmax is a generalization of sigmoid. For binary classification, if we have two outputs z1 and z2, then:
+- P(y=1) = e^z1 / (e^z1 + e^z2)
+- P(y=0) = e^z2 / (e^z1 + e^z2)
+
+If we define z = z1 - z2, this simplifies to:
+- P(y=1) = 1 / (1 + e^(-z)) = sigmoid(z)
+
+## 中文翻译
+
+### 知识点：Softmax与Sigmoid的关系
+
+**数学推导：**
+
+二分类Softmax：
+```
+P(y=1) = e^z1 / (e^z1 + e^z2)
+P(y=0) = e^z2 / (e^z1 + e^z2)
+```
+
+令 z = z1 - z2：
+```
+P(y=1) = e^z1 / (e^z1 + e^z2)
+       = e^(z+z2) / (e^(z+z2) + e^z2)
+       = e^z / (e^z + 1)
+       = 1 / (1 + e^(-z))
+       = sigmoid(z)
+```
+
+**结论：**
+- Sigmoid是N=2时Softmax的特例
+- Softmax是Sigmoid的推广
+
+**追问：为什么二分类通常用Sigmoid？**
+- 计算更简单
+- 只需一个输出
+- 等价于Softmax但更高效
+
+## 英文原文
+
+In practice, computing softmax naively can lead to numerical instability. If z values are very large, e^z can overflow. If z values are very negative, e^z can underflow. A common trick is to subtract the maximum value before computing softmax.
+
+## 中文翻译
+
+### 知识点：数值稳定性
+
+**问题：**
+- z很大时：e^z可能溢出
+- z很负时：e^z可能下溢
+
+**解决方案：**
+减去最大值后再计算
+$$softmax(z_i) = \frac{e^{z_i - max(z)}}{\sum_{j=1}^{N} e^{z_j - max(z)}}$$
+
+**为什么有效？**
+- 减去常数不改变结果
+- 最大值变为0，避免溢出
+- 其他值相应减小
+
+**示例：**
+```
+z = [1000, 1001, 999]
+直接计算：e^1000 溢出
+
+减去最大值：
+z' = [-1, 0, -2]
+softmax(z') = [0.09, 0.67, 0.24] ✓
+```
+
+## 英文原文
+
+In TensorFlow, softmax is implemented with numerical stability in mind. When you use the softmax activation, TensorFlow handles these numerical issues automatically.
+
+## 中文翻译
+
+### 知识点：TensorFlow中的实现
+
+**代码示例：**
+```python
+from tensorflow.keras.layers import Dense
+
+# 方法1：直接使用softmax
+Dense(10, activation='softmax')
+
+# 方法2：更稳定的方式（推荐）
+Dense(10, activation='linear')  # 输出logits
+# 在损失函数中处理
+loss = SparseCategoricalCrossentropy(from_logits=True)
+```
+
+**为什么from_logits=True更稳定？**
+- TensorFlow内部优化计算
+- 避免中间步骤的数值问题
+- 数学上等价但更稳定
+
+## 英文原文
+
+The derivative of softmax is also important for backpropagation. For a softmax output a_i with corresponding input z_i, the derivative with respect to z_i is:
+- ∂a_i/∂z_i = a_i(1 - a_i)
+- ∂a_j/∂z_i = -a_i * a_j (for j ≠ i)
+
+## 中文翻译
+
+### 知识点：Softmax的导数
+
+**导数公式：**
+
+对角元素（i = j）：
+$$\frac{\partial a_i}{\partial z_i} = a_i(1 - a_i)$$
+
+非对角元素（i ≠ j）：
+$$\frac{\partial a_j}{\partial z_i} = -a_i a_j$$
+
+**为什么重要？**
+- 反向传播需要计算梯度
+- Softmax的梯度与输出本身相关
+- 形成雅可比矩阵
+
+**追问：为什么与Sigmoid导数相似？**
+- Sigmoid导数：a(1-a)
+- Softmax对角导数：a_i(1-a_i)
+- 体现了两者的推广关系

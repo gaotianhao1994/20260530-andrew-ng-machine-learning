@@ -1,0 +1,64 @@
+The choice of features can have a huge impact on your learning
+特征的选择对你的学习
+algorithm's performance. In fact, for many
+算法性能有巨大影响。事实上，对于许多
+practical applications, choosing or entering
+实际应用，选择或输入
+the right features is a critical step to making
+正确的特征是使
+the algorithm work well. In this video, let's take a
+算法工作良好的关键步骤。在这个视频中，让我们
+look at how you can choose or engineer the most
+看看如何为你的学习算法选择或设计最
+appropriate features for your learning algorithm. Let's take a look at feature
+合适的特征。让我们通过回顾预测
+例子来看看特征
+engineering by revisiting the example of predicting
+工程。
+the price of a house. Say you have two
+房价的例子。假设你有两个
+features for each house. X_1 is the width of the lot size of the plots of land that
+每所房子的特征。X_1 是房屋建造土地的宽度
+the house is built on. This in real state is also called the frontage of the lot, and the second feature, x_2, is the depth
+。这在房地产中也称为地块的前沿，第二个特征 x_2 是房屋建造的矩形地块的深度
+of the lot size of, lets assume the rectangular plot of land that the
+house was built on. Given these two
+。给定这两个
+features, x_1 and x_2, you might build a model
+特征 x_1 和 x_2，你可能会建立这样的模型
+like this where f of x is w_1x_1 plus w_2x_2 plus b, where x_1 is the
+，其中 f of x 是 w_1x_1 加 w_2x_2 加 b，其中 x_1 是
+frontage or width, and x_2 is the depth. This model might work okay. But here's another
+前沿或宽度，x_2 是深度。这个模型可能工作得还可以。但这里有另一种
+option for how you might choose a
+选择如何在模型中使用这些特征的方法，可能更
+different way to use these features in the model that could be even
+有效。你可能会注意到
+more effective. You might notice
+土地的面积可以计算为前沿或
+that the area of the land can be calculated as the frontage or
+宽度乘以深度。你可能有一种直觉，土地的面积比前沿和深度
+width times the depth. You may have an intuition that the area of the land is more
+作为单独特征
+predictive of the price, than the frontage and depth
+as separate features. You might define a new feature, x_3, as x_1 times x_2. This new feature x_3 is equal to the area of
+更能预测价格。你可以定义一个新特征 x_3 为 x_1 乘以 x_2。这个新特征 x_3 等于土地的面积。
+the plot of land. With this feature, you can
+有了这个特征，你可以
+then have a model f_w, b of x equals w_1x_1 plus w_2x_2 plus w_3x_3 plus b so that the model can now
+建立一个模型 f_w, b of x 等于 w_1x_1 加 w_2x_2 加 w_3x_3 加 b，这样模型现在可以
+choose parameters w_1, w_2, and w_3, depending on whether
+根据数据选择参数 w_1、w_2 和 w_3，取决于前沿或
+the data shows that the frontage or the
+深度或土地面积 x_3 是否是预测房价最重要的因素。
+depth or the area x_3 of the lot turns out to be the most important thing for predicting the
+price of the house. What we just did,
+我们刚才做的，
+creating a new feature is an example of what's
+创建新特征是所谓的
+called feature engineering, in which you might
+特征工程的一个例子，其中你可能
+use your knowledge or intuition about the problem
+使用你对问题的知识或直觉
+to design new features usually by transforming or combining the
+来设计新特征，通常通过转换或组合问题的原始特征，以便让学习算法更容易做出准确预测。根据你对应用的洞察，而不是只采用你碰巧开始的特征，有时通过定义新特征，你可能能够获得更好的模型。这就是特征工程。事实证明，这种特征工程的一种变体，允许你拟合曲线、非线性函数到你的数据，而不仅仅是直线。让我们在下一个视频中看看如何做到这一点。

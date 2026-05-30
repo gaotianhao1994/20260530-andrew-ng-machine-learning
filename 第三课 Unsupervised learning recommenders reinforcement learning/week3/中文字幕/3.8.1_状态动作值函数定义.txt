@@ -1,0 +1,97 @@
+# State-Action Value Function 状态-动作价值函数
+
+## 英文原文
+
+When we start to develop reinforcement learning hours later this week, you see that there's a key quantity that reinforcement learning algorithm will try to compute and that's called the state action value function. Let's take a look at what this function is.
+
+The state action value function is a function typically denoted by the letter uppercase Q. And it's a function of a state you might be in as well as the action you might choose to take in that state and Q of s,a. Will give a number that equals the return. If you start in that state. S and take the action A just once and after taking action A once you then behave optimally after that.
+
+## 中文翻译
+
+### 知识点：状态-动作价值函数（Q函数）
+
+**定义：**
+Q(s, a) = 从状态s出发，采取动作a，之后一直采取最优动作，能获得的期望回报。
+
+**符号：**
+- Q：状态-动作价值函数
+- s：当前状态
+- a：当前动作
+
+**为什么？**
+Q函数告诉我们每个状态-动作对的价值，帮助我们选择最优动作。
+
+**追问：为什么叫Q函数？**
+- Q代表"Quality"（质量）
+- 衡量状态-动作对的质量
+- 是强化学习的核心概念
+
+## 英文原文
+
+Now you might be thinking there's something a little bit strange about this definition because how do we know what is the optimal behavior?
+
+And if we knew what the optimal behavior, if we already knew what's the best action to take in every state, why do we still need to compute Q of SA.
+
+Because we already have the optimal policy. So I do want to acknowledge that there's something a little bit strange about this definition. There's almost something a little bit circular about this definition, but rest assured When we look at specific reinforcement learning algorithms later will resolve this slightly circular definition and will come up with a way to compute the Q function even before we've come up with the optimal policy. But you see that in a later video. So don't worry about this for now.
+
+## 中文翻译
+
+### 知识点：Q函数的"循环"定义
+
+**问题：**
+定义中提到"之后采取最优动作"，但我们还不知道最优动作是什么。
+
+**解决方案：**
+- Bellman方程提供了计算Q的方法
+- 可以通过迭代逐步逼近Q函数
+- 后续视频会详细解释
+
+**为什么？**
+虽然定义看起来循环，但实际上可以通过数学方法解决。
+
+## 英文原文
+
+Let's look at an example we saw previously that this is a pretty good policy Go left from stage 2, 3 and four and go right from State five. It turns out that this is actually the optimal policy for the mars rover application When the discount factor gamma is 0.5, so Q of S. A will be equal to the total return If you start from say that take the action A and then behave optimally after that. Meaning take actions according to this policy.
+
+## 中文翻译
+
+### 知识点：Q函数计算示例
+
+**火星探测器例子：**
+- 状态：位置1-6
+- 动作：向左或向右
+- 折扣因子：γ = 0.5
+
+**计算Q(2, 向右)：**
+1. 从状态2出发，向右移动到状态3
+2. 之后采取最优策略（向左）
+3. 获得的回报：0 + 0.5×0 + 0.5²×0 + 0.5³×100 = 12.5
+
+**结论：**
+Q(2, 向右) = 12.5
+
+## 英文原文
+
+So it turns out that once you can compute the Q function this will give you a way to pick actions as well.
+
+Here's the policy and return. And here are the values Q of s,a. From the previous slide. You notice one interesting thing when you look at the different states which is that if you take state two taking the action left results in a,q. Value or state action value of 50 which is actually the best possible return you can get from that state. In state three two of s,a. for the action left also gives you that higher return in state four the action left gives you the return you want. And in state five is actually the action going to the right that gives you that higher return of 20.
+
+## 中文翻译
+
+### 知识点：从Q函数得到最优策略
+
+**关键洞察：**
+最优动作 = argmax_a Q(s, a)
+
+**为什么？**
+- Q(s, a)告诉我们采取动作a能获得的期望回报
+- 选择Q值最大的动作就是最优策略
+
+**例子：**
+- 状态2：Q(2, 左)=50 > Q(2, 右)=12.5 → 选择向左
+- 状态5：Q(5, 右)=20 > Q(5, 左)=6.25 → 选择向右
+
+**追问：为什么Q函数如此重要？**
+- Q函数包含了所有决策信息
+- 从Q函数可以推导出最优策略
+- 是许多强化学习算法的核心

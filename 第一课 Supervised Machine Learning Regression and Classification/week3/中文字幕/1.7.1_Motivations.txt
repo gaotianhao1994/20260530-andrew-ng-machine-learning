@@ -1,0 +1,40 @@
+Welcome to the third week of this course. You've learned about linear regression
+欢迎来到本周的第三周。你已经学习了线性回归
+and gradient descent and implemented them in the practice lab. In this week, you'll learn about logistic regression, which is used for
+和梯度下降，并在练习实验中实现了它们。在本周，你将学习逻辑回归，它用于
+classification. You'll also learn about the problem of overfitting and how to use regularization to address it.
+分类。你还将学习过拟合问题以及如何使用正则化来解决它。
+Let's start by looking at the motivation for logistic regression. In the first week, you learned about
+让我们从看看逻辑回归的动机开始。在第一周，你学习了
+classification problems. In a classification problem, the output variable y takes on only a small number of discrete values.
+分类问题。在分类问题中，输出变量 y 只取少量离散值。
+For example, if you're building a spam classifier, then y can be either 0 or 1, where 0 means not spam and 1 means spam.
+例如，如果你正在构建垃圾邮件分类器，那么 y 可以是 0 或 1，其中 0 表示非垃圾邮件，1 表示垃圾邮件。
+This is an example of binary classification, where y can take on only two possible values.
+这是二元分类的一个例子，其中 y 只能取两个可能的值。
+In binary classification, the output variable y can only be 0 or 1. If you use linear regression for this problem,
+在二元分类中，输出变量 y 只能是 0 或 1。如果你对这个问题使用线性回归，
+the hypothesis h(x) can output values much larger than 1 or smaller than 0. This doesn't make sense for classification.
+假设 h(x) 可以输出远大于 1 或远小于 0 的值。这对于分类来说没有意义。
+To fix this, let's change the form of our hypothesis. We want to constrain the output to be between 0 and 1.
+为了解决这个问题，让我们改变假设的形式。我们想要将输出限制在 0 和 1 之间。
+To do this, we'll use the sigmoid function, also called the logistic function. The sigmoid function is defined as g(z) = 1 / (1 + e^(-z)).
+为此，我们将使用 sigmoid 函数，也称为逻辑函数。sigmoid 函数定义为 g(z) = 1 / (1 + e^(-z))。
+If we plot the sigmoid function, it looks like an S-shaped curve that goes from 0 to 1. When z is very large, g(z) is close to 1.
+如果我们绘制 sigmoid 函数，它看起来像一条从 0 到 1 的 S 形曲线。当 z 很大时，g(z) 接近 1。
+When z is very small (very negative), g(z) is close to 0. When z = 0, g(z) = 0.5.
+当 z 很小（非常负）时，g(z) 接近 0。当 z = 0 时，g(z) = 0.5。
+Now, let's define our hypothesis for logistic regression. We'll set z = w·x + b, and then apply the sigmoid function:
+现在，让我们定义逻辑回归的假设。我们将设置 z = w·x + b，然后应用 sigmoid 函数：
+f(x) = g(w·x + b) = 1 / (1 + e^(-(w·x + b)))
+This ensures that the output is always between 0 and 1.
+这确保输出总是在 0 和 1 之间。
+The output f(x) can be interpreted as the probability that y = 1 given x. For example, if f(x) = 0.7, this means there's a 70% chance that y = 1.
+输出 f(x) 可以解释为给定 x 时 y = 1 的概率。例如，如果 f(x) = 0.7，这意味着有 70% 的概率 y = 1。
+Since y can only be 0 or 1, and the probabilities must sum to 1, we have:
+由于 y 只能是 0 或 1，概率之和必须为 1，我们有：
+P(y=1|x) + P(y=0|x) = 1
+So P(y=0|x) = 1 - f(x).
+所以 P(y=0|x) = 1 - f(x)。
+This is the basic idea behind logistic regression. In the next video, we'll look at the decision boundary and how to interpret the output of logistic regression.
+这就是逻辑回归背后的基本思想。在下一个视频中，我们将看看决策边界以及如何解释逻辑回归的输出。

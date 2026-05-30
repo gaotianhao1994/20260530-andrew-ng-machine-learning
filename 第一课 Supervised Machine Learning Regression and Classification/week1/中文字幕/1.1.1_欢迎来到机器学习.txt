@@ -1,0 +1,64 @@
+[MUSIC] Welcome to Machine learning. What is machine learning? You probably use it many times
+[音乐] 欢迎来到机器学习。什么是机器学习？你可能每天多次使用它
+a day without even knowing it. Anytime you want to find out something
+甚至没有意识到。任何时候你想了解某事
+like how do I make a sushi roll? You can do a web search on Google,
+比如如何做寿司卷？你可以在 Google、
+Bing or Baidu to find out. And that works so well because their
+Bing 或百度上进行网络搜索来找出答案。这之所以如此有效，是因为它们的
+machine learning software has figured out how to rank web pages. Or when you upload pictures
+机器学习软件已经弄清楚如何对网页进行排名。或者当你上传照片
+to Instagram or Snapchat and think to yourself, I want to tag my
+到 Instagram 或 Snapchat 并想，我想标记我的
+friends so they can see their pictures. Well these apps can recognize your friends
+朋友以便他们能看到照片。这些应用程序可以识别你的朋友
+in your pictures and label them as well. That's also machine learning. Or if you've just finished watching
+在你的照片中并标记他们。这也是机器学习。或者如果你刚看完
+a Star Wars movie on the video streaming service and you think what
+流媒体服务上的星球大战电影，你想
+other similar movies can I watch? Well the streaming service will likely use
+我还能看什么类似的电影？流媒体服务可能会使用
+machine learning to recommend something that you might like. Each time you use voice to text on
+机器学习来推荐你可能喜欢的内容。每次你在手机上使用语音转文字
+your phone to write a text message. >> Hey Andrew, how's it going? >> Or tell your phone. Hey Siri play a song by Rihanna, or ask your other phone okay Google
+来写短信。>> 嘿 Andrew，最近怎么样？>> 或者告诉你的手机。嘿 Siri 播放 Rihanna 的歌，或者问你的另一部手机 好的 Google
+show me Indian restaurants near me. That's also machine learning. Each time you receive an email titled,
+显示我附近的印度餐厅。这也是机器学习。每当你收到一封标题为
+Congratulations! You've won a million dollars. Well maybe you're rich, congratulations. Or more likely your email service
+恭喜！你赢得了一百万美元的邮件。好吧，也许你发财了，恭喜。或者更有可能你的邮件服务
+will probably flag it as spam. That too is an application
+会将其标记为垃圾邮件。这也是
+of machine learning. Beyond consumer applications that
+机器学习的一个应用。除了你可能使用的消费应用之外，
+you might use, AI is also rapidly making its way into big companies and
+AI 也在迅速进入大公司和
+into industrial applications. For example, I'm deeply concerned about
+工业应用中。例如，我非常关注
+climate change, and I'm glad to see that machine learning is already hoping to
+气候变化，我很高兴看到机器学习已经在帮助
+optimize wind turbine power generation. Or in healthcare, is starting to make its way into hospitals
+优化风力涡轮机发电。或者在医疗保健领域，它开始进入医院
+to help doctors make accurate diagnosis. Or recently at Landing AI have
+帮助医生做出准确诊断。或者最近在 Landing AI
+been doing a lot of work, putting computer vision into factories
+做了很多工作，将计算机视觉引入工厂
+to help inspect if something coming off the assembly line has any defects.
+帮助检查装配线下来的产品是否有任何缺陷。
+That's machine learning, it's the science of getting computers to
+这就是机器学习，它是让计算机
+learn without being explicitly programmed. In this course,
+在未被明确编程的情况下学习的科学。在本课程中，
+you learn about machine learning and get to implement machine learning and
+你将学习机器学习并亲自实现机器学习
+code yourself. Millions of others have taken
+编写代码。数以百万计的人已经参加了
+the earlier version of this course, which is of course,
+这门课程的早期版本，当然，
+that led to the founding of Coursera. And many learners ended up building
+这导致了 Coursera 的创立。许多学习者最终构建了
+exciting machine learning systems or even pursuing very
+令人兴奋的机器学习系统，甚至从事
+successful careers in AI. I'm excited that you're
+非常成功的 AI 职业生涯。我很兴奋你
+on this journey with me. Welcome and let's get started.
+与我一起踏上这段旅程。欢迎，让我们开始吧。

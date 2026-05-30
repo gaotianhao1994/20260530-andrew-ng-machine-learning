@@ -1,0 +1,301 @@
+# TensorFlow implementation of content-based filtering 基于内容过滤的TensorFlow实现
+
+## 英文原文
+
+In this video, let's take a look at how you can implement a content-based filtering algorithm in TensorFlow. We'll use the movie recommendation example, and I'll show you how to build the user network and the movie network, and how to train them together.
+
+Let's start by loading the data. We have a dataset of movie ratings, along with user features and movie features. The user features include things like age, gender, and average ratings per genre. The movie features include things like year, genre, and average rating.
+
+## 中文翻译
+
+### 知识点：数据准备
+
+**用户特征：**
+- 年龄
+- 性别
+- 各类型平均评分
+
+**电影特征：**
+- 上映年份
+- 类型
+- 平均评分
+
+**为什么需要这些特征？**
+- 基于内容的过滤需要特征
+- 特征描述用户和物品
+- 用于计算匹配度
+
+## 英文原文
+
+Now let's build the user network. We'll use a simple neural network with a couple of dense layers. The input is the user features, and the output is a vector v_u of size 32.
+
+```python
+user_NN = tf.keras.models.Sequential([
+    tf.keras.layers.Dense(256, activation='relu'),
+    tf.keras.layers.Dense(128, activation='relu'),
+    tf.keras.layers.Dense(32)
+])
+```
+
+## 中文翻译
+
+### 知识点：用户网络实现
+
+**网络结构：**
+```python
+用户特征 → Dense(256, relu) → Dense(128, relu) → Dense(32) → v_u
+```
+
+**为什么这样设计？**
+- 逐层减少维度
+- 提取高层次特征
+- 输出32维向量
+
+**追问：为什么用ReLU激活函数？**
+- 计算高效
+- 缓解梯度消失
+- 实践中效果好
+
+## 英文原文
+
+Similarly, let's build the movie network. The input is the movie features, and the output is a vector v_m of size 32.
+
+```python
+item_NN = tf.keras.models.Sequential([
+    tf.keras.layers.Dense(256, activation='relu'),
+    tf.keras.layers.Dense(128, activation='relu'),
+    tf.keras.layers.Dense(32)
+])
+```
+
+## 中文翻译
+
+### 知识点：电影网络实现
+
+**网络结构：**
+```python
+电影特征 → Dense(256, relu) → Dense(128, relu) → Dense(32) → v_m
+```
+
+**关键点：**
+- 输出维度必须与用户网络相同（32）
+- 可以有不同的隐藏层结构
+- 输出层没有激活函数
+
+## 英文原文
+
+Now we need to combine these two networks and define the full model. We'll use the TensorFlow Keras functional API to do this.
+
+```python
+# create the user input and point to the base network
+input_user = tf.keras.layers.Input(shape=(num_user_features))
+vu = user_NN(input_user)
+vu = tf.linalg.l2_normalize(vu, axis=1)
+
+# create the item input and point to the base network
+input_item = tf.keras.layers.Input(shape=(num_item_features))
+vm = item_NN(input_item)
+vm = tf.linalg.l2_normalize(vm, axis=1)
+
+# compute the dot product of the two vectors
+output = tf.keras.layers.Dot(axes=1)([vu, vm])
+
+# specify the inputs and output of the model
+model = tf.keras.Model([input_user, input_item], output)
+```
+
+## 中文翻译
+
+### 知识点：完整模型实现
+
+**关键步骤：**
+1. 定义用户输入和网络
+2. 定义电影输入和网络
+3. L2归一化向量
+4. 计算点积
+5. 组合成模型
+
+**为什么需要L2归一化？**
+- 使向量长度为1
+- 点积等于余弦相似度
+- 数值更稳定
+
+**代码解析：**
+```python
+vu = tf.linalg.l2_normalize(vu, axis=1)  # 归一化
+output = tf.keras.layers.Dot(axes=1)([vu, vm])  # 点积
+```
+
+## 英文原文
+
+Now we can compile and train the model. We'll use mean squared error as the loss function and Adam as the optimizer.
+
+```python
+model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.01),
+              loss='mean_squared_error')
+
+history = model.fit([user_features, item_features], ratings,
+                    epochs=10, batch_size=64, validation_split=0.2)
+```
+
+## 中文翻译
+
+### 知识点：模型训练
+
+**训练代码：**
+```python
+model.compile(
+    optimizer=tf.keras.optimizers.Adam(learning_rate=0.01),
+    loss='mean_squared_error'
+)
+
+history = model.fit(
+    [user_features, item_features],  # 输入
+    ratings,                          # 目标
+    epochs=10,
+    batch_size=64,
+    validation_split=0.2
+)
+```
+
+**为什么用MSE损失？**
+- 适合回归问题
+- 梯度计算简单
+- 对异常值敏感
+
+**追问：为什么用Adam优化器？**
+- 自适应学习率
+- 收敛快
+- 适合深度学习
+
+## 英文原文
+
+After training, we can use the model to make predictions. We can also extract the user and item vectors for other tasks like finding similar items.
+
+```python
+# make predictions
+predictions = model.predict([user_features, item_features])
+
+# extract user vectors
+user_model = tf.keras.Model(input_user, vu)
+user_vectors = user_model.predict(user_features)
+
+# extract item vectors
+item_model = tf.keras.Model(input_item, vm)
+item_vectors = item_model.predict(item_features)
+```
+
+## 中文翻译
+
+### 知识点：预测和向量提取
+
+**预测评分：**
+```python
+predictions = model.predict([user_features, item_features])
+```
+
+**提取用户向量：**
+```python
+user_model = tf.keras.Model(input_user, vu)
+user_vectors = user_model.predict(user_features)
+```
+
+**提取电影向量：**
+```python
+item_model = tf.keras.Model(input_item, vm)
+item_vectors = item_model.predict(item_features)
+```
+
+**为什么需要提取向量？**
+- 用于查找相似物品
+- 用于可视化
+- 用于其他下游任务
+
+## 英文原文
+
+To find similar items, we can compute the distance between item vectors. Here's how to find the k most similar items to a given item.
+
+```python
+def find_similar_items(item_index, item_vectors, k=10):
+    # get the vector for the given item
+    item_vec = item_vectors[item_index]
+    
+    # compute distances to all other items
+    distances = np.linalg.norm(item_vectors - item_vec, axis=1)
+    
+    # get the k smallest distances
+    similar_indices = np.argsort(distances)[1:k+1]  # exclude the item itself
+    
+    return similar_indices
+```
+
+## 中文翻译
+
+### 知识点：查找相似物品
+
+**算法步骤：**
+1. 获取目标物品的向量
+2. 计算与所有其他物品的距离
+3. 返回距离最小的k个物品
+
+**代码实现：**
+```python
+def find_similar_items(item_index, item_vectors, k=10):
+    item_vec = item_vectors[item_index]
+    distances = np.linalg.norm(item_vectors - item_vec, axis=1)
+    similar_indices = np.argsort(distances)[1:k+1]
+    return similar_indices
+```
+
+**为什么排除第一个？**
+- 第一个是物品自己
+- 距离为0
+- 我们要找其他相似物品
+
+## 英文原文
+
+So that's how you can implement a content-based filtering algorithm in TensorFlow. The key steps are:
+1. Build the user network
+2. Build the item network
+3. Combine them with a dot product layer
+4. Train the model
+5. Use the model for predictions and finding similar items
+
+## 中文翻译
+
+### 知识点：总结
+
+**实现步骤：**
+1. 构建用户网络
+2. 构建物品网络
+3. 用点积层组合
+4. 训练模型
+5. 预测和查找相似物品
+
+**关键代码：**
+```python
+# 用户网络
+user_NN = tf.keras.Sequential([
+    Dense(256, activation='relu'),
+    Dense(128, activation='relu'),
+    Dense(32)
+])
+
+# 物品网络
+item_NN = tf.keras.Sequential([
+    Dense(256, activation='relu'),
+    Dense(128, activation='relu'),
+    Dense(32)
+])
+
+# 完整模型
+vu = user_NN(input_user)
+vm = item_NN(input_item)
+output = Dot(axes=1)([vu, vm])
+model = Model([input_user, input_item], output)
+```
+
+**为什么用Keras函数式API？**
+- 支持多输入
+- 灵活组合网络
+- 易于提取中间层输出

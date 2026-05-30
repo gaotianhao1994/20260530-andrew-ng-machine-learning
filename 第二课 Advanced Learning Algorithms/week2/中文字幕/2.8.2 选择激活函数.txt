@@ -1,0 +1,161 @@
+# Choosing Activation Functions 选择激活函数
+
+## 英文原文
+
+How do you choose the right activation function for your neural network? Let's look at some guidelines for choosing activation functions for hidden layers and output layers.
+
+## 中文翻译
+
+### 知识点：激活函数选择原则
+
+**为什么重要？**
+- 不同激活函数影响训练速度
+- 影响模型性能
+- 影响梯度传播
+
+**选择维度：**
+1. 隐藏层激活函数
+2. 输出层激活函数
+
+## 英文原文
+
+For hidden layers, the most common choice today is ReLU. It's computationally efficient and works well in practice. The sigmoid and tanh functions are rarely used in hidden layers anymore because they can cause vanishing gradients.
+
+## 中文翻译
+
+### 知识点：隐藏层激活函数选择
+
+**推荐：ReLU**
+
+**为什么ReLU是首选？**
+1. **计算效率高**：只需比较操作
+2. **梯度传播好**：正区间梯度恒为1
+3. **稀疏激活**：负值变0，减少计算
+
+**不推荐：**
+- Sigmoid：梯度消失问题
+- Tanh：同样有梯度消失问题
+
+**追问：什么时候考虑其他选择？**
+- ReLU效果不好时：尝试Leaky ReLU
+- 需要输出在(-1,1)：考虑tanh
+- 特殊架构：如LSTM用sigmoid/tanh
+
+## 英文原文
+
+For the output layer, the choice depends on the type of problem you're solving. For binary classification, use sigmoid. For multi-class classification, use softmax. For regression, use linear activation (no activation). For regression with only positive outputs, use ReLU.
+
+## 中文翻译
+
+### 知识点：输出层激活函数选择
+
+**选择指南：**
+
+| 问题类型 | 输出层激活函数 | 输出范围 |
+|---------|---------------|---------|
+| 二分类 | Sigmoid | (0, 1) |
+| 多分类 | Softmax | 概率和为1 |
+| 回归（任意值） | Linear | (-∞, +∞) |
+| 回归（正值） | ReLU | [0, +∞) |
+
+**为什么？**
+- 输出范围要匹配问题需求
+- 二分类需要概率 → Sigmoid
+- 多分类需要概率分布 → Softmax
+- 回归需要任意数值 → Linear
+
+## 英文原文
+
+Let me summarize the guidelines. For hidden layers: use ReLU as the default. For output layers: match the activation to your problem type. Binary classification → sigmoid. Multiclass classification → softmax. Regression → linear.
+
+## 中文翻译
+
+### 知识点：选择规则总结
+
+**隐藏层：**
+```
+默认选择：ReLU
+```
+
+**输出层：**
+```
+二分类 → Sigmoid
+多分类 → Softmax  
+回归 → Linear
+正数回归 → ReLU
+```
+
+**为什么这样选择？**
+- 隐藏层：ReLU效率最高
+- 输出层：根据任务需求匹配输出范围
+
+## 英文原文
+
+One more consideration: if you're not sure what activation function to use, start with ReLU for hidden layers. It's the most widely used and works well for most problems. You can always experiment with other options later.
+
+## 中文翻译
+
+### 知识点：实践建议
+
+**推荐流程：**
+1. 从ReLU开始（隐藏层）
+2. 根据问题选择输出层激活
+3. 训练并评估
+4. 如效果不好，再尝试其他选项
+
+**为什么？**
+- ReLU是经过验证的选择
+- 大多数情况下效果好
+- 避免过早优化
+
+**追问：什么时候需要调整？**
+- 训练不稳定
+- 损失不下降
+- 验证效果差
+
+## 英文原文
+
+In TensorFlow, you can easily specify different activation functions for different layers. For example:
+```python
+model = Sequential([
+    Dense(25, activation='relu'),    # Hidden layer with ReLU
+    Dense(15, activation='relu'),    # Hidden layer with ReLU
+    Dense(1, activation='sigmoid')   # Output layer with Sigmoid
+])
+```
+
+## 中文翻译
+
+### 知识点：TensorFlow代码示例
+
+**完整示例：**
+```python
+from tensorflow.keras import Sequential
+from tensorflow.keras.layers import Dense
+
+# 二分类网络
+model = Sequential([
+    Dense(25, activation='relu'),    # 隐藏层：ReLU
+    Dense(15, activation='relu'),    # 隐藏层：ReLU
+    Dense(1, activation='sigmoid')   # 输出层：Sigmoid
+])
+
+# 多分类网络（10类）
+model = Sequential([
+    Dense(25, activation='relu'),    # 隐藏层：ReLU
+    Dense(15, activation='relu'),    # 隐藏层：ReLU
+    Dense(10, activation='softmax')  # 输出层：Softmax
+])
+
+# 回归网络
+model = Sequential([
+    Dense(25, activation='relu'),    # 隐藏层：ReLU
+    Dense(15, activation='relu'),    # 隐藏层：ReLU
+    Dense(1, activation='linear')    # 输出层：Linear
+])
+```
+
+**为什么？**
+- 每层独立配置
+- 灵活适应不同需求
+- 代码清晰易读

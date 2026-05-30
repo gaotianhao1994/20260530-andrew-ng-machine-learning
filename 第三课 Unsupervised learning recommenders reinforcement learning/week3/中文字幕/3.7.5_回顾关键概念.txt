@@ -1,0 +1,73 @@
+# Review of key concepts 回顾关键概念
+
+## 英文原文
+
+We've developed a reinforcement learning formalism using the six state Mars rover example. Let's do a quick review of the key concepts and also see how this set of concepts can be used for other applications as well. Some of the concepts we've discussed are states of a reinforcement learning problem, the set of actions, the rewards, a discount factor, then how rewards and the discount factor altogether use to compute the return, and then finally, a policy whose job it is to help you pick actions so as to maximize the return.
+
+For the Mars rover example, we had six states that we numbered 1-6 and the actions were to go left or to go right. The rewards were 100 for the leftmost state, 40 for the rightmost state, and zero in between and I was using a discount factor of 0.5. The return was given by this formula and we could have different policies Pi depict actions depending on what state you're in. This same formalism or states, actions, rewards, and so on can be used for many other applications as well.
+
+Take the problem or find an autonomous helicopter. To set a state would be the set of possible positions and orientations and speeds and so on of the helicopter. The possible actions would be the set of possible ways to move the controls stick of a helicopter, and the rewards may be a plus one if it's flying well, and a negative 1,000 if it doesn't fall really bad or crashes. Reward function that tells you how well the helicopter is flying. The discount factor, a number slightly less than one maybe say, 0.99 and then based on the rewards and the discount factor, you compute the return using the same formula.
+
+The job of a reinforcement learning algorithm would be to find some policy Pi of s so that given as input, the position of the helicopter s, it tells you what action to take. That is, tells you how to move the control sticks.
+
+Here's one more example. Here's a game-playing one. Say you want to use reinforcement learning to learn to play chess. The state of this problem would be the position of all the pieces on the board. By the way, if you play chess and know the rules well, I know that's little bit more information than just the position of the pieces is important for chess, but I'll simplify it a little bit for this video. The actions are the possible legal moves in the game, and then a common choice of reward would be if you give your system a reward of plus one if it wins a game, minus one if it loses the game, and a reward of zero if it ties a game.
+
+For chess, usually a discount factor very close to one will be used, so maybe 0.99 or even 0.995 or 0.999 and the return uses the same formula as the other applications. Once again, the goal is given a board position to pick a good action using a policy Pi.
+
+## 中文翻译
+
+### 知识点：强化学习核心概念总结
+
+**六大核心概念：**
+1. 状态（State）：智能体当前的情况
+2. 动作（Action）：智能体可以采取的行为
+3. 奖励（Reward）：对行为的即时反馈
+4. 折扣因子（Discount Factor）：权衡即时与未来奖励
+5. 回报（Return）：奖励的加权和
+6. 策略（Policy）：决定在每个状态采取什么动作
+
+**为什么？**
+这些概念构成了强化学习的完整框架。
+
+**追问：这些概念如何应用于不同领域？**
+- 火星探测器：位置状态，移动动作
+- 直升机：位置+速度+姿态状态，控制杆动作
+- 国际象棋：棋盘状态，合法走棋动作
+
+### 知识点：应用示例 - 自动驾驶直升机
+
+**状态：**
+- 位置（x, y, z）
+- 姿态（横滚、俯仰、偏航）
+- 速度
+
+**动作：**
+- 控制杆的位置
+
+**奖励：**
+- 飞得好：+1
+- 坠毁：-1000
+
+**为什么？**
+奖励函数告诉直升机什么时候做得好，什么时候做得不好。
+
+### 知识点：应用示例 - 国际象棋
+
+**状态：**
+- 棋盘上所有棋子的位置
+
+**动作：**
+- 所有合法的走棋
+
+**奖励：**
+- 赢：+1
+- 输：-1
+- 平局：0
+
+**为什么？**
+强化学习可以学习下棋策略，目标是赢得比赛。
+
+**追问：为什么象棋用接近1的折扣因子？**
+- 一局棋可能很长
+- 不能只看眼前利益
+- 需要考虑长远策略

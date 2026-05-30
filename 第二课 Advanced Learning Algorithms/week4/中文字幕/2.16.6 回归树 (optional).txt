@@ -1,0 +1,494 @@
+# Regression Trees 回归树（可选）
+
+## 英文原文
+
+So far we've only been talking about decision trees as classification algorithms. In this optional video, we'll generalize decision trees to be regression algorithms so that we can predict a number. Let's take a look.
+
+## 中文翻译
+
+### 知识点：回归树简介
+
+**是什么？**
+回归树是决策树的扩展，用于预测连续数值，而不是分类。
+
+**与分类树的区别：**
+- 分类树：预测类别（猫/狗）
+- 回归树：预测数值（体重、价格）
+
+**为什么学习？**
+- 扩展决策树应用范围
+- 处理回归问题
+- 完整的决策树知识
+
+## 英文原文
+
+The example I'm going to use for this video will be to use the three features that we had previously, that is, these features X, in order to predict the weight of the animal, Y. So just to be clear, the weight here, unlike the previous video is no longer an input feature. Instead, this is the target output, Y, that we want to predict rather than trying to predict whether or not an animal is or is not a cat. This is a regression problem because we want to predict a number, Y.
+
+## 中文翻译
+
+### 知识点：回归问题定义
+
+**问题设置：**
+- 输入特征X：耳形、脸形、胡须
+- 目标输出Y：体重（数值）
+
+**与分类的区别：**
+| 类型 | 目标 | 示例 |
+|-----|------|------|
+| 分类 | 类别 | 猫/狗 |
+| 回归 | 数值 | 体重=8.5磅 |
+
+**为什么是回归问题？**
+- 预测连续数值
+- 不是离散类别
+- 需要回归树处理
+
+## 英文原文
+
+Let's look at what a regression tree will look like. Here I've already constructed a tree for this regression problem where the root node splits on ear shape and then the left and right sub tree split on face shape and also face shape here on the right. And there's nothing wrong with a decision tree that chooses to split on the same feature in both the left and right side branches. It's perfectly fine if the splitting algorithm chooses to do that.
+
+## 中文翻译
+
+### 知识点：回归树结构
+
+**树结构：**
+- 与分类树结构相同
+- 分裂节点选择特征
+- 可以在不同分支使用相同特征
+
+**关键区别：**
+- 叶节点预测数值
+- 不是类别概率
+
+**为什么可以用相同特征？**
+- 不同分支样本不同
+- 相同特征可能有不同效果
+- 算法自动选择最优
+
+## 英文原文
+
+If during training, you had decided on these splits, then this node down here would have these four animals with weights 7.2, 7.6 and 10.2. This node would have this one animal with weight 9.2 and so on for these remaining two nodes.
+
+## 中文翻译
+
+### 知识点：叶节点内容
+
+**叶节点包含：**
+- 样本子集
+- 每个样本的目标值（体重）
+
+**示例：**
+- 左叶节点：4个动物，体重[7.2, 7.6, 8.1, 10.2]
+- 右叶节点：1个动物，体重[9.2]
+
+**为什么？**
+- 分裂将样本分组
+- 每组有相似的目标值
+- 用组内平均值预测
+
+## 英文原文
+
+So, the last thing we need to fill in for this decision tree is if there's a test example that comes down to this node, what is the weight that we should predict for an animal with pointy ears and a round face shape? The decision tree is going to make a prediction based on taking the average of the weights in the training examples down here. And by averaging these four numbers, it turns out you get 8.35.
+
+## 中文翻译
+
+### 知识点：回归树预测
+
+**预测方法：**
+- 取叶节点中所有样本目标值的平均
+- 作为预测结果
+
+**示例：**
+- 叶节点样本体重：[7.2, 7.6, 8.1, 10.2]
+- 预测值 = (7.2 + 7.6 + 8.1 + 10.2) / 4 = 8.35
+
+**为什么用平均？**
+- 代表组内典型值
+- 最小化平方误差
+- 简单有效
+
+**追问：为什么不用中位数？**
+- 平均值数学性质好
+- 可微分，便于优化
+- 实践中效果好
+
+## 英文原文
+
+If on the other hand, an animal has pointy ears and a not round face shape, then it will predict 9.2 or 9.2 pounds because that's the weight of this one animal down here. And similarly, this will be 17.70 and 9.90.
+
+## 中文翻译
+
+### 知识点：各叶节点预测值
+
+**完整预测示例：**
+| 叶节点 | 样本体重 | 预测值 |
+|-------|---------|-------|
+| 左上   | [7.2, 7.6, 8.1, 10.2] | 8.35 |
+| 右上   | [9.2] | 9.2 |
+| 左下   | [15, 11, 18, 20, 15] | 17.70 |
+| 右下   | [8.8, 11] | 9.90 |
+
+**预测过程：**
+1. 新样本从根节点开始
+2. 根据特征值选择分支
+3. 到达叶节点
+4. 输出叶节点的预测值
+
+## 英文原文
+
+So, what this model will do is given a new test example, follow the decision nodes down as usual until it gets to a leaf node and then predict that value at the leaf node which I had just computed by taking an average of the weights of the animals that during training had gotten down to that same leaf node.
+
+## 中文翻译
+
+### 知识点：回归树工作流程
+
+**完整流程：**
+1. **训练阶段：**
+   - 选择分裂特征
+   - 将样本分组
+   - 计算叶节点平均值
+
+2. **预测阶段：**
+   - 遍历树到叶节点
+   - 输出叶节点平均值
+
+**为什么有效？**
+- 相似样本分到同一叶节点
+- 叶节点内样本目标值相似
+- 平均值是合理预测
+
+## 英文原文
+
+So, if you were constructing a decision tree from scratch using this data set in order to predict the weight. The key decision as you've seen earlier this week will be, how do you choose which feature to split on? Let me illustrate how to make that decision with an example.
+
+## 中文翻译
+
+### 知识点：分裂特征选择
+
+**核心问题：**
+如何选择分裂特征？
+
+**与分类树的区别：**
+- 分类树：最大化信息增益（减少熵）
+- 回归树：最大化方差减少
+
+**为什么？**
+- 回归目标是连续值
+- 需要不同的纯度度量
+- 方差衡量数值分散程度
+
+## 英文原文
+
+At the root node, one thing you could do is split on the ear shape and if you do that, you end up with left and right branches of the tree with five animals on the left and right with the following weights.
+
+## 中文翻译
+
+### 知识点：计算分裂效果
+
+**示例：按耳形分裂**
+
+左分支（尖耳）：体重 [7.2, 9.2, 8.1, 7.6, 10.2]
+右分支（垂耳）：体重 [8.8, 15, 11, 18, 20]
+
+**如何评估分裂效果？**
+- 计算各分支的方差
+- 方差小 → 样本更相似
+- 好的分裂减少方差
+
+## 英文原文
+
+If you were to choose to split on the face shape, you end up with these animals on the left and right with the corresponding weights that are written below. And if you were to choose to split on whiskers being present or absent, you end up with this.
+
+## 中文翻译
+
+### 知识点：比较不同分裂
+
+**三种分裂选项：**
+
+| 特征 | 左分支体重 | 右分支体重 |
+|-----|-----------|-----------|
+| 耳形 | [7.2, 9.2, 8.1, 7.6, 10.2] | [8.8, 15, 11, 18, 20] |
+| 脸形 | [7.2, 8.8, 9.2, 8.1, 7.6, 10.2, 11] | [15, 18, 20] |
+| 胡须 | [7.2, 8.8, 9.2, 11] | [8.1, 7.6, 10.2, 15, 18, 20] |
+
+**如何选择？**
+- 计算每种分裂的加权方差
+- 选择方差减少最多的分裂
+
+## 英文原文
+
+So, the question is, given these three possible features to split on at the root node, which one do you want to pick that gives the best predictions for the weight of the animal? When building a regression tree, rather than trying to reduce entropy, which was that measure of impurity that we had for a classification problem, we instead try to reduce the variance of the weight of the values Y at each of these subsets of the data.
+
+## 中文翻译
+
+### 知识点：方差作为纯度度量
+
+**分类树 vs 回归树：**
+
+| 类型 | 纯度度量 | 目标 |
+|-----|---------|------|
+| 分类 | 熵（Entropy） | 减少熵 |
+| 回归 | 方差（Variance） | 减少方差 |
+
+**为什么用方差？**
+- 方差衡量数值分散程度
+- 方差小 → 值更集中
+- 更容易准确预测
+
+**追问：什么是方差？**
+- 衡量数据分散程度
+- 方差大 → 值分散
+- 方差小 → 值集中
+
+## 英文原文
+
+So, if you've seen the notion of variance in other contexts, that's great. This is the statistical mathematical notion of variance that we'll use in a minute. But if you've not seen how to compute the variance of a set of numbers before, don't worry about it. All you need to know for this slide is that variance informally computes how widely a set of numbers varies.
+
+## 中文翻译
+
+### 知识点：方差概念
+
+**方差定义：**
+```
+Var(X) = (1/n) × Σ(xi - mean)²
+```
+
+**直观理解：**
+- 方差 = 数据分散程度
+- 方差大：数据分散
+- 方差小：数据集中
+
+**示例：**
+- [7, 8, 9]：方差小（集中）
+- [1, 5, 20]：方差大（分散）
+
+## 英文原文
+
+So for this set of numbers 7.2, 9.2 and so on, up to 10.2, it turns out the variance is 1.47, so it doesn't vary that much. Whereas, here 8.8, 15, 11, 18 and 20, these numbers go all the way from 8.8 all the way up to 20. And so the variance is much larger, turns out to be 21.87.
+
+## 中文翻译
+
+### 知识点：方差计算示例
+
+**左分支（尖耳）：**
+- 体重：[7.2, 9.2, 8.1, 7.6, 10.2]
+- 方差 = 1.47（小）
+
+**右分支（垂耳）：**
+- 体重：[8.8, 15, 11, 18, 20]
+- 方差 = 21.87（大）
+
+**解读：**
+- 左分支样本更相似
+- 右分支样本差异大
+- 左分支预测更准确
+
+## 英文原文
+
+And so the way we'll evaluate the quality of the split is, we'll compute same as before, w left and w right as the fraction of examples that went to the left and right branches. And the average variance after the split is going to be 5/10, which is w left times 1.47, which is the variance on the left and then plus 5/10 times the variance on the right, which is 21.87.
+
+## 中文翻译
+
+### 知识点：加权方差计算
+
+**计算公式：**
+```
+加权方差 = w_left × Var_left + w_right × Var_right
+```
+
+**耳形分裂：**
+```
+加权方差 = 0.5 × 1.47 + 0.5 × 21.87
+        = 11.67
+```
+
+**为什么加权？**
+- 考虑分支样本数
+- 大分支更重要
+- 公平比较不同分裂
+
+## 英文原文
+
+So, this weighted average variance plays a very similar role to the weighted average entropy that we had used when deciding what split to use for a classification problem. And we can then repeat this calculation for the other possible choices of features to split on.
+
+## 中文翻译
+
+### 知识点：与分类树类比
+
+**类比关系：**
+
+| 分类树 | 回归树 |
+|-------|-------|
+| 熵 | 方差 |
+| 信息增益 | 方差减少 |
+| 加权熵 | 加权方差 |
+
+**为什么类比？**
+- 相同的优化目标
+- 不同的纯度度量
+- 相同的算法框架
+
+## 英文原文
+
+Here in the tree in the middle, the variance of these numbers here turns out to be 27.80. The variance here is 1.37. And so with w left equals seven-tenths and w right as three-tenths, and so with these values, you can compute the weighted variance as follows. Finally, for the last example, if you were to split on the whiskers feature, this is the variance on the left and right, there's w left and w right. And so the weight of variance is this.
+
+## 中文翻译
+
+### 知识点：计算所有分裂选项
+
+**三种分裂的加权方差：**
+
+| 特征 | 左方差 | 右方差 | 加权方差 |
+|-----|-------|-------|---------|
+| 耳形 | 1.47 | 21.87 | 11.67 |
+| 脸形 | 27.80 | 1.37 | 19.86 |
+| 胡须 | 6.25 | 18.22 | 14.44 |
+
+**初步结论：**
+- 耳形分裂加权方差最小
+- 可能是最好的分裂
+
+## 英文原文
+
+A good way to choose a split would be to just choose the value of the weighted variance that is lowest. Similar to when we're computing information gain, I'm going to make just one more modification to this equation. Just as for the classification problem, we didn't just measure the average weighted entropy, we measured the reduction in entropy and that was information gain.
+
+## 中文翻译
+
+### 知识点：方差减少
+
+**改进方法：**
+不仅看加权方差，还要看方差减少量。
+
+**为什么？**
+- 考虑分裂前的方差
+- 衡量分裂带来的改进
+- 更公平的比较
+
+**类比：**
+- 分类树：信息增益 = 熵减少
+- 回归树：方差减少 = 方差减少
+
+## 英文原文
+
+For a regression tree we'll also similarly measure the reduction in variance. Turns out, if you look at all of the examples in the training set, all ten examples and compute the variance of all of them, the variance of all the examples turns out to be 20.51. And that's the same value for the root node in all of these, of course, because it's the same ten examples at the root node.
+
+## 中文翻译
+
+### 知识点：根节点方差
+
+**根节点方差：**
+- 所有10个样本的方差
+- Var_root = 20.51
+
+**为什么相同？**
+- 所有分裂从同一根节点开始
+- 根节点包含所有样本
+- 方差相同
+
+## 英文原文
+
+And so what we'll actually compute is the variance of the root node, which is 20.51 minus this expression down here, which turns out to be equal to 8.84. And so at the root node, the variance was 20.51 and after splitting on ear shape, the average weighted variance at these two nodes is 8.84 lower. So, the reduction in variance is 8.84.
+
+## 中文翻译
+
+### 知识点：方差减少计算
+
+**计算公式：**
+```
+方差减少 = Var_root - 加权方差
+```
+
+**耳形分裂：**
+```
+方差减少 = 20.51 - 11.67 = 8.84
+```
+
+**解读：**
+- 分裂后方差减少8.84
+- 样本变得更相似
+- 预测更准确
+
+## 英文原文
+
+And similarly, if you compute the expression for reduction in variance for this example in the middle, it's 20.51 minus this expression that we had before, which turns out to be equal to 0.64. So, this is a very small reduction in variance. And for the whiskers feature you end up with this which is 6.22.
+
+## 中文翻译
+
+### 知识点：比较所有分裂
+
+**三种分裂的方差减少：**
+
+| 特征 | 方差减少 |
+|-----|---------|
+| 耳形 | 8.84 |
+| 脸形 | 0.64 |
+| 胡须 | 6.22 |
+
+**结论：**
+- 耳形分裂方差减少最大
+- 选择耳形作为根节点分裂特征
+
+## 英文原文
+
+So, between all three of these examples, 8.84 gives you the largest reduction in variance. So, just as previously we would choose the feature that gives you the largest information gain for a regression tree, you will choose the feature that gives you the largest reduction in variance, which is why you choose ear shape as the feature to split on.
+
+## 中文翻译
+
+### 知识点：选择最佳分裂
+
+**决策规则：**
+选择方差减少最大的特征进行分裂。
+
+**与分类树类比：**
+- 分类树：选择信息增益最大的特征
+- 回归树：选择方差减少最大的特征
+
+**为什么？**
+- 方差减少最大 → 样本更相似
+- 预测更准确
+- 树更有效
+
+## 英文原文
+
+Having chosen the ear shaped feature to split on, you now have two subsets of five examples in the left and right side branches and you would then, again, we say recursively, where you take these five examples and do a new decision tree focusing on just these five examples, again, evaluating different options of features to split on and picking the one that gives you the biggest variance reduction. And similarly on the right. And you keep on splitting until you meet the criteria for not splitting any further.
+
+## 中文翻译
+
+### 知识点：递归构建回归树
+
+**递归过程：**
+1. 选择最佳分裂特征
+2. 分裂数据集
+3. 对每个分支递归构建子树
+4. 直到满足停止条件
+
+**停止条件：**
+- 方差减少低于阈值
+- 节点样本数太少
+- 树达到最大深度
+
+## 英文原文
+
+And so that's it. With this technique, you can get your decision tree to not just carry out classification problems, but also regression problems. So far, we've talked about how to train a single decision tree. It turns out if you train a lot of decision trees, we call this an ensemble of decision trees, you can get a much better result. Let's take a look at why and how to do so in the next video.
+
+## 中文翻译
+
+### 知识点：总结
+
+**回归树要点：**
+1. 预测连续数值
+2. 叶节点预测值 = 样本平均值
+3. 分裂准则 = 最大化方差减少
+4. 递归构建
+
+**与分类树对比：**
+
+| 方面 | 分类树 | 回归树 |
+|-----|-------|-------|
+| 预测目标 | 类别 | 数值 |
+| 叶节点预测 | 多数类 | 平均值 |
+| 纯度度量 | 熵 | 方差 |
+| 分裂准则 | 信息增益 | 方差减少 |
+
+**下一步：**
+学习决策树集成，进一步提高性能。

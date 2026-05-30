@@ -1,0 +1,138 @@
+# Choosing the number of clusters 英文原文
+
+The k-means algorithm requires as one of its inputs, k, the number of clusters you want it to find, but how do you decide how many clusters to used. Do you want two clusters or three clusters of five clusters or 10 clusters? Let's take a look.
+
+For a lot of clustering problems, the right value of K is truly ambiguous. If I were to show different people the same data set and ask, how many clusters do you see? There will definitely be people that will say, it looks like there are two distinct clusters and they will be right. There would also be others that will see actually four distinct clusters. They would also be right.
+
+Clustering is unsupervised learning algorithm
+
+Because clustering is unsupervised learning algorithm you're not given the quote right answers in the form of specific labels to try to replicate.
+
+选择适当的 K(簇的数量)是 K 均值聚类中的一个关键问题。虽然没有一种确定性的方法来选择最佳的 K,但有几种启发式方法可以帮助您做出决策: 肘部法则(Elbow Method):这是最常用的方法之一。它涉及在不同的 K 值下运行 K 均值算法,并绘制每个 K 值对应的簇内平方和(SSE)的曲线图。随着 K 值的增加,SSE通常会逐渐减小。但是,当 K 值增加到某个值时,SSE的下降速度会明显变缓,形成一个"肘部"。这个肘部对应的 K 值通常被认为是最佳的选择。 轮廓系数(Silhouette Score):轮廓系数是一种衡量聚类结果的质量的指标。对于每个样本,它衡量了它与同一簇中其他点的相似度与与最近的其他簇中的点的相似度之间的差异。轮廓系数的取值范围在 -1 到 1 之间,值越接近 1 表示聚类效果越好。您可以尝试不同的 K 值,选择具有最高轮廓系数的那个作为最佳的 K。 专家知识:有时候,根据您对数据的领域知识或者对问题的理解,您可能已经有了一些关于簇的数量的估计。这种先验知识可以作为选择 K 的重要依据。 交叉验证:如果您的数据集足够大,您可以考虑使用交叉验证来评估不同 K 值下的聚类效果。将数据集分成训练集和验证集,然后使用训练集来训练 K 均值模型,并使用验证集来评估不同 K 值的性能。选择在验证集上表现最佳的 K 值。 尝试不同的 K 值:最后,如果可能的话,您也可以尝试不同的 K 值,观察聚类结果并根据您的目标和需求进行选择。 综合考虑这些方法,可以帮助您选择合适的 K 值来进行 K 均值聚类。
+
+There are lots of applications where the data itself does not give a clear indicator for how many clusters there are in it.
+
+I think it truly is ambiguous if this data has two or four, or maybe three clusters. If you take say, the red one here and the two blue ones here say.
+
+If you look at the academic literature on K-means, there are a few techniques to try to automatically choose the number of clusters to use for a certain application. I'll briefly mention one here that you may see others refer to, although I had to say, I personally do not use this method myself.
+
+Elbow method: choose the value of K
+Run K-means with a variety of values of K and plot the cost function J as a function of the number of clusters.
+
+But one way to try to choose the value of K is called the elbow method and what that does is you would run K-means with a variety of values of K and plot the cost function or the distortion function J as a function of the number of clusters.
+
+What you find is that when you have very few clusters, say one cluster, the distortion function or the cost function J will be high and as you increase the number of clusters, it will go down, maybe as follows. and if the curve looks like this, you say, well, it looks like the cost function is decreasing rapidly until we get to three clusters but the decrease is more slowly after that.
+
+Elbow
+
+Let's choose K equals 3 and this is called an elbow, by the way, because think of it as analogous to that's your hand and that's your elbow over here.
+
+The right K is often ambiguous and the cost function doesn't have a clear elbow.
+
+Plotting the cost function as a function of K could help, it could help you gain some insight. I personally hardly ever use the the elbow method myself to choose the right number of clusters because I think for a lot of applications, the right number of clusters is truly ambiguous and you find that a lot of cost functions look like this with just decreases smoothly and it doesn't have a clear elbow by wish you could use to pick the value of K.
+
+By the way, one technique that does not work is to choose K so as to minimize the cost function J because doing so would cause you to almost always just choose the largest possible value of K because having more clusters will pretty much always reduce the cost function J.
+
+Choosing K to minimize the cost function J is not a good technique.
+
+How to choose the value of K and practice?
+
+How do you choose the value of K and practice? Often you're running K-means in order to get clusters to use for some later or some downstream purpose.
+
+That is, you're going to take the clusters and do something with those clusters.
+
+Evaluate K-means based on how well it performs for the downstream purpose.
+
+What I usually do and what I recommend you do is to evaluate K-means based on how well it performs for that later downstream purpose.
+
+Example: T-shirt sizing.
+
+Let me illustrate to the example of t-shirt sizing. One thing you could do is run K-means on this data set to find the clusters, in which case you may find clusters like that and this would be how you size your small, medium, and large t-shirts, but how many t-shirt sizes should there be? Well, it's ambiguous.
+
+If you were to also run K-means with five clusters, you might get clusters that look like this.
+
+This will let shoe size t-shirts according to extra small, small, medium, large, and extra large.
+
+Both of these are completely valid and completely fine groupings of the data into clusters, but whether you want to use three clusters or five clusters can now be decided based on what makes sense for your t-shirt business.
+
+Does a trade-off between how well the t-shirts will fit, depending on whether you have three sizes or five sizes, but there will be extra costs as well associated with manufacturing and shipping five types of t-shirts instead of three different types of t-shirts.
+
+To see based on the trade-off: better fit vs. extra cost of making more t-shirts
+
+What I would do in this case is to run K-means with K equals 3 and K equals 5 and then look at these two solutions to see based on the trade-off between fits of t-shirts with more sizes, results in better fit versus the extra cost of making more t-shirts where making fewer t-shirts is simpler and less expensive to try to decide what makes sense for the t-shirt business.
+
+Programming exercise: image compression
+
+When you get to the programming exercise, you also see there an application of K-means to image compression.
+
+One of the most fun visual examples of K-means
+
+This is actually one of the most fun visual examples of K-means and there you see that there'll be a trade-off between the quality of the compressed image, that is, how good the image looks versus how much you can compress the image to save the space.
+
+In that program exercise, you see that you can use that trade-off to maybe manually decide what's the best value of K based on how good do you want the image to look versus how large you want the compress image size to be.
+
+That's it for the K-means clustering algorithm. Congrats on learning your first unsupervised learning algorithm.
+
+You now know not just how to do supervised learning, but also unsupervised learning. I hope you also have fun with the practice lab, is actually one of the most fun exercises I know of the K-means.
+
+Move forward to non-linear detection: anomaly detection
+
+With that, we're ready to move on to our second unsupervised learning algorithm, which is a non-linear detection.
+
+How do you look at the data set and find unusual or anomalous things in it.
+
+This turns out to be another, one of the most commercially important applications of unsupervised learning. I've used this myself many times in many different applications. Let's go on to the next video to talk about anomaly detection.
+
+## 中文翻译
+
+### 知识点:选择K值的困难
+
+**是什么?**
+对于许多聚类问题,正确的K值往往是模糊的,不同人可能看到不同数量的簇。
+
+**为什么?**
+聚类是无监督学习,没有标准答案,数据本身可能没有明确的簇数量指示。
+
+**追问**:为什么K值选择困难?
+- 无监督学习没有标签指导
+- 数据可能有多个合理的分组方式
+- 不同应用场景需要不同的K值
+
+### 知识点:肘部法则
+
+**是什么?**
+绘制代价函数J随K变化的曲线,选择"肘部"位置作为K值。
+
+**为什么?**
+肘部位置表示继续增加K带来的收益递减,是一个自然的转折点。
+
+**追问**:为什么肘部法则不总是有效?
+- 很多时候曲线没有明显的肘部
+- 平滑下降的曲线难以确定转折点
+- 实际应用中K值选择更复杂
+
+### 知识点:下游任务评估
+
+**是什么?**
+根据聚类结果的下游应用效果来选择K值,而非仅看代价函数。
+
+**为什么?**
+聚类的最终目的是服务于实际应用,应根据应用效果选择最优K值。
+
+**追问**:为什么下游任务评估更实用?
+- 直接关注实际应用效果
+- 考虑业务需求和成本
+- 更符合实际决策逻辑
+
+### 知识点:T恤尺寸示例
+
+**是什么?**
+用K=3(小中大)或K=5(加小到加大)都可以,根据业务权衡选择。
+
+**为什么?**
+需要权衡T恤合身度与制造运输成本,没有绝对正确的答案。
+
+**追问**:为什么这个例子说明了K值选择的本质?
+- K值选择是业务决策,不只是技术问题
+- 需要考虑成本收益权衡
+- 不同K值可能都合理,取决于目标

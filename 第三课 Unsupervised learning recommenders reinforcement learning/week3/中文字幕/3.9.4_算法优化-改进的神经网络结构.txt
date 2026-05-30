@@ -1,0 +1,65 @@
+# Algorithm refinement: Improved neural network architecture 算法优化-改进的神经网络结构
+
+## 英文原文
+
+In the last video, we saw a neural network architecture that will input the state and action and attempt to output the Q function, Q of s, a. It turns out that there's a change to neural network architecture that make this algorithm much more efficient. Most implementations of DQN actually use this more efficient architecture that we'll see in this video.
+
+Let's take a look. This was the neural network architecture we saw previously, where it would input 12 numbers and output Q of s, a. Whenever we are in some state s, we would have to carry out inference in the neural network separately four times to compute these four values so as to pick the action a that gives us the largest Q value.
+
+This is inefficient because we have to carry our inference four times from every single state. Instead, it turns out to be more efficient to train a single neural network to output all four of these values simultaneously.
+
+This is what it looks like. Here's a modified neural network architecture where the input is eight numbers corresponding to the state of the lunar lander. It then goes through the neural network with 64 units in the first hidden layer, 64 units in the second hidden layer. Now the output unit has four output units, and the job of the neural network is to have the four output units output Q of s, nothing, Q of s, left, Q of s, main, and q of s, right.
+
+The job of the neural network is to compute simultaneously the Q value for all four possible actions for when we are in the state s. This turns out to be more efficient because given the state s we can run inference just once and get all four of these values, and then very quickly pick the action a that maximizes Q of s, a.
+
+You notice also in Bellman's equations, there's a step in which we have to compute max over a prime Q of s prime a prime, this multiplied by gamma and then there was plus R of s up here. This neural network also makes it much more efficient to compute this because we're getting Q of s prime a prime for all actions a prime at the same time.
+
+You can then just pick the max to compute this value for the right-hand side of Bellman's equations. This change to the neural network architecture makes the algorithm much more efficient, and so we will be using this architecture in the practice lab.
+
+Next, there's one other idea that'll help the algorithm a lot which is something called an Epsilon-greedy policy, which affects how you choose actions even while you're still learning. Let's take a look at the next video , and what that means.
+
+## 中文翻译
+
+### 知识点：改进的神经网络架构
+
+**是什么？**
+让神经网络一次性输出所有动作的Q值，而不是单独计算每个动作。
+
+**原架构：**
+- 输入：12个数字（状态+动作）
+- 输出：Q(s, a)
+- 问题：需要运行4次才能得到所有动作的Q值
+
+**改进架构：**
+- 输入：8个数字（仅状态）
+- 输出：4个Q值 [Q(s, nothing), Q(s, left), Q(s, main), Q(s, right)]
+
+**为什么？**
+更高效：
+- 只需运行一次推理
+- 直接得到所有动作的Q值
+- 快速选择最优动作
+
+**追问：为什么这样更高效？**
+- 减少计算次数
+- 并行计算所有Q值
+- 节省时间和计算资源
+
+### 知识点：改进架构的优势
+
+**优势1：推理效率**
+- 原架构：每个状态需要4次推理
+- 改进架构：每个状态只需1次推理
+
+**优势2：Bellman方程计算**
+- 需要计算 max_{a'} Q(s', a')
+- 改进架构直接输出所有Q值
+- 轻松找到最大值
+
+**为什么？**
+在DQN算法中，经常需要计算所有动作的Q值并取最大值，改进架构正好满足这个需求。
+
+**追问：这种架构有什么缺点吗？**
+- 输出层更大（4个输出 vs 1个输出）
+- 但总体效率仍然更高
+- 是DQN的标准做法

@@ -1,0 +1,34 @@
+In this video, let's look at logistic regression for classification.
+在这个视频中，让我们看看用于分类的逻辑回归。
+Logistic regression is a classification algorithm used when the output variable y can take on only two values, 0 or 1.
+逻辑回归是一种分类算法，用于输出变量 y 只能取两个值 0 或 1 的情况。
+Let's start with an example. Suppose we want to predict whether a tumor is malignant (y=1) or benign (y=0) based on its size.
+让我们从一个例子开始。假设我们想根据肿瘤大小预测肿瘤是恶性（y=1）还是良性（y=0）。
+If we use linear regression, the hypothesis h(x) = wx + b can output values outside the range [0, 1], which doesn't make sense for classification.
+如果我们使用线性回归，假设 h(x) = wx + b 可以输出 [0, 1] 范围之外的值，这对于分类来说没有意义。
+To fix this, we use the sigmoid function (also called the logistic function) to transform the output to be between 0 and 1.
+为了解决这个问题，我们使用 sigmoid 函数（也称为逻辑函数）将输出转换为 0 到 1 之间。
+The sigmoid function is defined as:
+sigmoid 函数定义为：
+g(z) = 1 / (1 + e^(-z))
+where e is Euler's number (approximately 2.718).
+其中 e 是欧拉数（约 2.718）。
+The sigmoid function has the following properties:
+sigmoid 函数有以下性质：
+- When z is very large (positive), g(z) approaches 1
+- 当 z 很大（正）时，g(z) 接近 1
+- When z is very small (negative), g(z) approaches 0
+- 当 z 很小（负）时，g(z) 接近 0
+- When z = 0, g(z) = 0.5
+- 当 z = 0 时，g(z) = 0.5
+For logistic regression, we define:
+对于逻辑回归，我们定义：
+f(x) = g(wx + b) = 1 / (1 + e^(-(wx + b)))
+The output f(x) can be interpreted as the estimated probability that y = 1 given input x.
+输出 f(x) 可以解释为给定输入 x 时 y = 1 的估计概率。
+For example, if f(x) = 0.7, this means there's a 70% chance that y = 1, and a 30% chance that y = 0.
+例如，如果 f(x) = 0.7，这意味着有 70% 的概率 y = 1，有 30% 的概率 y = 0。
+The decision boundary is the line (or surface) that separates the two classes. For example, if we predict y = 1 when f(x) >= 0.5, then the decision boundary is where wx + b = 0.
+决策边界是分隔两个类别的线（或曲面）。例如，如果我们在 f(x) >= 0.5 时预测 y = 1，那么决策边界是 wx + b = 0 的地方。
+In the next video, we'll look at the cost function for logistic regression.
+在下一个视频中，我们将看看逻辑回归的代价函数。

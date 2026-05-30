@@ -1,0 +1,209 @@
+# Using Multiple Decision Trees 使用多个决策树
+
+## 英文原文
+
+One of the weaknesses of using a single decision tree is that that decision tree can be highly sensitive to small changes in the data. One solution to make the algorithm less sensitive or more robust is to build not one decision tree, but to build a lot of decision trees, and we call that a tree ensemble. Let's take a look.
+
+## 中文翻译
+
+### 知识点：单一决策树的弱点
+
+**是什么？**
+单一决策树对数据的微小变化非常敏感，可能导致完全不同的树结构。
+
+**为什么？**
+- 分裂决策基于当前数据
+- 一个样本的变化可能改变最佳分裂特征
+- 从根节点开始，整棵树都可能改变
+
+**追问：为什么敏感性是问题？**
+- 模型不稳定
+- 泛化能力差
+- 预测结果不可靠
+
+## 英文原文
+
+With the example that we've been using, the best feature to split on at the root node turned out to be the ear shape resulting in these two subsets of the data and then building further sub trees on these two subsets of the data. But it turns out that if you were to take just one of the ten examples and change it to a different cat so that instead of having pointy ears, round face, whiskers absent, this new cat has floppy ears, round face, whiskers present, with just changing a single training example, the highest information gain feature to split on becomes the whiskers feature instead of the ear shape feature.
+
+## 中文翻译
+
+### 知识点：敏感性示例
+
+**原始情况：**
+- 根节点最佳分裂特征：耳形
+- 产生特定的树结构
+
+**变化后：**
+- 只改变1个训练样本
+- 最佳分裂特征变为：胡须
+- 整棵树结构完全不同
+
+**为什么？**
+- 信息增益计算依赖数据分布
+- 一个样本可能改变特征排序
+- 根节点分裂改变 → 整棵树改变
+
+## 英文原文
+
+As a result of that, the subsets of data you get in the left and right sub-trees become totally different and as you continue to run the decision tree learning algorithm recursively, you build out totally different sub trees on the left and right. The fact that changing just one training example causes the algorithm to come up with a different split at the root and therefore a totally different tree, that makes this algorithm just not that robust.
+
+## 中文翻译
+
+### 知识点：级联效应
+
+**是什么？**
+根节点分裂的改变会导致整棵树结构的改变。
+
+**级联过程：**
+1. 一个样本变化
+2. 根节点分裂特征改变
+3. 左右子集完全不同
+4. 递归构建的子树完全不同
+
+**为什么？**
+- 决策树是分层结构
+- 上层决策影响下层
+- 根节点影响最大
+
+**追问：为什么这是问题？**
+- 模型对数据噪声敏感
+- 不稳定，不可靠
+- 需要更鲁棒的方法
+
+## 英文原文
+
+That's why when you're using decision trees, you often get a much better result, that is, you get more accurate predictions if you train not just a single decision tree but a whole bunch of different decision trees. This is what we call a tree ensemble, which just means a collection of multiple trees.
+
+## 中文翻译
+
+### 知识点：树集成（Tree Ensemble）
+
+**是什么？**
+树集成是指训练多个决策树，组合它们的预测结果。
+
+**为什么更好？**
+- 多棵树投票
+- 单棵树的错误被稀释
+- 更稳定、更准确
+
+**追问：为什么集成比单一模型好？**
+- 不同树有不同的错误
+- 投票平均减少方差
+- "三个臭皮匠，顶个诸葛亮"
+
+## 英文原文
+
+We'll see, in the next few videos, how to construct this ensemble of trees. But if you had this ensemble of three trees, each one of these is maybe a plausible way to classify cat versus not cat. If you had a new test example that you wanted to classify, then what you would do is run all three of these trees on your new example and get them to vote on whether it's the final prediction.
+
+## 中文翻译
+
+### 知识点：投票机制
+
+**预测过程：**
+1. 对新样本，运行所有决策树
+2. 每棵树给出一个预测
+3. 统计预测结果
+4. 多数投票决定最终预测
+
+**为什么投票有效？**
+- 每棵树有不同视角
+- 错误可能相互抵消
+- 共识更可靠
+
+## 英文原文
+
+This test example has pointy ears, a not round face shape and whiskers are present and so the first tree would carry out inferences like this and predict that it is a cat. The second tree's inference would follow this path through the tree and therefore predict that is not cat. The third tree would follow this path and therefore predict that it is a cat. These three trees have made different predictions and so what we'll do is actually get them to vote.
+
+## 中文翻译
+
+### 知识点：投票示例
+
+**测试样本特征：**
+- 尖耳朵
+- 非圆脸
+- 有胡须
+
+**各树预测：**
+- 树1：猫
+- 树2：非猫
+- 树3：猫
+
+**投票结果：**
+- 猫：2票
+- 非猫：1票
+- 最终预测：猫
+
+**为什么？**
+- 不同树关注不同特征组合
+- 产生不同决策路径
+- 投票综合多方面信息
+
+## 英文原文
+
+The majority votes of the predictions among these three trees is, cat. The final prediction of this ensemble of trees is that this is a cat which happens to be the correct prediction.
+
+## 中文翻译
+
+### 知识点：多数投票原则
+
+**是什么？**
+选择获得最多票数的类别作为最终预测。
+
+**为什么有效？**
+- 多数意见更可能是正确的
+- 减少单一模型的偏差
+- 提高预测稳定性
+
+**追问：如果票数相等怎么办？**
+- 随机选择
+- 或使用其他规则（如置信度）
+- 实践中很少发生
+
+## 英文原文
+
+The reason we use an ensemble of trees is by having lots of decision trees and having them vote, it makes your overall algorithm less sensitive to what any single tree may be doing because it gets only one vote out of three or one vote out of many, many different votes and it makes your overall algorithm more robust.
+
+## 中文翻译
+
+### 知识点：集成的鲁棒性
+
+**为什么更鲁棒？**
+
+1. **分散风险：**
+   - 每棵树只有一票
+   - 单棵树的错误影响有限
+
+2. **平均效应：**
+   - 多棵树的预测被平均
+   - 随机错误相互抵消
+
+3. **共识机制：**
+   - 需要多数同意
+   - 极端预测被过滤
+
+**追问：为什么每棵树只有一票？**
+- 平等对待每棵树
+- 避免某棵树主导
+- 充分利用多样性
+
+## 英文原文
+
+But how do you come up with all of these different plausible but maybe slightly different decision trees in order to get them to vote? In the next video, we'll talk about a technique from statistics called sampling with replacement and this will turn out to be a key technique that we'll use in the video after that in order to build this ensemble of trees. Let's go on to the next video to talk about sampling with replacement.
+
+## 中文翻译
+
+### 知识点：如何构建不同的树
+
+**核心问题：**
+如何创建多棵不同但都合理的决策树？
+
+**解决方案：**
+有放回采样（Sampling with Replacement）
+
+**为什么？**
+- 创建不同的训练集
+- 训练不同的决策树
+- 保持每棵树的合理性
+
+**下一步：**
+学习有放回采样技术

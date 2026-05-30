@@ -1,0 +1,97 @@
+TensorFlow is one of the leading frameworks to implementing deep
+learning algorithms. When I'm building projects, TensorFlow is actually a tool
+that I use the most often. The other popular
+tool is PyTorch. But we're going to focus in this specialization
+on TensorFlow. In this video, let's take a
+look at how you can implement inferencing code using
+TensorFlow. Let's dive in. One of the remarkable things
+about neural networks is the same algorithm
+can be applied to so many different
+applications. For this video and in
+some of the labs for you to see what the neural
+network is doing, I'm going to use another example
+to illustrate inference. Sometimes I do like to roast
+coffee beans myself at home. My favorite is actually
+Colombian coffee beans. Can the learning
+algorithm help optimize the quality of the beans you get from a roasting
+process like this? When you're roasting coffee, two parameters you
+get to control are the temperature at
+which you're heating up the raw coffee beans to turn them into nicely
+roasted coffee beans, as well as the duration or how long are you going
+to roast the beans. In this slightly
+simplified example, we've created the datasets of different temperatures
+and different durations, as well as labels
+showing whether the coffee you roasted
+is good-tasting coffee. Where cross here, the positive cross y equals 1
+corresponds to good coffee, and all the negative cross
+corresponds to bad coffee. It looks like a reasonable
+way to think of this dataset is if you cook
+it at too lower temperature, it doesn't get roasted and
+it ends up undercooked. If you cook it, not
+for long enough, the duration is too short, it's also not a nicely
+roasted set of beans. Finally, if you were to cook it either for too long or for
+too higher temperature, then you end up with
+overcooked beans. They're a little
+bit burnt beans. There's not good coffee either. It's only points within this little triangle here that corresponds to good coffee. This example is simplified a bit from actual coffee roasting. Even though this example is a simplified one for the
+purpose of illustration, there have actually
+been serious projects using machine learning to optimize coffee
+roasting as well. The task is given a feature vector x with both
+temperature and duration, say 200 degrees Celsius
+for 17 minutes, how can we do inference in a neural network to
+get it to tell us whether or not this temperature
+and duration setting will result in good
+coffee or not? It looks like this. We're going to set x to be
+an array of two numbers. The input features 200 degrees
+celsius and 17 minutes. This here, Layer 1 equals dense
+units 3 activation equals sigmoid creates a hidden layer of neurons with
+three hidden units, and using as the
+activation function, the sigmoid function, and dense here is just
+the name of this layer. Then finally, to compute
+the activation values a1, you would write
+a1 equals Layer 1 applied to the input features x. Then you create Layer 1 as this first hidden
+layer, the neural network, as dense open
+parenthesis units 3, that means three units
+or three hidden units in this layer using as the activation function,
+the sigmoid function. Dense is another name for the layers of a neural network that we've learned about so far. As you learn more
+about neural networks, you learn about other
+types of layers as well. But for now, we'll just
+use the dense layer, which is the layer type
+you've learned about in the last few videos for
+all of our examples. Next, you compute a1
+by taking Layer 1, which is actually a function, and applying this function
+Layer 1 to the values of x. That's how you get a1, which is going to be a
+list of three numbers because Layer 1 had three units. So a1 here may, just for the sake
+of illustration, be 0.2, 0.7, 0.3. Next, for the second
+hidden layer, Layer 2, would be dense. Now this time it
+has one unit and again to sigmoid
+activation function, and you can then
+compute a2 by applying this Layer 2 function to the activation values
+from Layer 1 to a1. That will give you
+the value of a2, which for the sake of
+illustration is maybe 0.8. Finally, if you wish to
+threshold it at 0.5, then you can just test if a2 is greater and equal to 0.5 and set y-hat equals to one or zero positive or
+negative cross accordingly. That's how you do inference in the neural network
+using TensorFlow. There are some
+additional details that I didn't go over here, such as how to load the TensorFlow library
+and how to also load the parameters w and
+b of the neural network. But we'll go over
+that in the lab. Please be sure to take
+a look at the lab. But these are the key
+steps for propagation in how you compute a1 and a2
+and optionally threshold a2. Let's look at one more example and we're going to go back to the handwritten digit
+classification problem. In this example, x is a list of the pixel
+intensity values. So x is equal to a numpy array of this list
+of pixel intensity values. Then to initialize and carry out one step of
+forward propagation, Layer 1 is a dense layer with 25 units and the
+sigmoid activation function. You then compute a1 equals the Layer 1
+function applied to x. To build and carry out inference through the
+second layer, similarly, you set up Layer 2 as follows, and then computes a2 as
+Layer 2 applied to a1. Then finally, Layer 3 is the
+third and final dense layer. Then finally, you can
+optionally threshold a3 to come up with a binary
+prediction for y-hat. That's the syntax for carrying out interference in TensorFlow. One thing I briefly
+alluded to is the structure of
+the numpy arrays. TensorFlow treats data in a certain way that is
+important to get right. In the next video, let's take a look at how
+TensorFlow handles data.
+TensorFlow是实现深度学习算法的领先框架之一。在构建项目时，TensorFlow实际上是我最常使用的工具。另一个流行的工具是PyTorch。但在本专项课程中，我们将专注于TensorFlow。在本视频中，让我们看看如何使用TensorFlow实现推理代码。让我们开始吧。神经网络的一个显著特点是相同的算法可以应用于如此多不同的应用。对于本视频和一些实验室，为了让你看到神经网络在做什么，我将使用另一个例子来说明推理。有时我确实喜欢在家自己烘焙咖啡豆。我最喜欢的是哥伦比亚咖啡豆。学习算法能否帮助优化你从这样的烘焙过程中获得的咖啡豆的质量？在烘焙咖啡时，你可以控制的两个参数是加热生咖啡豆将其变成烘焙好的咖啡豆的温度，以及持续时间或你将要烘焙咖啡豆多长时间。在这个稍微简化的例子中，我们创建了不同温度和不同持续时间的数据集，以及显示你烘焙的咖啡是否是好喝咖啡的标签。这里的叉号，正叉号y等于1对应于好咖啡，所有负叉号对应于坏咖啡。思考这个数据集的一个合理方式似乎是，如果你在太低的温度下烹饪，它不会被烘焙，最终会未煮熟。如果你烹饪的时间不够长，持续时间太短，它也不是一组烘焙好的咖啡豆。最后，如果你烹饪太长时间或温度太高，那么你最终会得到过度烘焙的咖啡豆。它们有点烧焦了。这也不是好咖啡。只有这个小三角形内的点才对应于好咖啡。这个例子比实际咖啡烘焙简化了一些。尽管这个例子是为了说明目的而简化的，但实际上也有使用机器学习优化咖啡烘焙的严肃项目。任务是给定一个包含温度和持续时间的特征向量x，比如200摄氏度17分钟，我们如何在神经网络中进行推理，让它告诉我们这个温度和持续时间设置是否会产生好咖啡？它看起来像这样。我们将x设置为包含两个数字的数组。输入特征200摄氏度和17分钟。这里，Layer 1等于dense units 3 activation equals sigmoid创建了一个具有三个隐藏单元的神经元隐藏层，并使用Sigmoid函数作为激活函数，dense这里只是这一层的名称。然后最后，为了计算激活值a1，你会写a1等于Layer 1应用于输入特征x。然后你将Layer 1创建为神经网络的第一个隐藏层，作为dense open parenthesis units 3，这意味着这一层有三个单元或三个隐藏单元，使用Sigmoid函数作为激活函数。Dense是我们到目前为止学到的神经网络层的另一个名称。当你学习更多关于神经网络的知识时，你也会学习其他类型的层。但现在，我们将只使用dense层，这是你在过去几个视频中学到的层类型，用于我们所有的例子。接下来，你通过取Layer 1来计算a1，它实际上是一个函数，并将这个函数Layer 1应用于x的值。这就是你获得a1的方式，它将是一个包含三个数字的列表，因为Layer 1有三个单元。所以这里的a1，为了说明起见，可能是0.2、0.7、0.3。接下来，对于第二个隐藏层，Layer 2，将是dense。现在这次它有一个单元，同样是Sigmoid激活函数，然后你可以通过将这个Layer 2函数应用于Layer 1的激活值到a1来计算a2。这将给你a2的值，为了说明起见，可能是0.8。最后，如果你希望在0.5处对其进行阈值处理，那么你可以测试a2是否大于等于0.5，并相应地将y-hat设置为1或0，正或负叉号。这就是你如何使用TensorFlow在神经网络中进行推理。有一些额外的细节我在这里没有涉及，比如如何加载TensorFlow库以及如何加载神经网络的参数w和b。但我们将在实验室中介绍这些。请务必查看实验室。但这些是前向传播的关键步骤，你如何计算a1和a2以及可选地对a2进行阈值处理。让我们再看一个例子，我们将回到手写数字分类问题。在这个例子中，x是像素强度值的列表。所以x等于这个像素强度值列表的numpy数组。然后为了初始化并执行前向传播的一步，Layer 1是一个具有25个单元和Sigmoid激活函数的dense层。然后你计算a1等于应用于x的Layer 1函数。为了构建并执行通过第二层的推理，类似地，你如下设置Layer 2，然后计算a2作为Layer 2应用于a1。然后最后，Layer 3是第三个也是最后一个dense层。然后最后，你可以选择对a3进行阈值处理以得出y-hat的二元预测。这就是在TensorFlow中执行推理的语法。我简要提到的一件事是numpy数组的结构。TensorFlow以某种方式处理数据，这一点很重要，要正确处理。在下一个视频中，让我们看看TensorFlow如何处理数据。

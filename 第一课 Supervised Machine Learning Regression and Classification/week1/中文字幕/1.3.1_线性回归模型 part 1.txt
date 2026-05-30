@@ -1,0 +1,252 @@
+In this video,
+在本视频中，
+we'll look at what the overall process of
+我们将看看监督学习的整体过程是
+supervised learning is like. Specifically, you see
+什么样的。具体来说，你将看到
+the first model of this course, Linear
+本课程的第一个模型，线性
+Regression Model. That just means fitting a
+回归模型。这只是意味着拟合一条
+straight line to your data. It's probably the most widely used learning
+直线到你的数据。它可能是当今世界上使用最广泛的学习
+algorithm in the world today. As you get familiar
+算法。当你熟悉
+with linear regression, many of the concepts you
+线性回归时，你在这里看到的许多概念也将适用于你将在本专项课程后面看到的
+see here will also apply to other machine
+其他机器
+learning models that you'll see later in
+学习模型。让我们从一个
+this specialization. Let's start with a
+可以用线性回归解决的问题开始。
+problem that you can address using linear regression. Say you want to
+假设你想
+predict the price of a house based on the
+根据房屋大小预测房屋价格。
+size of the house. This is the example we've
+这是我们本周早些时候看到的例子。
+seen earlier this week. We're going to use a dataset on house sizes and
+我们将使用来自美国城市波特兰的房屋大小和
+prices from Portland, a city in the United States. Here we have a graph where the horizontal axis is the size of the house
+价格数据集。这里我们有一个图表，其中横轴是房屋大小
+in square feet, and the vertical axis is the price of a house in
+以平方英尺为单位，纵轴是房屋价格以
+thousands of dollars. Let's go ahead and plot the data points for various
+千美元为单位。让我们继续绘制数据集中各种
+houses in the dataset. Here each data point, each of these little
+房屋的数据点。这里每个数据点，每个小
+crosses is a house with the size and the price that it most recently was sold for. Now, let's say you're
+叉号代表一所房屋，有其大小和最近出售的价格。现在，假设你是
+a real estate agent in Portland and you're helping
+波特兰的房地产经纪人，你正在帮助
+a client to sell her house. She is asking you, how much do you think I can
+一位客户出售她的房子。她问你，你认为我可以
+get for this house? This dataset might help you estimate the price
+为这所房子卖多少钱？这个数据集可能帮助你估算她可以获得的
+she could get for it. You start by measuring
+价格。你首先测量
+the size of the house, and it turns out that the
+房屋大小，结果是
+house is 1250 square feet. How much do you think this
+房子是 1250 平方英尺。你认为这所
+house could sell for? One thing you could do this, you can build a linear regression model
+房子可以卖多少钱？你可以做的一件事是，你可以从这个数据集建立一个线性回归模型
+from this dataset. Your model will fit a
+。你的模型将拟合一条
+straight line to the data, which might look like this. Based on this straight
+直线到数据，可能看起来像这样。基于这条拟合到数据的
+line fit to the data, you can see that the house
+直线，你可以看到房子
+is 1250 square feet, it will intersect the
+是 1250 平方英尺，它将与
+best fit line over here, and if you trace that to the
+最佳拟合线在这里相交，如果你将其追溯到
+vertical axis on the left, you can see the price
+左侧的纵轴，你可以看到价格
+is maybe around here, say about $220,000. This is an example of what's called a supervised
+可能在这里，大约 22 万美元。这是所谓的监督
+learning model. We call this supervised learning because you are first
+学习模型的一个例子。我们称之为监督学习是因为你首先
+training a model by giving a data that has right
+通过给模型提供有正确
+answers because you get the model examples of houses with both the
+答案的数据来训练模型，因为你给模型提供了既有房屋大小，
+size of the house, as well as the price that the model should
+也有模型应该为每所房子预测的
+predict for each house. Well, here are the
+价格的示例。好吧，这里有
+prices, that is, the right answers are given for every house in the dataset. This linear regression model is a particular type of
+价格，即数据集中每所房子的正确答案都已给出。这个线性回归模型是
+supervised learning model. It's called regression model
+监督学习模型的一种特定类型。它被称为回归模型
+because it predicts numbers as the output like
+因为它预测数字作为输出，比如
+prices in dollars. Any supervised learning
+以美元计的价格。任何预测数字（如 220,000 或 1.5 或负 33.2）的监督学习
+model that predicts a number such as 220,000 or 1.5 or negative 33.2 is addressing what's called
+模型都在解决所谓的
+a regression problem. Linear regression is one
+回归问题。线性回归是回归模型的一个
+example of a regression model. But there are other models for addressing regression
+例子。但也有其他模型用于解决回归
+problems too. We'll see some of those later in Course 2 of this specialization. Just to remind you, in contrast with the
+问题。我们将在本专项课程的第二课中看到其中一些。提醒你一下，与
+regression model, the other most common type of supervised learning model is called a classification model. Classification model predicts categories or
+回归模型相比，另一种最常见的监督学习模型称为分类模型。分类模型预测类别或
+discrete categories, such as predicting if
+离散类别，例如预测
+a picture is of a cat, meow or a dog, woof, or if given
+图片是猫，喵，还是狗，汪，或者如果给定
+medical record, it has to predict if a patient
+医疗记录，它必须预测患者
+has a particular disease. You'll see more about classification models later
+是否患有特定疾病。你将在本课程后面
+in this course as well. As a reminder about the difference between
+看到更多关于分类模型的内容。作为分类和回归之间区别的提醒，
+classification and regression, in classification, there are only a small number
+在分类中，只有少量
+of possible outputs. If your model is recognizing
+可能的输出。如果你的模型正在识别
+cats versus dogs, that's two possible outputs. Or maybe you're trying
+猫与狗，那是两个可能的输出。或者也许你试图
+to recognize any of 10 possible medical
+识别患者可能患有的 10 种可能的
+conditions in a patient, so there's a discrete, finite set of possible outputs. We call it classification problem, whereas in regression, there are infinitely
+医疗状况中的任何一种，所以有一个离散、有限的可能的输出集合。我们称之为分类问题，而在回归中，有无限
+many possible numbers that the model could output. In addition to visualizing this data as a plot
+多个可能的数字模型可以输出。除了将数据可视化为左侧的图表
+here on the left, there's one other
+外，还有一种
+way of looking at the data that would be useful, and that's a data table
+查看数据的方法会很有用，那就是右侧的
+here on the right. The data comprises
+数据表。数据包括
+a set of inputs. This would be the
+一组输入。这将是
+size of the house, which is this column here. It also has outputs. You're trying to
+房屋大小，即这一列。它也有输出。你试图
+predict the price, which is this column here. Notice that the horizontal
+预测价格，即这一列。注意横轴和
+and vertical axes correspond to these two columns, the size and the price. If you have, say, 47
+纵轴对应这两列，大小和价格。如果你有，比如说，47
+rows in this data table, then there are 47 of these little crosses on
+行在这个数据表中，那么左侧图表上就有 47 个这样的小叉号，
+the plot of the left, each cross corresponding
+每个叉号对应
+to one row of the table. For example, the first row of the table is a
+表中的一行。例如，表的第一行是一所
+house with size, 2,104 square feet, so that's around here, and this house is sold for
+大小为 2,104 平方英尺的房子，所以大约在这里，这所房子以
+$400,000 which is around here. This first row of
+40 万美元出售，大约在这里。表的
+the table is plotted as this data point over here. Now, let's look at some notation for
+第一行被绘制为这里的数据点。现在，让我们看看用于
+describing the data. This is notation that you find useful throughout your
+描述数据的一些符号。这是你在机器学习旅程中会发现的
+journey in machine learning. As you increasingly get familiar with machine
+有用符号。随着你越来越熟悉机器
+learning terminology, this would be
+学习术语，这将是
+terminology they can use to talk about machine
+你可以用来与他人讨论机器
+learning concepts with others as well
+学习概念的术语，
+since a lot of this is quite
+因为很多内容在 AI 领域相当
+standard across AI, you'll be seeing this notation multiple times in
+标准化，你将在本专项课程中多次看到这些符号，
+this specialization, so it's okay if you don't remember everything
+所以如果你不记得所有内容也没关系，
+for assign through, it will naturally become
+它会随着时间的推移自然变得
+more familiar overtime. The dataset that you
+更加熟悉。你
+just saw and that is used to train the model
+刚刚看到的用于训练模型的
+is called a training set. Note that your client's
+数据集称为训练集。注意你客户的
+house is not in this dataset because
+房子不在这个数据集中，因为
+it's not yet sold, so no one knows
+它还没有出售，所以没有人知道
+what the price is. To predict the price of
+价格是多少。为了预测
+your client's house, you first train your
+你客户房子的价格，你首先训练你的
+model to learn from the training set and
+模型从训练集中学习，
+that model can then predict your client's
+然后该模型可以预测你客户
+houses price. In Machine Learning, the
+房子的价格。在机器学习中，
+standard notation to denote the input here is lowercase x, and we call this
+表示输入的标准符号是小写 x，我们称之为
+the input variable, is also called a feature
+输入变量，也称为特征
+or an input feature. For example, for the first
+或输入特征。例如，对于训练集中的第一所
+house in your training set, x is the size of the house, so x equals 2,104. The standard notation to denote the output variable which
+房子，x 是房子的大小，所以 x 等于 2,104。表示输出变量的标准符号，
+you're trying to predict, which is also sometimes
+你试图预测的，有时也
+called the target variable, is lowercase y. Here, y is the
+称为目标变量，是小写 y。这里，y 是
+price of the house, and for the first
+房子的价格，对于第一个
+training example, this is equal to 400, so y equals 400. The dataset has one row for each house and in
+训练示例，这等于 400，所以 y 等于 400。数据集每所房子有一行，在这个
+this training set, there are 47 rows with each row representing a
+训练集中，有 47 行，每行代表一个
+different training example. We're going to use
+不同的训练示例。我们将使用
+lowercase m to refer it to the total number
+小写 m 来表示训练示例的总数，
+of training examples, and so here m is equal to 47. To indicate the single
+所以这里 m 等于 47。为了表示单个
+training example, we're going to use the
+训练示例，我们将使用
+notation parentheses x, y. For the first training
+符号括号 x, y。对于第一个训练
+example, x, y, this pair of numbers
+示例，x, y，这对数字
+is 2,104, 400. Now we have a lot of
+是 2,104, 400。现在我们有大量
+different training examples. We have 47 of them in fact. To refer to a specific
+不同的训练示例。实际上我们有 47 个。为了引用特定的
+training example, this will correspond to a specific row in this
+训练示例，这将对应于左侧表中
+table on the left, I'm going to use the notation x superscript in parenthesis, i, y superscript
+的特定行，我将使用符号 x 上标括号 i，y 上标
+in parentheses i. The superscript tells us that this is the ith
+括号 i。上标告诉我们这是第 i 个
+training example, such as the first, second, or third up to the
+训练示例，例如第一个、第二个或第三个，直到
+47th training example. I here, refers to a
+第 47 个训练示例。这里的 i 指的是
+specific row in the table. For instance, here is
+表中的特定行。例如，这里是
+the first example, when i equals 1 in
+第一个示例，当 i 等于 1 时在
+the training set, and so x superscript 1 is equal to 2,104 and y superscript 1 is equal to 400 and let's add this
+训练集中，所以 x 上标 1 等于 2,104，y 上标 1 等于 400，让我们也添加这个
+superscript 1 here as well. Just to note, this superscript i in parentheses is
+上标 1。注意，括号中的上标 i 不是
+not exponentiation. When I write this, this is not x squared. This is not x to the power 2. It just refers to the
+指数运算。当我写这个时，这不是 x 的平方。这不是 x 的 2 次方。它只是指
+second training example. This i, is just an index into the training set and refers
+第二个训练示例。这个 i 只是训练集的索引，指的是
+to row i in the table. In this video, you saw what
+表中的第 i 行。在这个视频中，你看到了
+a training set is like, as well as a standard notation for describing
+训练集是什么样的，以及用于描述
+this training set. In the next video, let's look at what
+这个训练集的标准符号。在下一个视频中，让我们看看
+rotate to take this training set that
+如何获取你刚刚看到的这个训练集
+you just saw and feed it to learning algorithm so that the algorithm can
+并将其输入学习算法，以便算法可以
+learn from this data. Let's see that in
+从这些数据中学习。让我们在
+the next video.
+下一个视频中看到这个。

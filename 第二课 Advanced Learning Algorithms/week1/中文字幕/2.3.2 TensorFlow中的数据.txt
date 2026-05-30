@@ -1,0 +1,115 @@
+In this video, I want to step through with
+you how data is represented in NumPy and in TensorFlow. So that as you're implementing
+new neural networks, you can have a consistent framework to
+think about how to represent your data. One of the unfortunate things about the
+way things are done in code today is that many, many years ago NumPy was first
+created and became a standard library for linear algebra and Python. And then much later the Google brain team,
+the team that I had started and once led created TensorFlow. And so unfortunately there are some
+inconsistencies between how data is represented in NumPy and in TensorFlow. So it's good to be aware of these
+conventions so that you can implement correct code and hopefully get things
+running in your neural networks. Let's start by taking a look at
+how TensorFlow represents data. Let's see you have a data set like
+this from the coffee example. I mentioned that you
+would write x as follows. So why do you have this
+double square bracket here? Let's take a look at how NumPy
+stores vectors and matrices. In case you think matrices and vectors are complicated mathematical
+concepts don't worry about it. We'll go through a few concrete examples
+and you'll be able to do everything you need to do with matrices and vectors
+in order to implement your networks. Let's start with an example of a matrix. Here is a matrix with 2 rows and
+3 columns. Notice that there are one, two rows and 1, 2, 3 columns. So we call this a 2 x 3 matrix. And so the convention is
+the dimension of the matrix is written as the number of rolls
+by the number of columns. So in code to store this matrix,
+this 2 x 3 matrix, you just write x = np.array
+of these numbers like these. Where you notice that the square
+bracket tells you that 1, 2, 3 is the first row of this matrix and
+4, 5, 6 is the second row of this matrix. And then this open square bracket groups
+the first and the second row together. So this sets x to be this
+to the array of numbers. So matrix is just a 2D array of numbers. Let's look at one more example,
+here I've written out another matrix. How many roles and
+how many columns does this have? Well, you can count this as one, two, three, four rows and
+it has one, two columns. So this is a number of rows by the number
+of columns matrix, so it's a 4 x 2 matrix. And so to store this in code,
+you will write x equals np.array and then this syntax over here to store these
+four rows of matrix in the variable x. So this creates a 2D array
+of these eight numbers. Matrices can have different dimensions. You saw an example of an 2 x 3 matrix and
+the 4 x 2 matrix. A matrix can also be other
+dimensions like 1 x 2 or 2 x 1. And we'll see examples of
+these on the next slide. So what we did previously when
+setting x to be input feature vectors, was set x to be equal to np.array
+with two square brackets, 200, 17. And what that does is this
+creates a 1 x 2 matrix, that is just one row and two columns. Let's look at a different example, if you were to define x to be np.array but
+now written like this, this creates a 2 x 1 matrix that
+has two rows and one column. Because the first row is
+just the number 200 and the second row, is just the number 17. And so this has the same numbers but
+in a 2 x 1 instead of a 1 x 2 matrix. Enough this example on top
+is also called a row vector, is a vector that is just a single row. And this example is also called a column vector because this vector
+that just has a single column. And the difference between using
+double square brackets like this versus a single square bracket like this,
+is that whereas the two examples on top of 2D arrays where one
+of the dimensions happens to be 1. This example results in a 1D vector. So this is just a 1D array
+that has no rows or columns, although by convention we may
+right x as a column like this. So on a contrast this with what we had
+previously done in the first course, which was to write x like this
+with a single square bracket. And that resulted in
+what's called in Python, a 1D vector instead of a 2D matrix. And this technically is not 1 x 2 or 2 x
+1, is just a linear array with no rows or no columns, but
+it's just a list of numbers. So where is in course one when we're
+working with linear regression and logistic regression, we use these 1D
+vectors to represent the input features x. With TensorFlow the convention is to
+use matrices to represent the data. And why is there this
+switching conventions? Well it turns out that TensorFlow was
+designed to handle very large datasets and by representing the data in
+matrices instead of 1D arrays, it lets TensorFlow be a bit more
+computational lee efficient internally. So going back to our original example for
+the first training, example in this dataset with features 200°C in 17
+minutes, we were represented like this. And so this is actually a 1 x 2 matrix
+that happens to have one row and two columns to store the numbers 217. And in case this seems like a lot
+of details and really complicated conventions, don't worry about it
+all of this will become clearer. And you get to see the concrete
+implementations of the code yourself in the optional labs and
+in the practice labs. Going back to the code for
+carrying out for propagation or influence in the neural network. When you compute a1 equals layer
+1 applied to x, what is a1? Well, a1 is actually going to
+be because the three numbers, is actually going to be a 1 x 3 matrix. And if you print out a1 you
+will get something like this is tf.tensor 0.2, 0.7,
+0.3 as a shape of 1 x 3, 1, 3 refers to that
+this is a 1 x 3 matrix. And this is TensorFlow's way of saying
+that this is a floating point number meaning that it's a number that can
+have a decimal point represented using 32 bits of memory in your computer,
+that's where the float 32 is. And what is the tensor? A tensor here is a data type that the
+TensorFlow team had created in order to store and carry out computations
+on matrices efficiently. So whenever you see tensor just think
+of that matrix on these few slides. Technically a tensor is a little bit
+more general than the matrix but for the purposes of this course, think of tensor as just a way
+of representing matrices. So remember I said at the start of this
+video that there's the TensorFlow way of representing the matrix and
+the NumPy way of representing matrix. This is an artifact of
+the history of how NumPy and TensorFlow were created and
+unfortunately there are two ways of representing a matrix that have
+been baked into these systems. And in fact if you want to
+take a1 which is a tensor and want to convert it back to NumPy array,
+you can do so with this function a1.numpy. And it will take the same data and
+return it in the form of a NumPy array rather than in the form of a TensorFlow
+array or TensorFlow matrix. Now let's take a look at what the
+activations output the second layer would look like. Here's the code that we had from before, layer 2 is a dense layer with one unit and
+sigmoid activation and a2 is computed by taking layer 2 and
+applying it to a1 so what is a2? A2, maybe a number like 0.8 and technically this is a 1 x 1 matrix
+is a 2D array with one row and one column and so
+it's equal to this number 0.8. And if you print out a2,
+you see that it is a TensorFlow tensor with just one element one
+number 0.8 and it is a 1 x 1 matrix. And again it is a float32, decimal points number taking
+up 32 bits in computer memory. Once again you can convert
+from a tensorflow tensor to a NumPy matrix using a2.numpy and that will turn this back into
+a NumPy array that looks like this. So that hopefully gives you a sense of
+how data is represented in TensorFlow and in NumPy. I'm used to loading data and manipulating
+data in NumPy, but when you pass a NumPy array into TensorFlow, TensorFlow likes
+to convert it to its own internal format. The tensor and
+then operate efficiently using tensors. And when you read the data back
+out you can keep it as a tensor or convert it back to a NumPy array. I think it's a bit unfortunate that the
+history of how these library evolved has let us have to do this
+extra conversion work when actually the two libraries
+can work quite well together. But when you convert back and forth,
+whether you're using a NumPy array or a tensor, it's just something to be
+aware of when you're writing code. Next let's take what we've learned and put it together to actually
+build a neural network. Let's go see that in the next video.
+在本视频中，我想与你一起逐步了解数据在NumPy和TensorFlow中是如何表示的。这样，当你实现新的神经网络时，你可以有一个一致的框架来思考如何表示你的数据。关于当今代码编写方式的一个不幸的事情是，许多年前NumPy首次被创建并成为Python中线性代数的标准库。然后很久以后，Google Brain团队，我曾经创建并领导过的团队创建了TensorFlow。不幸的是，NumPy和TensorFlow中数据的表示方式存在一些不一致之处。所以了解这些约定是很好的，这样你就可以实现正确的代码，并希望让它们在你的神经网络中运行。让我们首先看看TensorFlow如何表示数据。假设你有一个来自咖啡示例的数据集。我提到你会像这样写x。那么为什么这里有两个方括号？让我们看看NumPy如何存储向量和矩阵。如果你认为矩阵和向量是复杂的数学概念，不要担心。我们将通过几个具体的例子，你将能够使用矩阵和向量做你需要做的一切来实现你的网络。让我们从一个矩阵的例子开始。这是一个有2行3列的矩阵。注意有一、二行和1、2、3列。所以我们称之为2 x 3矩阵。所以约定是矩阵的维度写成行数乘列数。所以在代码中存储这个矩阵，这个2 x 3矩阵，你只需写x = np.array这些数字。你注意到方括号告诉你1、2、3是这个矩阵的第一行，4、5、6是这个矩阵的第二行。然后这个开放方括号将第一行和第二行组合在一起。所以这将x设置为这个数字数组。所以矩阵只是数字的2D数组。让我们再看一个例子，这里我写了另一个矩阵。这有多少行和多少列？嗯，你可以数成一、二、三、四行，它有一、二列。所以这是一个行数乘列数的矩阵，所以它是4 x 2矩阵。所以在代码中存储这个，你将写x等于np.array然后这个语法来将这四行矩阵存储在变量x中。所以这创建了这八个数字的2D数组。矩阵可以有不同的维度。你看到了2 x 3矩阵和4 x 2矩阵的例子。矩阵也可以是其他维度，如1 x 2或2 x 1。我们将在下一张幻灯片上看到这些例子。所以我们之前在设置x为输入特征向量时所做的是，将x设置为等于带有两个方括号200、17的np.array。这创建了一个1 x 2矩阵，即只有一行两列。让我们看一个不同的例子，如果你将x定义为np.array但现在像这样写，这创建了一个2 x 1矩阵，有两行一列。因为第一行只是数字200，第二行只是数字17。所以这有相同的数字，但在2 x 1而不是1 x 2矩阵中。上面的这个例子也称为行向量，是一个只有一行的向量。这个例子也称为列向量，因为这个向量只有一列。使用像这样的双方括号与像这样的单方括号之间的区别是，而上面的两个例子是2D数组，其中一个维度恰好是1。这个例子产生一个1D向量。所以这只是一个没有行或列的1D数组，尽管按照惯例我们可能像这样将x写成列。所以将这与我们在第一门课程中之前所做的对比，那是用单方括号像这样写x。这产生了Python中所谓的1D向量而不是2D矩阵。这在技术上不是1 x 2或2 x 1，只是一个没有行或没有列的线性数组，但它只是一个数字列表。所以在第一门课程中，当我们使用线性回归和逻辑回归时，我们使用这些1D向量来表示输入特征x。在TensorFlow中，约定是使用矩阵来表示数据。为什么会有这种转换约定？嗯，事实证明TensorFlow被设计用于处理非常大的数据集，通过在矩阵而不是1D数组中表示数据，它让TensorFlow在内部计算效率更高一些。所以回到我们最初的例子，对于这个数据集中的第一个训练示例，特征为200°C和17分钟，我们像这样表示。所以这实际上是一个1 x 2矩阵，恰好有一行两列来存储数字217。如果这看起来像很多细节和非常复杂的约定，不要担心，所有这些都会变得更清楚。你可以在可选实验室和实践实验室中自己看到代码的具体实现。回到在神经网络中执行前向传播或推理的代码。当你计算a1等于layer 1应用于x时，a1是什么？嗯，a1实际上将因为这三个数字，实际上将是一个1 x 3矩阵。如果你打印出a1，你会得到像这样的东西，是tf.tensor 0.2、0.7、0.3，形状为1 x 3，1、3指的是这是一个1 x 3矩阵。这是TensorFlow表示这是一个浮点数的方式，意味着它是一个可以有使用计算机中32位内存表示的小数点的数字，这就是float 32的来源。什么是张量？这里的张量是TensorFlow团队创建的一种数据类型，用于高效地存储和执行矩阵计算。所以每当你看到张量时，只需把它想成这几张幻灯片上的矩阵。从技术上讲，张量比矩阵更一般一些，但就本课程而言，将张量视为表示矩阵的一种方式。所以记得我在本视频开始时说过，有TensorFlow表示矩阵的方式和NumPy表示矩阵的方式。这是NumPy和TensorFlow创建历史的人工产物，不幸的是，有两种表示矩阵的方式被嵌入到这些系统中。事实上，如果你想取a1这是一个张量并想将其转换回NumPy数组，你可以使用这个函数a1.numpy来实现。它将获取相同的数据并以NumPy数组的形式返回，而不是以TensorFlow数组或TensorFlow矩阵的形式。现在让我们看看第二层的激活输出会是什么样子。这是我们之前的代码，layer 2是一个有一个单元和Sigmoid激活的dense层，a2是通过取layer 2并将其应用于a1来计算的，所以a2是什么？A2，可能是一个像0.8的数字，从技术上讲这是一个1 x 1矩阵，是一个有一行一列的2D数组，所以它等于这个数字0.8。如果你打印出a2，你会看到它是一个TensorFlow张量，只有一个元素一个数字0.8，它是一个1 x 1矩阵。同样它是float32，占用计算机内存32位的小数点数字。再次，你可以使用a2.numpy从tensorflow张量转换为NumPy矩阵，这将把它转换回看起来像这样的NumPy数组。希望这让你对数据在TensorFlow和NumPy中如何表示有了一个概念。我习惯于在NumPy中加载和操作数据，但当你将NumPy数组传递给TensorFlow时，TensorFlow喜欢将其转换为自己的内部格式。张量，然后使用张量高效地操作。当你读回数据时，你可以将其保留为张量或转换回NumPy数组。我认为这些库演变的历史让我们不得不做这些额外的转换工作有点不幸，实际上这两个库可以很好地协同工作。但当你来回转换时，无论你是使用NumPy数组还是张量，这只是你在编写代码时需要注意的事情。接下来让我们把我们学到的内容放在一起，实际构建一个神经网络。让我们在下一个视频中看看。

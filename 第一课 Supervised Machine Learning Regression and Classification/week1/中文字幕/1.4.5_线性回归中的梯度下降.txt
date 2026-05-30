@@ -1,0 +1,57 @@
+Previously, you took a look at the linear regression model
+之前，你看了线性回归模型
+and then the cost function, and then the gradient
+然后是代价函数，然后是梯度
+descent algorithm. In this video, we're going
+下降算法。在这个视频中，我们将
+to pull out together and use the squared error
+把它们放在一起，使用平方误差
+cost function for the linear regression model
+代价函数为线性回归模型
+with gradient descent. This will allow us to train the linear regression
+配合梯度下降。这将允许我们训练线性回归
+model to fit a straight line to achieve the training data.
+模型拟合一条直线以适应训练数据。
+Let's get to it. Here's the linear
+让我们开始吧。这是线性
+regression model. To the right is the squared
+回归模型。右边是平方
+error cost function. Below is the gradient
+误差代价函数。下面是梯度
+descent algorithm. It turns out if you
+下降算法。事实证明如果你
+calculate these derivatives, these are the terms
+计算这些导数，你会得到这些项
+you would get. The derivative with respect
+。关于 W 的导数是这个 1 除以 m，从 i 等于 1 到 m 的和。
+to W is this 1 over m, sum of i equals 1 through
+m. Then the error term, that is the difference
+然后是误差项，即预测值和实际值之间的差异乘以
+between the predicted and the actual values times
+输入特征 xi。
+the input feature xi. The derivative with respect to b is this formula over here, which looks the same
+关于 b 的导数是这里的这个公式，看起来与上面的方程相同，
+as the equation above, except that it doesn't have
+只是它末尾没有那个 xi 项。
+that xi term at the end. If you use these
+如果你使用这些
+formulas to compute these two derivatives and implements gradient descent
+公式来计算这两个导数并以这种方式实现梯度下降，它将工作。
+this way, it will work. Now, you may be wondering, where did I get
+现在，你可能想知道，我从哪里得到
+these formulas from? They're derived using calculus. If you want to see
+这些公式？它们是使用微积分推导出来的。如果你想看
+the full derivation, I'll quickly run through the derivation on
+完整的推导，我将在下一张幻灯片上快速过一遍推导过程。
+the next slide. But if you don't
+但如果你不
+remember or aren't interested in the calculus,
+记得或对微积分不感兴趣，
+don't worry about it. You can skip the materials on the next slide entirely
+不用担心。你可以完全跳过下一张幻灯片上的材料，
+and still be able to implement gradient
+仍然能够实现梯度
+descent and finish this class and everything
+下降并完成这门课程，一切
+will work just fine. In this slide, which is one of the most mathematical slide
+都会工作得很好。在这张幻灯片上，这是整个专项课程中最数学化的幻灯片之一，再次强调完全是可选的，我们将向你展示如何计算导数项。让我们从第一项开始。代价函数 J 关于 w 的导数。我们将从代入代价函数 J 的定义开始。J of WP 是这个。1 除以 2m 乘以这个平方误差项的和。现在还要记住 f of wb of X^i 等于这里的这个项，即 WX^i 加 b。我们想要做的是计算导数，也称为这个方程关于 f 的偏导数。如果你以前上过微积分课，当然如果你没上过也没关系，你可能知道根据微积分规则，导数等于这里的这个项。这就是为什么这里的两个和这里的两个抵消，留给我们之前幻灯片上的这个方程。除以二是为什么我们之前本周早些时候发现代价函数中的 1/2 使偏导数更整洁。它抵消了另一个导数。现在让我们看看关于 b 的导数。如果你计算关于 b 的偏导数，你会得到这个项。同样，这里的 2 和这里的 2 抵消，这就是为什么我们有 1/m 而不是 1/2m。这就是我们如何得到线性回归梯度下降的导数项。所以这就是线性回归的梯度下降。当你有多个局部最小值时，梯度下降可能会陷入局部最小值。但对于线性回归的平方误差代价函数，只有一个全局最小值。因为代价函数是一个凸函数或碗形函数，所以只要你使用适当的学习率 alpha，梯度下降总是会收敛到全局最小值。这就是线性回归的梯度下降算法。现在你知道如何实现它了。让我们在下一个视频中看看它的实际效果。让我们看看运行梯度下降的例子。这是房价预测问题。这是训练数据。现在让我们运行梯度下降来找到 w 和 b 的值。这将使模型拟合数据。让我们看看梯度下降的过程。初始化 w 和 b。然后迭代更新 w 和 b。每一步都降低代价 J。最终收敛到最小值。这是最终的直线拟合。看起来很好地拟合了数据。恭喜你完成了你的第一个机器学习模型。我希望你去庆祝或者我不知道也许在你的吊床上小睡一会儿。在这个视频之后的可选实验中。你将看到梯度下降算法的回顾以及如何在代码中实现它。你还将看到一个图表，显示随着你继续训练更多迭代，代价如何降低。你还将看到一个等高线图，看到随着梯度下降找到越来越好的 w 和 b 参数值，代价如何接近全局最小值。所以记住要做可选实验。你只需要阅读和运行这段代码。你不需要自己写任何代码，我希望你花一点时间做这件事。还要熟悉梯度下降代码，因为这将帮助你在将来自己实现这个和类似的算法。感谢你坚持和我一起完成第一周最后一个视频的结尾，恭喜你一路走到这里。你正在成为一名机器学习从业者。除了可选实验，如果你还没有这样做。我希望你也查看练习测验，这是你可以再次检查自己对概念理解的好方法。如果你第一次没有全部答对也完全没关系。你也可以多次参加测验，直到你得到你想要的分数。你现在知道如何实现单变量线性回归，这标志着本周的结束。下周，我们将学习使线性回归变得更强大，而不是像房屋大小这样的一个特征，你将学习如何让它与许多特征一起工作。你还将学习如何让它拟合非线性曲线。这些改进将使算法更加有用和有价值。最后，我们还将介绍一些实用技巧，这些技巧将真正帮助线性回归在实际应用中工作。很高兴你能和我一起在这门课程中，我期待下周见到你。

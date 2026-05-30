@@ -1,0 +1,162 @@
+When neural networks were first invented many decades ago, the original motivation was to write software that could mimic how the human brain or how the biological brain
+learns and thinks. Even though today,
+neural networks, sometimes also called
+artificial neural networks, have become very
+different than how any of us might think about how the brain actually
+works and learns. Some of the biological
+motivations still remain in the way we think about artificial neural networks or computer neural
+networks today. Let's start by taking a
+look at how the brain works and how that relates
+to neural networks. The human brain, or
+maybe more generally, the biological brain demonstrates
+a higher level or more capable level of
+intelligence and anything else would be
+on the bill so far. So neural networks
+has started with the motivation of
+trying to build software to mimic the brain. Work in neural networks had
+started back in the 1950s, and then it fell out
+of favor for a while. Then in the 1980s
+and early 1990s, they gained in popularity
+again and showed tremendous traction
+in some applications like handwritten
+digit recognition, which were used
+even backed then to read postal codes for routing mail and for reading dollar figures in
+handwritten checks. But then it fell out of favor
+again in the late 1990s. It was from about
+2005 that it enjoyed a resurgence and also became re-branded little bit
+with deep learning. One of the things that
+surprised me back then was deep learning and neural networks meant
+very similar things. But maybe under appreciated at the time that the
+term deep learning, just sounds much better because it's deep
+and this learning. So that turned out
+to be the brand that took off in the last decade
+or decade and a half. Since then, neural networks have revolutionized application
+area after application area. I think the first
+application area that modern neural
+networks or deep learning, had a huge impact on was
+probably speech recognition, where we started to see much better speech
+recognition systems due to modern deep learning
+and authors such as [inaudible] and Geoff Hinton
+were instrumental to this, and then it started to make
+inroads into computer vision. Sometimes people still speak of the ImageNet moments in 2012, and that was maybe a bigger
+splash where then [inaudible] draw their imagination and had a big impact on
+computer vision. Then the next few years, it made us inroads into texts or into natural
+language processing, and so on and so forth. Now, neural networks are
+used in everything from climate change to medical
+imaging to online advertising. So proudly, recommendations
+and really lots of application areas
+of machine learning now use neural networks. Even though today's
+neural networks have almost nothing to do with
+how the brain learns, there was the early
+motivation of trying to build software
+to mimic the brain. So how does the brain work? Here's a diagram illustrating what neurons in a
+brain look like. All of human thought is from neurons like this in
+your brain and mine, sending electrical impulses and sometimes forming new
+connections of other neurons. Given a neuron like this one, it has a number of
+inputs where it receives electrical impulses
+from other neurons, and then this neuron that I've circled carries out
+some computations and will then send this outputs to other neurons by this
+electrical impulses, and this upper neuron's
+output in turn becomes the input to
+this neuron down below, which again aggregates
+inputs from multiple other neurons to then
+maybe send its own output, to yet other neurons, and this is the stuff of
+which human thought is made. Here's a simplified diagram
+of a biological neuron. A neuron comprises a cell
+body shown here on the left, and if you have taken
+a course in biology, you may recognize this to be
+the nucleus of the neuron. As we saw on the previous slide, the neuron has different inputs. In a biological neuron, the input wires are
+called the dendrites, and it then occasionally
+sends electrical impulses to other neurons via
+the output wire, which is called the axon. Don't worry about these
+biological terms. If you saw them in
+a biology class, you may remember them, but you don't really need to memorize any of these terms for the purpose of building
+artificial neural networks. But this biological
+neuron may then send electrical impulses that become the input to another neuron. So the artificial
+neural network uses a very simplified
+Mathematical model of what a biological
+neuron does. I'm going to draw
+a little circle here to denote a single neuron. What a neuron does is
+it takes some inputs, one or more inputs, which are just numbers. It does some computation and it outputs
+some other number, which then could be an
+input to a second neuron, shown here on the right. When you're building an
+artificial neural network or deep learning algorithm, rather than building
+one neuron at a time, you often want to simulate many such
+neurons at the same time. In this diagram, I'm
+drawing three neurons. What these neurons do collectively is
+input a few numbers, carry out some computation, and output some other numbers. Now, at this point, I'd like to give one big caveat, which is that even though I made a loose analogy between biological neurons and
+artificial neurons, I think that today we have almost no idea how the
+human brain works. In fact, every few years, neuroscientists make some
+fundamental breakthrough about how the brain works. I think we'll continue to do so for the foreseeable future. That to me is a
+sign that there are many breakthroughs
+that are yet to be discovered about how the
+brain actually works, and thus attempts to blindly mimic what we know of
+the human brain today, which is frankly very little, probably won't get us that far toward building
+raw intelligence. Certainly not with
+our current level of knowledge in neuroscience. Having said that, even with these extremely simplified
+models of a neuron, which we'll talk about,
+we'll be able to build really powerful deep
+learning algorithms. So as you go deeper into neural networks and
+into deep learning, even though the origins were
+biologically motivated, don't take the biological
+motivation too seriously. In fact, those of us that do research in deep learning have shifted away from looking to biological motivation that much. But instead, they're just using engineering principles to figure out how to build algorithms
+that are more effective. But I think it might still
+be fun to speculate and think about how
+biological neurons work every now and then. The ideas of neural
+networks have been around for many decades. A few people have asked me, "Hey Andrew, why now? Why is it that only
+in the last handful of years that neural networks
+have really taken off?" This is a picture I draw for them when I'm
+asked that question and that maybe you could draw for others as well if they
+ask you that question. Let me plot on the
+horizontal axis the amount of data you
+have for a problem, and on the vertical axis, the performance or
+the accuracy of a learning algorithm
+applied to that problem. Over the last couple of decades, with the rise of the Internet, the rise of mobile phones, the digitalization
+of our society, the amount of data
+we have for a lot of applications has steadily
+marched to the right. Lot of records that
+use P on paper, such as if you order something rather than it being
+on a piece of paper, there's much more likely
+to be a digital record. Your health record,
+if you see a doctor, is much more likely
+to be digital now compared to on
+pieces of paper. So in many application areas, the amount of digital
+data has exploded. What we saw was with traditional machine-learning
+algorithms, such as logistic regression
+and linear regression, even as you fed those
+algorithms more data, it was very difficult to get the performance to
+keep on going up. So it was as if the traditional learning
+algorithms like linear regression and
+logistic regression, they just weren't able to scale with the amount of data
+we could now feed it and they weren't able to
+take effective advantage of all this data we had for
+different applications. What AI researchers
+started to observe was that if you were to train a small neural network
+on this dataset, then the performance
+maybe looks like this. If you were to train a
+medium-sized neural network, meaning one with
+more neurons in it, its performance may
+look like that. If you were to train a
+very large neural network, meaning one with a lot of
+these artificial neurons, then for some applications the performance will
+just keep on going up. So this meant two things, it meant that for
+a certain class of applications where you
+do have a lot of data, sometimes you hear the
+term big data toss around, if you're able to train a very large neural
+network to take advantage of that huge amount
+of data you have, then you could attain
+performance on anything ranging from speech recognition,
+to image recognition, to natural language passing
+applications and many more, they just were not possible with earlier generations of
+learning algorithms. This caused deep learning
+algorithms to take off, and this too is why faster
+computer processes, including the rise of GPUs
+or graphics processor units. This is hardware
+originally designed to generate nice-looking
+computer graphics, but turned out to be really powerful for deep
+learning as well. That was also a major force in allowing deep
+learning algorithms to become what it is today. That's how neural
+networks got started, as well as why they took off so quickly in the
+last several years. Let's now dive more deeply into the details of how neural
+network actually works. Please go on to the next video.
+几十年前神经网络首次被发明时，最初的动机是编写能够模仿人脑或生物大脑学习和思考方式的软件。尽管今天神经网络，有时也称为人工神经网络，已经变得与我们任何人可能认为的大脑实际工作和学习方式非常不同。但一些生物学动机仍然保留在我们今天思考人工神经网络或计算机神经网络的方式中。让我们首先看看大脑是如何工作的，以及这与神经网络有什么关系。人脑，或者更一般地说，生物大脑展示了更高水平或更有能力的智能水平，迄今为止其他任何东西都无法比拟。所以神经网络始于试图构建模仿大脑的软件的动机。神经网络的研究始于20世纪50年代，然后一度失宠。然后在20世纪80年代和90年代初，它们再次流行起来，并在一些应用中表现出了巨大的吸引力，比如手写数字识别，当时甚至被用于读取邮政编码以路由邮件，以及读取手写支票中的数字。但在20世纪90年代末，它再次失宠。大约从2005年开始，它重新兴起，并且以深度学习的名义重新品牌化。当时让我惊讶的一件事是深度学习和神经网络意味着非常相似的东西。但也许当时被低估的是，深度学习这个词听起来好多了，因为它是深度的学习。所以这成为了过去十年或十五年兴起的品牌。从那时起，神经网络彻底改变了一个又一个应用领域。我认为现代神经网络或深度学习产生巨大影响的第一个应用领域可能是语音识别，由于现代深度学习，我们开始看到更好的语音识别系统，像[听不清]和Geoff Hinton这样的作者对此起到了重要作用，然后它开始进入计算机视觉领域。有时人们仍然会提到2012年的ImageNet时刻，那可能是一个更大的轰动，然后[听不清]吸引了他们的想象力，对计算机视觉产生了巨大影响。接下来的几年里，它进入了文本或自然语言处理领域，以此类推。现在，神经网络被用于从气候变化到医学成像到在线广告的所有领域。所以自豪地说，推荐系统以及许多机器学习应用领域现在都在使用神经网络。尽管今天的神经网络与大脑的学习方式几乎没有任何关系，但早期有构建模仿大脑的软件的动机。那么大脑是如何工作的呢？这是一个说明大脑中神经元样子的图表。所有人类思想都来自你和我大脑中这样的神经元，发送电脉冲，有时与其他神经元形成新的连接。给定一个像这样的神经元，它有许多输入，从其他神经元接收电脉冲，然后我圈出的这个神经元执行一些计算，然后通过这些电脉冲将输出发送给其他神经元，这个上方神经元的输出反过来成为下方这个神经元的输入，后者再次聚合来自多个其他神经元的输入，然后可能将自己的输出发送给其他神经元，这就是人类思想构成的东西。这是生物神经元的简化图。神经元包括左侧显示的细胞体，如果你上过生物学课程，你可能会认出这是神经元的细胞核。正如我们在上一张幻灯片上看到的，神经元有不同的输入。在生物神经元中，输入线被称为树突，然后它偶尔通过输出线向其他神经元发送电脉冲，这被称为轴突。不要担心这些生物学术语。如果你在生物课上见过它们，你可能会记得，但为了构建人工神经网络，你真的不需要记住这些术语。但是这个生物神经元可能会发送电脉冲，成为另一个神经元的输入。所以人工神经网络使用了一个非常简化的生物神经元数学模型。我要在这里画一个小圆圈来表示单个神经元。神经元所做的是接收一些输入，一个或多个输入，这些只是数字。它进行一些计算并输出一些其他数字，然后这可能是第二个神经元的输入，如图右侧所示。当你构建人工神经网络或深度学习算法时，不是一次构建一个神经元，你通常希望同时模拟许多这样的神经元。在这个图中，我画了三个神经元。这些神经元共同做的是输入一些数字，执行一些计算，并输出一些其他数字。现在，在这一点上，我想给出一个重要的警告，即虽然我在生物神经元和人工神经元之间做了一个粗略的类比，但我认为今天我们几乎不知道人脑是如何工作的。事实上，每隔几年，神经科学家就会在理解大脑如何工作方面取得一些根本性突破。我认为在可预见的未来我们将继续这样做。对我来说，这是一个迹象，表明关于大脑实际如何工作还有许多突破等待被发现，因此盲目模仿我们今天对人脑的了解（坦率地说非常有限）可能不会让我们在构建原始智能方面走得太远。当然，以我们目前对神经科学的了解水平是不行的。话虽如此，即使使用这些极其简化的神经元模型（我们将讨论），我们也能够构建真正强大的深度学习算法。所以当你深入研究神经网络和深度学习时，即使起源是受生物学启发的，也不要太认真地对待生物学动机。事实上，我们这些从事深度学习研究的人已经不再那么关注生物学动机了。相反，他们只是使用工程原理来弄清楚如何构建更有效的算法。但我认为偶尔推测和思考生物神经元如何工作可能仍然很有趣。神经网络的想法已经存在了几十年。有些人问我，"嘿，Andrew，为什么是现在？为什么只有在过去几年神经网络才真正起飞？"这是我被问到这个问题时为他们画的图，如果他们问你这个问题，也许你也可以为他们画。让我在水平轴上绘制你为一个问题拥有的数据量，在垂直轴上绘制应用于该问题的学习算法的性能或准确性。在过去几十年中，随着互联网的兴起、移动电话的兴起、我们社会的数字化，我们为许多应用拥有的数据量稳步向右移动。许多以前使用纸质的记录，比如如果你订购东西而不是写在一张纸上，现在更有可能是数字记录。你的健康记录，如果你看医生，现在更有可能是数字化的，而不是在纸上。所以在许多应用领域，数字数据的数量已经爆炸式增长。我们看到的是，使用传统的机器学习算法，如逻辑回归和线性回归，即使你向这些算法提供更多数据，也很难让性能持续上升。所以传统学习算法如线性回归和逻辑回归似乎无法随着我们现在可以提供的数据量进行扩展，它们无法有效利用我们为不同应用拥有的所有数据。AI研究人员开始观察到的是，如果你在这个数据集上训练一个小型神经网络，那么性能可能看起来像这样。如果你训练一个中等规模的神经网络，即有更多神经元的网络，它的性能可能看起来像那样。如果你训练一个非常大的神经网络，即有很多人工神经元的网络，那么对于某些应用，性能将一直上升。这意味着两件事，这意味着对于某类你确实拥有大量数据的应用，有时你会听到大数据这个词，如果你能够训练一个非常大的神经网络来利用你拥有的海量数据，那么你可以在从语音识别到图像识别到自然语言处理应用等任何方面获得性能，而这些是早期几代学习算法无法实现的。这导致深度学习算法的兴起，这也是为什么更快的计算机处理器，包括GPU或图形处理器的兴起。这是最初设计用于生成漂亮计算机图形的硬件，但事实证明它对深度学习也非常强大。这也是允许深度学习算法成为今天样子的主要力量。这就是神经网络是如何开始的，以及为什么它们在过去几年中如此迅速地兴起。现在让我们更深入地研究神经网络实际工作的细节。请进入下一个视频。

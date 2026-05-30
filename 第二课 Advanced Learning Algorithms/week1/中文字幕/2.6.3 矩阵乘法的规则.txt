@@ -1,0 +1,104 @@
+So let's take a look at the general form
+of how you multiply two matrices together. And then in the last video after this one,
+we'll take this and apply it to the vectorized
+implementation of a neural network. Let's dive in. Here's the matrix A, which is a 2 by 3 matrix because it has two rows and
+three columns. As before I encourage you to
+think of the columns of this matrix as three vectors,
+vectors a1, a2 and a3. And what we're going to do
+is take A transpose and multiply that with the matrix W. The first, what is A transpose? Well, A transpose is obtained by
+taking the first column of A and laying it on the side like this and
+then taking the second column of A and laying on his side like this. And then the third column of A and
+laying on the side like that. And so these roles are now A1 transpose, A2 transpose and A3 transpose. Next, here's the matrix W. I encourage you to think
+of W as factors w1, w2, w3, and w4 stacked together. As so let's look at how you then
+compute A transpose times W. Now, notice that I've also used
+slightly different shades of orange to denote the different columns of A,
+where the same shade corresponds to numbers that we think of as
+grouped together into a vector. And that same shade is used to indicate
+different roles of A transpose because the different roles of A transpose are A1
+transpose, A2 transpose and A3 transpose. And in a similar way, I've used different shades to
+denote the different columns of W. Because the numbers
+are the same shade of blue, are the ones that are grouped together to
+form the vectors w1, w 2, or w3 or w4. Now, let's look at how you can
+compute A transpose times W. I'm going to draw vertical bows to
+the different shades of blue and horizontal bars with the different
+shades of orange to indicate which elements of Z that is
+A transpose W are influenced or affected by the different
+roles of A transpose and which are influenced or
+affected by the different columns of W. So for example,
+let's look at the first Column of W. So that's w1 as indicated by
+the lightest shade of blue here. So w1 will influence or
+will correspond to this first column of Z shown here
+by this lighter shade of blue. And the values of this second
+column of W that is w2 as indicated by this second lighter shade of blue
+will affect the values computed into second column of Z and so
+on for the third and fourth columns. Correspondingly, let's
+look at A transpose. A1 transpose is the first row
+of A transpose as indicated by the lightest shade of orange and
+A1 transpose will effect or influence or correspond to
+the values in the first row of Z. And A2 transpose will influence
+the second row of Z and A3 transports will influence or
+correspond to this third row of Z. So let's figure out how
+to compute the matrix Z, which is going to be a 3 by 4 matrix. So with 12 numbers altogether. Let's start off and figure out how to
+compute the number in the first row, in the first column of Z. So this upper left most element here
+because this is the first row and first column corresponding to the lighter shade
+of orange and the lighter shade of blue. The way you compute that is to grab
+the first row of a transpose and the first column of W and
+take their inner product or the product. And so
+this number is going to be (1,2) [UNKNOWN ]product with (3,4) which
+is (1 * 3) + (2 * 4) = 11. Let's look at the second example. How would you compute this element of Z. So this is in the third row,
+row 1, row 2, row 3. So this is in row 3 and
+the second column, column 1, column 2. So to compute the number in row 3,
+column 2 of Z, you would now grab row
+3 of A transpose and column 2 of W and
+dot product those together. Notice that this corresponds to
+the darkest shade of orange and the second lightest shade of blue. And to compute this,
+this is (0.1 * 5) +(0.2 * 6), which is (0.5 + 1.2),
+which is equal to 1.7. So to compute the number in row 3,
+column 2 of Z, you grab the third row,
+row 3 of a transpose and column 2 of W. Let's look at one more example and
+let's see if you can figure this one out. This is row 2, column 3 of the matrix Z. Why don't you take a look and
+see if you can figure out which row and which column to grab the dot
+product together and therefore what is the number that will
+go in this element of this matrix. Hopefully you got that. You should be grabbing row 2 of
+A transpose and column 3 of W. And when you dot product
+that together you have A2 transpose w3 is (-1 * 7) + (-2 * 8 ), which is (-7 + -16),
+which is equal to -23. And so that's how you compute
+this element of the matrix Z. And it turns out if you do this for every
+element of the matrix Z, then you can compute all of the numbers in this matrix
+which turns out to look like that. Feel free to pause the video if you want
+and picking the elements and double check that the formula we've been going
+through gives you the right value for Z. I just want to point out one
+last interesting requirement for multiplying matrices together,
+which is that X transpose here is a 3 by 2 matrix because
+it has 3 rows and 2 columns, and W here is a 2 by 4 matrix because
+it has 2 rows and 4 columns. One requirement in order
+to multiply two matrices together is that this number
+must match that number. And that's because you can only take
+dot products between vectors that are the same length. So you can take the dot product
+between a vector with two numbers. And that's because you can take the inner
+product between the vector of length 2 only with another vector of length 2. You can't take the inner product between
+vector of length 2 with a vector of length 3, for example. And that's why matrix multiplication
+is valid only if the number of columns of the first matrix, that is
+A transpose here is equal to the number of rolls of the second matrix,
+that is the number of rolls of W here. So that when you take dot
+products during this process, you're taking dot products
+of vectors of the same size. And then the other observation is that
+the output Z equals a transpose, W. The dimensions of Z is 3 by 4. And so the output of this
+multiplication will have the same number of rows as X transpose and
+the same number of columns as W. And so that too is another
+property of matrix multiplication. So that's matrix multiplication. All these videos are optional. So thank you for
+sticking with me through these. And if you're interested later in this
+week, there are also some purely optional quizzes to let you practice some more
+of these calculations yourself as well. Some of that, let's take what we've
+learned about matrix multiplication and applied back to the vectorized
+implementation of a Neural Network. I have to say the first time I understood
+the vectorized implementation, I thought that's actually really cool. I've been implementing Neural Networks for awhile myself without
+the vectorized implementation. And when I finally understood
+the vectorized implementation and implemented it that way for
+the first time, it ran blazingly much faster than
+anything I've ever done before. And I thought, wow,
+I wish I had figured this out earlier. The vectorized implementation,
+it is a little bit complicated, but it makes your
+networks run much faster. So let's take a look at
+that in the next video
+所以让我们看看将两个矩阵相乘的一般形式。然后在本视频之后的最后一个视频中，我们将把它应用于神经网络的向量化实现。让我们开始吧。这是矩阵A，它是一个2乘3的矩阵，因为它有两行三列。和以前一样，我鼓励你把这个矩阵的列看作三个向量，向量a1、a2和a3。我们要做的是取A转置并将其与矩阵W相乘。首先，什么是A转置？嗯，A转置是通过取A的第一列并将其像这样放在一边，然后取A的第二列并将其像这样放在一边，然后取A的第三列并将其像那样放在一边来获得的。所以这些行现在是A1转置、A2转置和A3转置。接下来，这是矩阵W。我鼓励你把W看作因子w1、w2、w3和w4堆叠在一起。所以让我们看看你如何计算A转置乘以W。现在，注意我还使用了稍微不同的橙色阴影来表示A的不同列，其中相同的阴影对应于我们认为组合成一个向量的数字。相同的阴影用于表示A转置的不同行，因为A转置的不同行是A1转置、A2转置和A3转置。以类似的方式，我使用了不同的阴影来表示W的不同列。因为相同蓝色阴影的数字是组合在一起形成向量w1、w2或w3或w4的数字。现在，让我们看看你如何计算A转置乘以W。我将向不同蓝色阴影画垂直弓，向不同橙色阴影画水平条，以指示Z的哪些元素（即A转置W）受到A转置的不同行的影响，以及哪些受到W的不同列的影响。例如，让我们看看W的第一列。所以那是w1，由这里最浅的蓝色阴影表示。所以w1将影响或将对应于Z的第一列，由这个较浅的蓝色阴影显示。W的第二列的值，即w2，由这个第二浅的蓝色阴影表示，将影响计算到Z的第二列的值，以此类推第三和第四列。相应地，让我们看看A转置。A1转置是A转置的第一行，由最浅的橙色阴影表示，A1转置将影响或影响或对应于Z的第一行中的值。A2转置将影响Z的第二行，A3转置将影响或对应于Z的第三行。所以让我们弄清楚如何计算矩阵Z，它将是一个3乘4的矩阵。所以总共有12个数字。让我们开始弄清楚如何计算Z的第一行第一列中的数字。所以这里最左上角的元素，因为这是对应于较浅橙色阴影和较浅蓝色阴影的第一行第一列。你计算它的方法是取a转置的第一行和W的第一列，并取它们的内积或乘积。所以这个数字将是(1,2)与(3,4)的内积，即(1 * 3) + (2 * 4) = 11。让我们看第二个例子。你如何计算Z的这个元素。所以这在第三行，第1行，第2行，第3行。所以这在第3行和第二列，第1列，第2列。所以为了计算Z的第3行第2列的数字，你现在将取A转置的第3行和W的第2列，并将它们点积在一起。注意这对应于最深的橙色阴影和第二浅的蓝色阴影。为了计算这个，这是(0.1 * 5) +(0.2 * 6)，即(0.5 + 1.2)，等于1.7。所以为了计算Z的第3行第2列的数字，你取a转置的第3行和W的第2列。让我们再看一个例子，看看你能否弄清楚这个。这是矩阵Z的第2行第3列。你为什么不看看，看看你能否弄清楚要取哪一行和哪一列来点积，因此这个矩阵的这个元素中将放入什么数字。希望你得出了那个。你应该取A转置的第2行和W的第3列。当你将它们点积在一起时，你有A2转置w3是(-1 * 7) + (-2 * 8)，即(-7 + -16)，等于-23。这就是你如何计算矩阵Z的这个元素。事实证明，如果你对矩阵Z的每个元素都这样做，那么你可以计算这个矩阵中的所有数字，结果看起来像那样。如果你想的话，请随意暂停视频，选择元素并仔细检查我们一直在讨论的公式是否给你Z的正确值。我只想指出将矩阵相乘的最后一个有趣要求，即这里的X转置是一个3乘2的矩阵，因为它有3行2列，这里的W是一个2乘4的矩阵，因为它有2行4列。将两个矩阵相乘的一个要求是这个数字必须与那个数字匹配。这是因为你只能在相同长度的向量之间取点积。所以你可以取包含两个数字的向量之间的点积。这是因为你只能在长度为2的向量与另一个长度为2的向量之间取内积。例如，你不能在长度为2的向量与长度为3的向量之间取内积。这就是为什么只有当第一个矩阵的列数（即这里的A转置）等于第二个矩阵的行数（即这里的W的行数）时，矩阵乘法才有效。这样当你在这个过程中取点积时，你是在取相同大小的向量的点积。另一个观察是输出Z等于a转置W。Z的维度是3乘4。所以这个乘法的输出将具有与X转置相同的行数和与W相同的列数。这也是矩阵乘法的另一个属性。这就是矩阵乘法。所有这些视频都是可选的。所以感谢你坚持看完这些。如果你本周晚些时候感兴趣，还有一些纯可选的测验让你自己练习更多这些计算。其中一些，让我们把我们学到的关于矩阵乘法的内容应用回神经网络的向量化实现。我不得不说，当我第一次理解向量化实现时，我认为那真的很酷。我自己实现神经网络已经有一段时间了，没有向量化实现。当我终于理解了向量化实现并第一次以这种方式实现它时，它比我以前做过的任何东西都快得多。我想，哇，我希望我早点弄清楚这个。向量化实现有点复杂，但它让你的网络运行得快得多。所以让我们在下一个视频中看看

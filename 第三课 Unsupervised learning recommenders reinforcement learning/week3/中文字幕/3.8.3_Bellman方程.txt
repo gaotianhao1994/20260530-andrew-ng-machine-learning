@@ -1,0 +1,124 @@
+# Bellman Equation 贝尔曼方程
+
+## 英文原文
+
+Let me summarize where we are. If you can compute the state action value function Q of S, A, then it gives you a way to pick a good action from every scene. Just pick the action A, that gives you the largest value of Q of S,A. The question is, how do you compute these values Q of S,A? In reinforcement learning, there's a key equation called the Bellman equation that will help us to compute the state action value function.
+
+## 中文翻译
+
+### 知识点：贝尔曼方程的重要性
+
+**问题：**
+如何计算Q(s, a)？
+
+**解决方案：**
+贝尔曼方程提供了计算Q函数的递归方法。
+
+**为什么？**
+- Q函数的定义涉及"最优行为"，看起来循环
+- 贝尔曼方程打破了这种循环
+- 提供了可计算的递推关系
+
+## 英文原文
+
+As a reminder, this is the definition of Q of S, A. It's return if we start in state S, take the action a once and they behave optimally after that. In order to describe the Bellman equation, I'm going to use the following notation.
+
+I'm going to use S to denote the current state. Next, I'm going to use R of S to denote the rewards of the current state. For our little MDP example, we will have that r of one State1 is 100. The reward of State 2 is 0, and so on. The reward of State 6 is 40. I'm going to use the alphabet A to denote the current action, the action that you take in the state S. After you take the action a, you get to some new state.
+
+For example, if you're in State 4 and you take the action left, then you get to State 3. I'm going to use S prime to denote the state you get to after taking that action a from the current state S. I'm also going to use A prime to denote the action that you might take in state S prime, the new state you got to.
+
+## 中文翻译
+
+### 知识点：贝尔曼方程的符号
+
+**符号说明：**
+- s：当前状态
+- a：当前动作
+- R(s)：状态s的奖励
+- s'：采取动作a后到达的新状态
+- a'：在新状态s'采取的动作
+
+**为什么？**
+清晰的符号有助于理解贝尔曼方程。
+
+## 英文原文
+
+The Bellman equation is the following.
+
+It says that Q of S,A, that is the return under this set of assumptions that's equal to r of S, says reward you get for being in that state plus the discount factor Gamma times max over all possible actions, a prime of q of S prime, the new state you just got to, and then a prime.
+
+## 中文翻译
+
+### 知识点：贝尔曼方程
+
+**数学表达：**
+$$Q(s, a) = R(s) + \gamma \max_{a'} Q(s', a')$$
+
+**含义：**
+- R(s)：当前状态获得的即时奖励
+- γ：折扣因子
+- max_{a'} Q(s', a')：在新状态采取最优动作能获得的最大Q值
+
+**为什么？**
+总回报 = 即时奖励 + 折扣后的未来最大回报
+
+**追问：为什么这个方程成立？**
+- 回报由两部分组成：即时奖励和未来回报
+- 未来回报取决于在新状态采取最优动作
+- 这就是贝尔曼方程的核心思想
+
+## 英文原文
+
+There's a lot going on in this equation. Let's first take a look at some examples. We'll come back to see why this equation might make sense. Let's look at an example. Let's look at Q of State 2 and action. Apply Bellman Equation to this to see what value it gives us. If the current state is state two and that the action is to go right, then the next day you get to, after going write S prime would be the State 3. The Bellman equation says Q of 2, right is R of S. This R State 2, which is just the rewards zero plus the discount factor Gamma, which we set to 0.5 in this example, times max of the Q values in state S prime in State 3. This is going to be the max of 25 and 6.25, since this is max over a prime of q of S prime comma a prime.
+
+This is taking the larger of 25 or 6.25 because those are the two choices for State 3. This turns out to be equal to zero plus 0.5 times 25, which is equal to 12.5, which fortunately is Q of two and then the action right.
+
+## 中文翻译
+
+### 知识点：贝尔曼方程计算示例
+
+**计算Q(2, 向右)：**
+
+1. 当前状态s = 2，动作a = 向右
+2. 即时奖励R(2) = 0
+3. 新状态s' = 3
+4. 在状态3的最大Q值 = max(Q(3, 左), Q(3, 右)) = max(25, 6.25) = 25
+5. Q(2, 向右) = 0 + 0.5 × 25 = 12.5
+
+**验证：**
+与之前计算的结果一致！
+
+**为什么？**
+贝尔曼方程正确地分解了总回报。
+
+## 英文原文
+
+The intuition that this captures is if you're starting from state s and you're going to take action a and then act optimally after that, then you're going to see some sequence of rewards over time. In particular, the return will be computed from the reward at the first step, plus Gamma times reward at the second step plus Gamma squared times reward at the third step, and so on. Plus dot, dot, dot until you get to the terminal state.
+
+What Bellman equation says is this sequence of rewards, what the discount factor is, can be broken down into two components. First, this R of s, that's the reward you get right away. In the reinforcement learning literature, this is sometimes also called the immediate reward, but that's what R_1 is. It's the reward you get for starting out in some state s.
+
+The second term then is the following; after you start in state s and take action a, you get to some new state s prime. The definition of Q of s, a assumes we're going to behave optimally after that. After we get to s prime, we are going to behave optimally and get the best possible return from the state s prime.
+
+## 中文翻译
+
+### 知识点：贝尔曼方程的直觉
+
+**核心思想：**
+总回报 = 即时奖励 + 折扣后的未来最优回报
+
+**分解：**
+1. 即时奖励R(s)：马上得到的奖励
+2. 未来回报：γ × max Q(s', a')
+   - 从新状态s'出发
+   - 采取最优动作
+   - 获得最大期望回报
+
+**为什么？**
+- 这种分解是自然的
+- 即时奖励已知
+- 未来回报可以递归计算
+
+**追问：贝尔曼方程的意义？**
+- 提供了计算Q函数的方法
+- 打破了定义中的循环
+- 是强化学习算法的基础

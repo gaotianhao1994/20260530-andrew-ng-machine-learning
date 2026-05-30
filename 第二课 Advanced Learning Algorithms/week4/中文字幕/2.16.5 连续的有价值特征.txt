@@ -1,0 +1,311 @@
+# Continuous-Valued Features 连续值特征
+
+## 英文原文
+
+Let's look at how you can modify decision tree to work with features that aren't just discrete value but continuous value. That is features that can be any number. Let's start with an example, I have modified the cat adoption center data set to add one more feature which is the weight of the animal. In pounds on average between cats and dogs, cats are a little bit lighter than dogs, although there are some cats are heavier than some dogs. But so the weight of an animal is a useful feature for deciding if it is a cat or not.
+
+## 中文翻译
+
+### 知识点：连续值特征
+
+**是什么？**
+连续值特征是可以取任意数值的特征，如体重、温度、价格等。
+
+**示例：**
+- 体重（磅）：7.2, 8.8, 15.0, ...
+- 不是离散的类别
+- 可以是小数
+
+**为什么需要处理？**
+- 实际数据常有连续特征
+- 决策树需要分裂点
+- 需要特殊处理方法
+
+**追问：为什么连续特征需要特殊处理？**
+- 不能直接用"等于某值"分裂
+- 可能值太多
+- 需要选择最佳阈值
+
+## 英文原文
+
+So how do you get a decision tree to use a feature like this? The decision tree learning algorithm will proceed similarly as before except that rather than consider splitting just on ear shape, face shape and whiskers. You have to consider splitting on ear shape, face shape, whiskers or weight. And if splitting on the weight feature gives better information gain than the other options. Then you will split on the weight feature. But how do you decide how to split on the weight feature? Let's take a look.
+
+## 中文翻译
+
+### 知识点：处理连续特征的基本思路
+
+**基本思路：**
+- 连续特征也参与信息增益计算
+- 如果信息增益最高，选择该特征分裂
+- 关键：如何选择分裂阈值
+
+**决策过程：**
+1. 考虑所有特征（包括连续特征）
+2. 计算各特征的最佳信息增益
+3. 选择信息增益最高的特征
+
+**追问：为什么连续特征也能计算信息增益？**
+- 选择一个阈值
+- 转换为二值分裂
+- 可以计算信息增益
+
+## 英文原文
+
+Here's a plot of the data at the root. I plotted on the horizontal axis the weight of the animal and the vertical axis is cat on top and not cat below. So the vertical axis indicates the label, y being 1 or 0. The way we were split on the weight feature would be if we were to split the data based on whether or not the weight is less than or equal to some value. Let's say 8 or some other number. That will be the job of the learning algorithm to choose.
+
+## 中文翻译
+
+### 知识点：连续特征分裂方法
+
+**分裂方式：**
+- 选择一个阈值
+- 分裂为两个子集：
+  - 体重 ≤ 阈值 → 左分支
+  - 体重 > 阈值 → 右分支
+
+**可视化：**
+```
+体重轴：|----|----|----|----|----|
+              阈值
+        左分支    右分支
+```
+
+**为什么？**
+- 将连续值转为二值决策
+- 保持决策树结构
+- 可计算信息增益
+
+## 英文原文
+
+And what we should do when considering splitting on the weight feature is to consider many different values of this threshold and then to pick the one that is the best. And by the best I mean the one that results in the best information gain.
+
+## 中文翻译
+
+### 知识点：选择最佳阈值
+
+**策略：**
+1. 尝试多个可能的阈值
+2. 计算每个阈值的信息增益
+3. 选择信息增益最大的阈值
+
+**为什么？**
+- 不同阈值产生不同分裂
+- 需要找到最优分裂
+- 信息增益衡量分裂质量
+
+## 英文原文
+
+So in particular, if you were considering splitting the examples based on whether the weight is less than or equal to 8, then you will be splitting this data set into two subsets. Where the subset on the left has two cats and the subset on the right has three cats and five dogs. So if you were to calculate our usual information gain calculation, you'll be computing the entropy at the root node H(0.5) minus now 2/10 times entropy of the left split has two out of two cats. So it should be 2/2 plus the right split has eight out of 10 examples and an entropy of 3/8. And this turns out to be 0.24.
+
+## 中文翻译
+
+### 知识点：信息增益计算示例
+
+**阈值=8的情况：**
+- 左分支（体重≤8）：2只猫，0只狗
+- 右分支（体重>8）：3只猫，5只狗
+
+**信息增益计算：**
+```
+IG = H(根节点) - [w_left × H(左) + w_right × H(右)]
+   = H(0.5) - [0.2 × H(1.0) + 0.8 × H(3/8)]
+   = 0.24
+```
+
+**为什么计算信息增益？**
+- 量化分裂质量
+- 比较不同阈值
+- 选择最优分裂
+
+## 英文原文
+
+So this would be information gain if you were to split on whether the weight is less than equal to 8 but we should try other values as well. So what if you were to split on whether or not the weight is less than equal to 9 and that corresponds to this new line over here. And the information gain calculation becomes H(0.5) minus. So now we have four examples on left split all cats. So that's 4/10 times entropy of 4/4 plus six examples on the right of which you have one cat. So that's 6/10 times H(1/6), which is equal to turns out 0.61.
+
+## 中文翻译
+
+### 知识点：比较不同阈值
+
+**阈值=9的情况：**
+- 左分支（体重≤9）：4只猫，0只狗
+- 右分支（体重>9）：1只猫，5只狗
+
+**信息增益计算：**
+```
+IG = H(0.5) - [0.4 × H(1.0) + 0.6 × H(1/6)]
+   = 0.61
+```
+
+**比较：**
+- 阈值=8：IG = 0.24
+- 阈值=9：IG = 0.61
+
+**结论：阈值=9更好**
+
+**追问：为什么阈值=9更好？**
+- 左分支更纯（全是猫）
+- 信息增益更高
+- 分裂效果更好
+
+## 英文原文
+
+So the information gain here looks much better is 0.61 information gain which is much higher than 0.24. Or we could try another value say 13. And the calculation turns out to look like this, which is 0.40.
+
+## 中文翻译
+
+### 知识点：继续尝试其他阈值
+
+**阈值=13的情况：**
+- 信息增益 = 0.40
+
+**三个阈值比较：**
+| 阈值 | 信息增益 |
+|-----|---------|
+| 8   | 0.24    |
+| 9   | 0.61    |
+| 13  | 0.40    |
+
+**最佳选择：阈值=9**
+
+**为什么？**
+- 信息增益最高
+- 分裂效果最好
+- 产生最纯的子集
+
+## 英文原文
+
+In the more general case, we'll actually try not just three values, but multiple values along the X axis. And one convention would be to sort all of the examples according to the weight or according to the value of this feature and take all the values that are mid points between the sorted list of training examples as the values for consideration for this threshold over here.
+
+## 中文翻译
+
+### 知识点：系统化阈值选择
+
+**标准方法：**
+1. 按特征值排序所有样本
+2. 取相邻样本值的中点作为候选阈值
+3. 计算每个候选阈值的信息增益
+4. 选择信息增益最大的阈值
+
+**示例：**
+```
+排序后的体重：7.2, 8.1, 8.8, 9.2, 10.5, ...
+候选阈值：7.65, 8.45, 9.0, 9.85, ...
+```
+
+**为什么取中点？**
+- 确保分裂有意义
+- 避免边界问题
+- 系统化搜索
+
+## 英文原文
+
+This way, if you have 10 training examples, you will test 9 different possible values for this threshold and then try to pick the one that gives you the highest information gain.
+
+## 中文翻译
+
+### 知识点：候选阈值数量
+
+**规则：**
+- N个样本 → N-1个候选阈值
+- 每个候选阈值计算信息增益
+- 选择最优
+
+**为什么N-1个？**
+- N个样本有N-1个间隔
+- 每个间隔取中点
+- 覆盖所有可能分裂
+
+**追问：如果N很大怎么办？**
+- 可以采样部分候选
+- 或使用近似算法
+- 实际库已优化
+
+## 英文原文
+
+And finally, if the information gain from splitting on a given value of this threshold is better than the information gain from splitting on any other feature, then you will decide to split that node at that feature. And in this example an information gain of 0.61 turns out to be higher than that of any other feature.
+
+## 中文翻译
+
+### 知识点：最终决策
+
+**决策过程：**
+1. 计算所有特征的最佳信息增益
+2. 比较所有特征
+3. 选择信息增益最高的特征
+
+**示例结果：**
+- 耳形：IG = 0.28
+- 脸形：IG = 0.15
+- 胡须：IG = 0.12
+- 体重（阈值=9）：IG = 0.61 ← 最高
+
+**结论：选择体重特征，阈值=9**
+
+## 英文原文
+
+It turns out there are actually two thresholds. And so assuming the algorithm chooses this feature to split on, you will end up splitting the data set according to whether or not the weight of the animal is less than equal to 9 pounds. And so you end up with two subsets of the data like this and you can then build recursively additional decision trees using these two subsets of the data to build out the rest of the tree.
+
+## 中文翻译
+
+### 知识点：递归构建
+
+**分裂后：**
+- 左分支：体重≤9的样本
+- 右分支：体重>9的样本
+
+**下一步：**
+- 对每个分支递归构建子树
+- 使用相同的方法
+- 直到满足停止条件
+
+**为什么？**
+- 决策树递归结构
+- 每个子问题独立处理
+- 自然形成树结构
+
+## 英文原文
+
+So to summarize to get the decision tree to work on continuous value features at every node. When considering splits, you would just consider different values to split on, carry out the usual information gain calculation and decide to split on that continuous value feature if it gives the highest possible information gain out of all possible features to split on.
+
+## 中文翻译
+
+### 知识点：总结
+
+**连续特征处理步骤：**
+1. 排序样本，生成候选阈值
+2. 计算每个候选阈值的信息增益
+3. 选择最佳阈值
+4. 与其他特征比较
+5. 选择信息增益最高的特征分裂
+
+**关键点：**
+- 连续特征转换为二值分裂
+- 使用信息增益选择最佳分裂
+- 与离散特征同等对待
+
+**追问：为什么这个方法有效？**
+- 系统化搜索最优分裂
+- 保持决策树框架
+- 充分利用连续特征信息
+
+## 英文原文
+
+And that's it for the required videos on the core decision tree algorithm. After there's there is an optional video you can watch or not that generalizes the decision tree learning algorithm to regression trees. So far, we've only talked about using decision trees to make predictions that are classifications predicting a discrete category, such as cat or not cat. But what if you have a regression problem where you want to predict a number in the next video. I'll talk about a generalization of decision trees to handle that.
+
+## 中文翻译
+
+### 知识点：下一步学习
+
+**已学内容：**
+- 决策树基础
+- 信息增益
+- 停止条件
+- 分类特征（独热编码）
+- 连续特征
+
+**可选内容：**
+- 回归树（预测数值）
+
+**为什么学习回归树？**
+- 扩展决策树应用
+- 处理回归问题
+- 完整的决策树知识

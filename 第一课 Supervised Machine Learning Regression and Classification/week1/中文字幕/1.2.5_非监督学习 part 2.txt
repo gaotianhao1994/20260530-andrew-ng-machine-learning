@@ -1,0 +1,108 @@
+In the last video, you saw what is unsupervised learning, and one type of unsupervised
+在上一个视频中，你看到了什么是无监督学习，以及一种类型的无监督
+learning called clustering. Let's give a slightly
+学习称为聚类。让我们给出一个稍微
+more formal definition of unsupervised learning and take a quick look at some other types of unsupervised learning
+更正式的无监督学习定义，并快速浏览一些除聚类之外的
+other than clustering. Whereas in supervised learning, the data comes with
+其他类型的无监督学习。在监督学习中，数据带有
+both inputs x and input labels y, in
+输入 x 和输入标签 y，在
+unsupervised learning, the data comes only with inputs x but not output labels y, and the algorithm has to find some structure or some pattern or something interesting
+无监督学习中，数据只带有输入 x 而没有输出标签 y，算法必须在数据中找到一些结构或一些模式或一些有趣的东西
+in the data. We're seeing just one example of unsupervised learning called
+。我们只看到了无监督学习的一个例子，称为
+a clustering algorithm, which groups similar
+聚类算法，它将相似的
+data points together. In this specialization,
+数据点分组在一起。在这个专项课程中，
+you'll learn about clustering as well as two other types of
+你将学习聚类以及另外两种类型的
+unsupervised learning. One is called anomaly detection, which is used to
+无监督学习。一种称为异常检测，用于
+detect unusual events. This turns out to be
+检测异常事件。这结果对金融系统中的
+really important for fraud detection in
+欺诈检测非常重要，
+the financial system, where unusual events,
+其中异常事件、
+unusual transactions could be signs of fraud and for
+异常交易可能是欺诈的迹象，以及
+many other applications. You also learn about
+许多其他应用。你还将学习
+dimensionality reduction. This lets you take a big data-set and almost
+降维。这让你可以获取一个大数据集，几乎
+magically compress it to a much smaller data-set while losing as little
+神奇地将其压缩为一个更小的数据集，同时丢失尽可能少的
+information as possible. In case anomaly detection and dimensionality
+信息。如果异常检测和降维
+reduction don't seem to make too much
+对你来说还不太
+sense to you yet. Don't worry about
+有意义，不要太担心。
+it. We'll get to this later in the
+我们将在专项课程的后面
+specialization. Now, I'd like to ask you another question to help you
+讨论这个问题。现在，我想问你另一个问题来帮助你
+check your understanding, and no pressure, if
+检查你的理解，没有压力，如果
+you don't get it right on the first
+你第一次没有答对，
+try, is totally fine. Please select any
+完全没问题。请选择
+of the following that you think are examples
+你认为是无监督学习示例的
+of unsupervised learning. Two are unsupervised
+任何一项。两项是无监督学习
+examples and two are supervised learning
+示例，两项是监督学习
+examples. Please take a look. Maybe you remember the
+示例。请看一看。也许你记得
+spam filtering problem. If you have labeled data you now label as spam or
+垃圾邮件过滤问题。如果你有标记为垃圾邮件或
+non-spam e-mail, you can treat this as a
+非垃圾邮件的标记数据，你可以将其视为
+supervised learning problem. The second example, the
+监督学习问题。第二个例子，
+news story example. That's exactly the
+新闻故事示例。这正是你在
+Google News and tangible example that you
+上一个视频中看到的谷歌新闻具体示例。
+saw in the last video. You can approach that using a clustering algorithm to
+你可以使用聚类算法来处理它，将新闻文章分组在一起。
+group news articles together. That we'll use
+这将使用
+unsupervised learning. The market segmentation example that I talked about a
+无监督学习。我之前谈到的市场细分示例。
+little bit earlier. You can do that as an unsupervised learning
+你可以将其作为无监督学习
+problem as well because you can give your algorithm
+问题来做，因为你可以给你的算法
+some data and ask it to discover market
+一些数据并要求它发现市场
+segments automatically. The final example on
+细分。最后一个关于
+diagnosing diabetes. Well, actually that's a lot like our breast cancer example from the supervised
+诊断糖尿病的示例。实际上，这很像我们监督学习视频中的乳腺癌示例。
+learning videos. Only instead of benign
+只是代替良性
+or malignant tumors, we instead have diabetes
+或恶性肿瘤，我们有糖尿病
+or not diabetes. You can approach this as a
+或没有糖尿病。你可以将其作为
+supervised learning problem, just like we did for the breast tumor
+监督学习问题来处理，就像我们对乳腺肿瘤
+classification problem. Even though in the last video, we've talked mainly about
+分类问题所做的那样。尽管在上一个视频中，我们主要讨论了
+clustering, in later videos, in this specialization, we'll
+聚类，但在后面的视频中，在这个专项课程中，我们将
+dive much more deeply into anomaly detection and
+更深入地研究异常检测和
+dimensionality reduction as well. That's unsupervised learning. Before we wrap up this section, I want to share
+降维。这就是无监督学习。在我们结束本节之前，我想与你分享
+with you something that I find really exciting, and useful, which is the use of Jupyter Notebooks in
+我觉得非常令人兴奋和有用的东西，那就是 Jupyter Notebooks 在
+machine learning. Let's take a look at
+机器学习中的使用。让我们在下一个视频中
+that in the next video.
+看看这个。

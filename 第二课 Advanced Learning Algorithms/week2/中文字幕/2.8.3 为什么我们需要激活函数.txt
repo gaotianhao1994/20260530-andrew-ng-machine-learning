@@ -1,0 +1,199 @@
+# Why Do We Need Activation Functions 为什么需要激活函数
+
+## 英文原文
+
+Let's take a look at why neural networks need activation functions and why they just don't work if we were to use the linear activation function in every neuron in the neural network.
+
+## 中文翻译
+
+### 知识点：激活函数的必要性
+
+**核心问题：**
+为什么不能在所有神经元中使用线性激活函数？
+
+**简短答案：**
+如果全部使用线性激活函数，多层神经网络就退化为线性回归。
+
+**追问：为什么这是个问题？**
+- 无法学习复杂的非线性模式
+- 多层网络失去意义
+- 无法实现深度学习的优势
+
+## 英文原文
+
+Recall this demand prediction example. What would happen if we were to use a linear activation function for all of the nodes in this neural network? It turns out that this big neural network will become no different than just linear regression.
+
+## 中文翻译
+
+### 知识点：线性激活的问题
+
+**示例场景：**
+需求预测问题，多层神经网络。
+
+**问题：**
+如果所有层都使用线性激活函数：
+- 整个网络等价于线性回归
+- 多层结构失去意义
+- 无法拟合复杂关系
+
+**为什么？**
+- 线性函数的复合仍是线性函数
+- f(g(x)) = ax + b 和 h(x) = cx + d
+- 组合后仍是线性函数
+
+## 英文原文
+
+Let's illustrate this with a simpler example. Let's look at the example of a neural network where the input x is just a number and we have one hidden unit with parameters w1 and b1 that outputs a1, and then the second layer is the output layer with parameters w2 and b2.
+
+## 中文翻译
+
+### 知识点：数学证明
+
+**简化示例：**
+```
+输入：x（标量）
+隐藏层：a1 = w1*x + b1（线性激活）
+输出层：a2 = w2*a1 + b2（线性激活）
+```
+
+**推导：**
+```
+a1 = w1*x + b1
+a2 = w2*a1 + b2
+   = w2*(w1*x + b1) + b2
+   = w2*w1*x + w2*b1 + b2
+   = w*x + b
+```
+
+**结论：**
+- a2 仍然是 x 的线性函数
+- w = w2*w1, b = w2*b1 + b2
+- 等价于单层线性模型
+
+## 英文原文
+
+If you're familiar with linear algebra, this result comes from the fact that a linear function of a linear function is itself a linear function. This is why having multiple layers in a neural network doesn't let the neural network compute any more complex features or learn anything more complex than just a linear function.
+
+## 中文翻译
+
+### 知识点：线性代数视角
+
+**核心定理：**
+线性函数的线性组合仍是线性函数。
+
+**数学表达：**
+```
+如果 f(x) = Ax + b
+   g(x) = Cx + d
+那么 g(f(x)) = C(Ax + b) + d = CAx + Cb + d
+             = Wx + c（仍是线性函数）
+```
+
+**为什么重要？**
+- 解释了为什么需要非线性
+- 多层线性变换可以合并为一层
+- 非线性是深度学习的关键
+
+**追问：为什么深度学习叫"深度"？**
+- 多层非线性变换
+- 每层学习不同层次的特征
+- 深度带来表达能力
+
+## 英文原文
+
+So in the general case, if you had a neural network with multiple layers and say you were to use a linear activation function for all of the hidden layers and also use a linear activation function for the output layer, then it turns out this model will compute an output that is completely equivalent to linear regression.
+
+## 中文翻译
+
+### 知识点：一般情况
+
+**结论：**
+所有层使用线性激活 → 等价于线性回归
+
+**多层网络退化为：**
+```
+输出 = W*x + b（线性函数）
+```
+
+**为什么？**
+- 每层都是线性变换
+- 可以合并为一个线性变换
+- 失去多层结构的意义
+
+## 英文原文
+
+Or alternatively, if we were to still use a linear activation function for all the hidden layers, but we were to use a logistic activation function for the output layer, then it turns out you can show that this model becomes equivalent to logistic regression.
+
+## 中文翻译
+
+### 知识点：特殊情况
+
+**情况：**
+- 隐藏层：线性激活
+- 输出层：Sigmoid激活
+
+**结果：**
+等价于逻辑回归
+
+**数学证明：**
+```
+隐藏层输出：z = W*x + b（线性）
+输出层：a = sigmoid(z) = 1/(1+e^(-z))
+```
+这就是逻辑回归的公式！
+
+**追问：为什么隐藏层仍不能用线性激活？**
+- 只有一层非线性
+- 无法学习复杂特征
+- 退化为浅层模型
+
+## 英文原文
+
+That's why a common rule of thumb is don't use the linear activation function in the hidden layers of the neural network. In fact, I recommend typically using the ReLU activation function should do just fine.
+
+## 中文翻译
+
+### 知识点：实践建议
+
+**规则：**
+不要在隐藏层使用线性激活函数！
+
+**推荐：**
+- 隐藏层：ReLU（首选）
+- 输出层：根据任务选择
+
+**为什么ReLU好？**
+- 非线性（关键！）
+- 计算简单
+- 梯度传播好
+
+**追问：什么时候可以用线性激活？**
+- 输出层用于回归问题
+- 特殊架构需求
+- 几乎不在隐藏层使用
+
+## 英文原文
+
+So that's why a neural network needs activation functions other than just the linear activation function everywhere. So far, you've learned to build neural networks for binary classification problems where y is either zero or one. As well as for regression problems where y can take negative or positive values.
+
+## 中文翻译
+
+### 知识点：总结
+
+**为什么需要非线性激活函数？**
+
+| 原因 | 说明 |
+|-----|------|
+| 防止退化 | 避免等价于线性回归 |
+| 学习复杂特征 | 多层非线性变换 |
+| 发挥深度优势 | 深度的意义在于非线性 |
+
+**关键结论：**
+- 隐藏层必须使用非线性激活
+- ReLU是首选
+- 线性激活只用于特定输出层
+
+**追问：为什么ReLU是非线性的？**
+- ReLU(x) = max(0, x)
+- 不是直线
+- 在x=0处有转折

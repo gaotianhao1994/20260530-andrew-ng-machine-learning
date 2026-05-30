@@ -1,0 +1,293 @@
+# TensorFlow implementation of collaborative filtering 协同过滤的TensorFlow实现
+
+## 英文原文
+
+In this video, we'll take a look at how you can use TensorFlow to implement the collaborative filtering algorithm. You might be used to thinking of TensorFlow as a tool for building neural networks. And it is. It's a great tool for building neural networks. And it turns out that TensorFlow can also be very helpful for building other types of learning algorithms as well. Like the collaborative filtering algorithm.
+
+One of the reasons I like using TensorFlow for talks like these is that for many applications in order to implement gradient descent, you need to find the derivatives of the cost function, but TensorFlow can automatically figure out for you what are the derivatives of the cost function.
+
+All you have to do is implement the cost function and without needing to know any calculus, without needing to take derivatives yourself, you can get TensorFlow with just a few lines of code to compute that derivative term, that can be used to optimize the cost function.
+
+## 中文翻译
+
+### 知识点：TensorFlow的自动微分
+
+**是什么？**
+TensorFlow可以自动计算代价函数的导数，无需手动推导。
+
+**为什么？**
+- 手动推导导数容易出错
+- 复杂代价函数的导数难以计算
+- 自动微分提高开发效率
+
+**追问：为什么TensorFlow能自动计算导数？**
+- 记录计算图（computational graph）
+- 使用链式法则反向传播
+- 这是深度学习框架的核心功能
+
+## 英文原文
+
+Let's take a look at how all this works. You might remember this diagram here on the right from course one. This is exactly the diagram that we had looked at when we talked about optimizing w. When we were working through our first linear regression example. And at that time we had set b=0. And so the model was just predicting f(x)=w.x. And we wanted to find the value of w that minimizes the cost function J.
+
+So the way we were doing that was via a gradient descent update, which looked like this, where w gets repeatedly updated as w minus the learning rate alpha times the derivative term. If you are updating b as well, this is the expression you will use. But if you said b=0, you just forgo the second update and you keep on performing this gradient descent update until convergence.
+
+## 中文翻译
+
+### 知识点：梯度下降回顾
+
+**梯度下降更新：**
+$$w = w - \alpha \frac{\partial J}{\partial w}$$
+$$b = b - \alpha \frac{\partial J}{\partial b}$$
+
+**为什么？**
+- 沿着梯度方向下降
+- 找到代价函数的最小值
+- α是学习率，控制步长
+
+## 英文原文
+
+Sometimes computing this derivative or partial derivative term can be difficult. And it turns out that TensorFlow can help with that. Let's see how. I'm going to use a very simple cost function J=(wx-1) squared. So wx is our simplified f w of x and y is equal to 1. And so this would be the cost function if we had f(x) equals wx,y equals 1 for the one training example that we have, and if we were not optimizing this respect to b. So the gradient descent algorithm will repeat until convergence this update over here.
+
+It turns out that if you implement the cost function J over here, TensorFlow can automatically compute for you this derivative term and thereby get gradient descent to work. I'll give you a high level overview of what this code does, w=tf.variable(3.0). Takes the parameter w and initializes it to the value of 3.0. Telling TensorFlow that w is a variable is how we tell it that w is a parameter that we want to optimize.
+
+## 中文翻译
+
+### 知识点：简单示例
+
+**代价函数：**
+$$J = (wx - 1)^2$$
+
+**目标：**
+找到w使J最小化。
+
+**TensorFlow代码：**
+```python
+w = tf.Variable(3.0)  # 初始化参数
+x = 1.0
+y = 1.0
+alpha = 0.01  # 学习率
+```
+
+**为什么用tf.Variable？**
+- 告诉TensorFlow这是可训练参数
+- TensorFlow会跟踪这个变量的梯度
+- 优化器可以更新这个变量
+
+## 英文原文
+
+I'm going to set x=1.0, y=1.0, and the learning rate alpha to be equal to 0.01. And let's run gradient descent for 30 iterations. So in this code will still do for iter in range iterations, so for 30 iterations. And this is the syntax to get TensorFlow to automatically compute derivatives for you.
+
+gradient tape
+
+TensorFlow has a feature called a gradient tape. And if you write this with tf our gradient tape as tape f. This is compute f(x) as w*x and compute J as f(x)-y squared. Then by telling TensorFlow how to compute to costJ, and by doing it with the gradient taped syntax as follows, TensorFlow will automatically record the sequence of steps. The sequence of operations needed to compute the costJ. And this is needed to enable automatic differentiation.
+
+## 中文翻译
+
+### 知识点：GradientTape
+
+**GradientTape是什么？**
+TensorFlow的上下文管理器，用于记录计算过程，以便自动计算梯度。
+
+**代码示例：**
+```python
+for iter in range(iterations):
+    with tf.GradientTape() as tape:
+        f = w * x
+        J = (f - y) ** 2
+    
+    dJdw = tape.gradient(J, w)
+    w.assign_sub(alpha * dJdw)
+```
+
+**为什么？**
+- 记录计算图
+- 自动应用链式法则
+- 无需手动推导导数
+
+## 英文原文
+
+Next TensorFlow will have saved the sequence of operations in tape, in the gradient tape. And with this syntax, TensorFlow will automatically compute this derivative term, which I'm going to call dJdw. And TensorFlow knows you want to take the derivative respect to w. That w is the parameter you want to optimize because you had told it so up here. And because we're also specifying it down here. So now you compute the derivatives, finally you can carry out this update by taking w and subtracting from it the learning rate alpha times that derivative term that we just got from up above.
+
+TensorFlow variables, tier variables requires special handling. Which is why instead of setting w to be w minus alpha times the derivative in the usual way, we use this assigned add function. But when you get to the practice lab, don't worry about it. We'll give you all the syntax you need in order to implement the collaborative filtering algorithm correctly. So notice that with the gradient tape feature of TensorFlow, the main work you need to do is to tell it how to compute the cost function J.
+
+## 中文翻译
+
+### 知识点：TensorFlow变量更新
+
+**为什么用assign_sub？**
+- TensorFlow变量需要特殊处理
+- assign_sub是原地更新
+- 保持变量的TensorFlow属性
+
+**更新方式：**
+```python
+w.assign_sub(alpha * dJdw)  # 正确
+# w = w - alpha * dJdw     # 错误，会创建新变量
+```
+
+**为什么？**
+- TensorFlow需要跟踪变量用于梯度计算
+- 原地更新保持计算图连接
+- 这是TensorFlow的设计要求
+
+## 英文原文
+
+And the rest of the syntax causes TensorFlow to automatically figure out for you what is that derivative? And with this TensorFlow we'll start with finding the slope of this, at 3 shown by this dash line. Take a gradient step and update w and compute the derivative again and update w over and over until eventually it gets to the optimal value of w, which is at w equals 1.
+
+So this procedure allows you to implement gradient descent without ever having to figure out yourself how to compute this derivative term. This is a very powerful feature of TensorFlow called Auto Diff. And some other machine learning packages like pytorch also support Auto Diff. Sometimes you hear people call this Auto Grad. The technically correct term is Auto Diff, and Auto Grad is actually the name of the specific software package for doing automatic differentiation, for taking derivatives automatically. But sometimes if you hear someone refer to Auto Grad, they're just referring to this same concept of automatically taking derivatives.
+
+## 中文翻译
+
+### 知识点：自动微分（Auto Diff）
+
+**是什么？**
+自动微分是自动计算函数导数的技术。
+
+**术语辨析：**
+- Auto Diff：自动微分（正确术语）
+- AutoGrad：Google的自动微分库
+- PyTorch也支持自动微分
+
+**为什么强大？**
+- 无需手动推导
+- 减少错误
+- 加速开发
+
+**追问：自动微分和数值微分有什么区别？**
+- 数值微分：用有限差分近似
+- 自动微分：精确计算导数
+- 自动微分更准确、更高效
+
+## 英文原文
+
+So let's take this and look at how you can implement to collaborative filtering algorithm using Auto Diff. And in fact, once you can compute derivatives automatically, you're not limited to just gradient descent. You can also use a more powerful optimization algorithm, like the adam optimization algorithm. In order to implement the collaborative filtering algorithm TensorFlow, this is the syntax you can use.
+
+Let's starts with specifying that the optimizer is keras optimizers adam with learning rate specified here. And then for say, 200 iterations, here's the syntax as before with tf gradient tape, as tape, you need to provide code to compute the value of the cost function J. So recall that in collaborative filtering, the cost function J takes is input parameters x, w, and b as well as the ratings mean normalized.
+
+## 中文翻译
+
+### 知识点：协同过滤的TensorFlow实现
+
+**优化器选择：**
+```python
+optimizer = keras.optimizers.Adam(learning_rate=1e-1)
+```
+
+**为什么用Adam？**
+- 自适应学习率
+- 收敛更快
+- 比标准梯度下降更强大
+
+**代价函数：**
+```python
+def cofi_cost_func_v(X, W, b, Y, R, lambda_):
+    j = (tf.linalg.matmul(X, tf.transpose(W)) + b - Y) * R
+    J = 0.5 * tf.reduce_sum(j**2) + \
+        (lambda_/2) * (tf.reduce_sum(X**2) + tf.reduce_sum(W**2))
+    return J
+```
+
+## 英文原文
+
+So that's why I'm writing y norm, r(i,j) specifying which values have a rating, number of users or nu in our notation, number of movies or nm in our notation or just num as well as the regularization parameter lambda.
+
+And if you can implement this cost function J, then this syntax will cause TensorFlow to figure out the derivatives for you. Then this syntax will cause TensorFlow to record the sequence of operations used to compute the cost. And then by asking it to give you grads equals tape.gradient, this will give you the derivative of the cost function with respect to x, w, and b. And finally with the optimizer that we had specified up on top, as the adam optimizer. You can use the optimizer with the gradients that we just computed.
+
+## 中文翻译
+
+### 知识点：训练循环
+
+**训练代码：**
+```python
+iterations = 200
+lambda_ = 1
+
+for iter in range(iterations):
+    with tf.GradientTape() as tape:
+        cost_value = cofi_cost_func_v(X, W, b, Ynorm, R, lambda_)
+    
+    grads = tape.gradient(cost_value, [X, W, b])
+    optimizer.apply_gradients(zip(grads, [X, W, b]))
+    
+    if iter % 20 == 0:
+        print(f"Training loss at iteration {iter}: {cost_value:.1f}")
+```
+
+**为什么？**
+- GradientTape记录计算
+- gradient()计算梯度
+- apply_gradients()更新参数
+
+## 英文原文
+
+And does it function in python is just a function that rearranges the numbers into an appropriate ordering for the applied gradients function. If you are using gradient descent for collateral filtering, recall that the cost function J would be a function of w, b as well as x.
+
+And if you are applying gradient descent, you take the partial derivative respect the w. And then update w as follows. And you would also take the partial derivative of this respect to b. And update b as follows. And similarly update the features x as follows. And you repeat until convergence. But as I mentioned earlier with TensorFlow and Auto Diff you're not limited to just gradient descent. You can also use a more powerful optimization algorithm like the adam optimizer.
+
+## 中文翻译
+
+### 知识点：同时优化多个参数
+
+**梯度下降更新：**
+$$w^{(j)} = w^{(j)} - \alpha \frac{\partial J}{\partial w^{(j)}}$$
+$$b^{(j)} = b^{(j)} - \alpha \frac{\partial J}{\partial b^{(j)}}$$
+$$x^{(i)} = x^{(i)} - \alpha \frac{\partial J}{\partial x^{(i)}}$$
+
+**为什么可以同时优化？**
+- 代价函数同时依赖于w, b, x
+- TensorFlow自动计算所有梯度
+- Adam优化器自动调整学习率
+
+## 英文原文
+
+The data set you use in the practice lab is a real data set comprising actual movies rated by actual people. This is the movie lens dataset and it's due to Harper and Konstan. And I hope you enjoy running this algorithm on a real data set of movies, and ratings and see for yourself the results that this algorithm can get.
+
+So that's it. That's how you can implement the collaborative filtering algorithm in TensorFlow. If you're wondering why do we have to do it this way? Why couldn't we use a dense layer and then model compiler and model fit? The reason we couldn't use that old recipe is, the collateral filtering algorithm and cost function, it doesn't neatly fit into the dense layer or the other standard neural network layer types of TensorFlow. That's why we had to implement it this other way where we would implement the cost function ourselves.
+
+## 中文翻译
+
+### 知识点：为什么不能用model.fit()
+
+**为什么不能用标准神经网络API？**
+- 协同过滤的代价函数不标准
+- 不是简单的神经网络层
+- 需要自定义代价函数
+
+**对比：**
+- 标准神经网络：Dense层 → compile → fit
+- 协同过滤：自定义代价函数 → GradientTape → 自定义训练循环
+
+**为什么？**
+- 协同过滤同时优化用户参数和物品特征
+- 不是标准的监督学习问题
+- 需要更灵活的实现方式
+
+## 英文原文
+
+But then use TensorFlow's tools for automatic differentiation, also called Auto Diff. And use TensorFlow's implementation of the adam optimization algorithm to let it do a lot of the work for us of optimizing the cost function. If the model you have is a sequence of dense neural network layers or other types of layers supported by TensorFlow, and the old implementation recipe of model compound model fit works.
+
+But even when it isn't, these tools TensorFlow give you a very effective way to implement other learning algorithms as well. And so I hope you enjoy playing more with the collaborative filtering exercise in this week's practice lab. And looks like there's a lot of code and lots of syntax, don't worry about it. Make sure you have what you need to complete that exercise successfully. And in the next video, I'd like to also move on to discuss more of the nuances of collateral filtering and specifically the question of how do you find related items, given one movie, whether other movies similar to this one. Let's go on to the next video
+
+## 中文翻译
+
+### 知识点：TensorFlow的灵活性
+
+**TensorFlow的优势：**
+1. 自动微分
+2. 优化器（Adam, SGD等）
+3. 灵活的训练循环
+
+**适用场景：**
+- 标准神经网络：用model.fit()
+- 自定义算法：用GradientTape
+
+**为什么重要？**
+- 可以实现任意优化算法
+- 不局限于标准神经网络
+- 研究和开发的强大工具
+
+**追问：还有哪些框架支持自动微分？**
+- PyTorch
+- JAX
+- MXNet
+- 这是现代深度学习框架的标准功能

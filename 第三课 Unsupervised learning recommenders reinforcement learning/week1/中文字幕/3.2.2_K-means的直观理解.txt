@@ -1,0 +1,118 @@
+# K-means Intuition 英文原文
+
+Let's take a look at what the K-means clustering algorithm does. Let me start with an example. Here I've plotted a data set with 30 unlabeled training examples. So there are 30 points. And what we like to do is run K-means on this data set.
+
+The first thing that the K-means algorithm does is it will take a random guess at where might be the centers of the two clusters that you might ask it to find. In this example I'm going to ask it to try to find two clusters. Later in this week we'll talk about how you might decide how many clusters to find.
+
+But the very first step is it will randomly pick two points, which I've shown here as a red cross and the blue cross, at where might be the centers of two different clusters. This is just a random initial guess and they're not particularly good guesses. But it's a start.
+
+第一步:每个点的颜色赋值成最近的质心的颜色。
+第二步:重新计算质心。
+不停重复上述两步。
+
+Assign each point to its closest centroid
+
+One thing I hope you take away from this video is that K-means will repeatedly do two different things. The first is assign points to cluster centroids and the second is move cluster centroids.
+
+Let's take a look at what this means. The first of the two steps is it will go through each of these points and look at whether it is closer to the red cross or to the blue cross. The very first thing that K-means does is it will take a random guess at where are the centers of the cluster? And the centers of the cluster are called cluster centroids. After it's made an initial guess at where the cluster centroid is, it will go through all of these examples, x(1) through x(30), my 30 data points.
+
+And for each of them it will check if it is closer to the red cluster centroid, shown by the red cross, or if it's closer to the blue cluster centroid, shown by the blue cross. And it will assign each of these points to whichever of the cluster centroids It is closer to.
+
+I'm going to illustrate that by painting each of these examples, each of these little round dots, either red or blue, depending on whether that example is closer to the red or to the blue cluster centroid.
+
+So this point up here is closer to the red centroid, which is why it's painted red. Whereas this point down there is closer to the blue cluster centroid, which is why I've now painted it blue.
+
+So that was the first of the two things that K-means does over and over. Which is a sign points to clusters centroids. And all that means is it will associate which I'm illustrating with the color, every point of one of the cluster centroids.
+
+The second of the two steps that K-means does is, it'll look at all of the red points and take an average of them. And it will move the red cross to whatever is the average location of the red dots, which turns out to be here.
+
+And so the red cross, that is the red cluster centroid will move here. And then we do the same thing for all the blue dots. Look at all the blue dots, and take an average of them, and move the blue cross over there. So you now have a new location for the blue cluster centroid as well.
+
+Recompute the centroids
+
+repeat these 2 steps
+
+In the next video we'll look at the mathematical formulas for how to do both of these steps. But now that you have these new and hopefully slightly improved guesses for the locations of the two cluster centroids, we'll look through all of the 30 training examples again. And check for every one of them, whether it's closer to the red or the blue cluster centroid for the new locations.
+
+And then we will associate them which are indicated by the color again, every point to the closer cluster centroid. And if you do that, you see that the field points change color.
+
+So for example, this point is colored red, because it was closer to the red cluster centroid previously. But if we now look again, it's now actually closer to the blue cluster centroid, because the blue and red cluster centroids have moved. So if we go through and associate each point with the closer cluster centroids, you end up with this.
+
+And then we just repeat the second part of K-means again. Which is look at all of the red dots and compute the average. And also look at all of the blue dots and compute the average location of all of the blue dots. And it turns out that you end up moving the red cross over there and the blue cross over here. And we repeat.
+
+Let's look at all of the points again and we color them, either red or blue, depending on which cluster centroid that is closer to. So you end up with this. And then again, look at all of the red dots and take their average location, and look at all the blue dots and take the average location, and move the clusters to the new locations. And it turns out that if you were to keep on repeating these two steps, that is look at each point and assign it to the nearest cluster centroid and then also move each cluster centroid to the mean of all the points with the same color.
+
+The last: the point's color doesn't change
+
+If you keep on doing those two steps, you find that there are no more changes to the colors of the points or to the locations of the clusters centroids.
+
+And so this means that at this point the K-means clustering algorithm has converged. Because applying those two steps over and over, results in no further changes to either the assignment to point to the centroids or the location of the cluster centroids. In this example, it looks like K-means has done a pretty good job. It has found that these points up here correspond to one cluster, and these points down here correspond to a second cluster.
+
+So now you've seen an illustration of how K-means works. The two key steps are, assign every point to the cluster centroid, depending on what cluster centroid is nearest to. And second move each cluster centroid to the average or the mean of all the points that were assigned to it. In the next video, we'll look at how to formalize this and write out the algorithm that does what you just saw in this video. Let's go on to the next video.
+
+## 中文翻译
+
+### 知识点:K-means算法核心步骤
+
+**是什么?**
+K-means算法反复执行两个步骤:1)将每个点分配给最近的质心;2)移动质心到分配给它的所有点的平均位置。
+
+**为什么?**
+这两个步骤交替进行,可以逐步优化聚类结果,使每个簇内的点尽可能相似,簇间的点尽可能不同。
+
+**追问**:为什么这两个步骤能收敛?
+- 每次分配都让点到质心的距离最小化
+- 每次移动质心都让簇内距离最小化
+- 代价函数单调递减,必然收敛
+
+### 知识点:初始化质心
+
+**是什么?**
+K-means的第一步是随机猜测K个簇的中心位置,称为质心(cluster centroids)。
+
+**为什么?**
+算法需要一个起点,随机初始化虽然可能不是最优的,但通过迭代可以逐步改进。
+
+**追问**:为什么随机初始化可行?
+- 算法会通过迭代不断优化
+- 可以多次运行选择最佳结果
+- 简单且易于实现
+
+### 知识点:分配步骤
+
+**是什么?**
+将每个数据点分配给距离最近的质心,用颜色标记。
+
+**为什么?**
+这是在固定质心位置的情况下,最小化点到质心距离的最优策略。
+
+**追问**:为什么选择最近的质心?
+- 保证每个点到其所属簇的距离最小
+- 直观且符合聚类的目标
+- 数学上可以证明这是最优分配
+
+### 知识点:移动质心步骤
+
+**是什么?**
+计算每个簇中所有点的平均位置,将质心移动到该位置。
+
+**为什么?**
+平均值是使簇内平方距离最小的位置,这是数学上的最优解。
+
+**追问**:为什么平均值是最优位置?
+- 最小化簇内方差
+- 几何中心代表簇的"重心"
+- 保证簇内紧密度最大化
+
+### 知识点:收敛
+
+**是什么?**
+当点的颜色和质心位置不再变化时,算法收敛。
+
+**为什么?**
+此时已达到局部最优解,继续迭代不会改变结果。
+
+**追问**:为什么K-means一定会收敛?
+- 代价函数(失真函数)每步都在减小
+- 代价函数有下界(≥0)
+- 有限的训练集和质心位置组合

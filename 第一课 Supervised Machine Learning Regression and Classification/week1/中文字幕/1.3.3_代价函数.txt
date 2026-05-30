@@ -1,0 +1,209 @@
+In order to implement
+为了实现
+linear regression the first key step is first to define something called
+线性回归，第一个关键步骤是首先定义一个叫做
+a cost function. This is something we'll
+代价函数的东西。这是我们将在这个视频中构建的，代价函数
+build in this video, and the cost function
+will tell us how well the model is doing so that we can try to get
+将告诉我们模型做得如何，以便我们可以尝试让它
+it to do better. Let's look at what this means. Recall that you have a
+做得更好。让我们看看这意味着什么。回想一下，你有一个
+training set that contains input features x and
+包含输入特征 x 和
+output targets y. The model you're going to
+输出目标 y 的训练集。你将用来
+use to fit this training set is this linear function f_w, b of x equals to
+拟合这个训练集的模型是这个线性函数 f_w, b of x 等于
+w times x plus b. To introduce a little bit
+w 乘以 x 加 b。为了介绍一点
+more terminology the w and b are called the
+更多的术语，w 和 b 被称为模型的
+parameters of the model. In machine learning
+参数。在机器学习中，
+parameters of the model are the variables you
+模型的参数是你
+can adjust during training in order to
+可以在训练期间调整以
+improve the model. Sometimes you also hear
+改进模型的变量。有时你也会听到
+the parameters w and b referred to as coefficients
+参数 w 和 b 被称为系数
+or as weights. Now let's take a look at what these parameters w and b do. Depending on the values
+或权重。现在让我们看看这些参数 w 和 b 做什么。根据你为
+you've chosen for w and b you get a different
+w 和 b 选择的值，你会得到不同的
+function f of x, which generates a different
+函数 f of x，它在图表上生成不同的
+line on the graph. Remember that we
+直线。记住，我们
+can write f of x as a shorthand for f_w, b of x. We're going to take
+可以将 f of x 写成 f_w, b of x 的简写。我们将
+a look at some plots of f of x on a chart. Maybe you're already familiar with drawing lines on charts, but even if this is
+看看图表上 f of x 的一些图。也许你已经熟悉在图表上画线，但即使这对你来说是
+a review for you, I hope this will help
+复习，我希望这将帮助你
+you build intuition on how w and b the parameters determine f. When w is equal
+建立关于 w 和 b 参数如何决定 f 的直觉。当 w 等于
+to 0 and b is equal to 1.5, then f looks like
+0 且 b 等于 1.5 时，f 看起来像
+this horizontal line. In this case, the function
+这条水平线。在这种情况下，函数
+f of x is 0 times x plus 1.5 so f is always
+f of x 是 0 乘以 x 加 1.5，所以 f 总是
+a constant value. It always predicts 1.5 for the estimated value of y.
+一个常数值。它总是预测 y 的估计值为 1.5。
+Y hat is always equal to b and here b is also called the y intercept because
+Y hat 总是等于 b，这里 b 也被称为 y 截距，因为
+that's where it crosses the vertical axis or
+那是它与图表上的纵轴或
+the y axis on this graph. As a second example, if w is 0.5 and b is equal 0, then f of x is 0.5 times x. When x is 0, the prediction is also 0, and when x is 2, then the prediction is
+y 轴相交的地方。作为第二个例子，如果 w 是 0.5 且 b 等于 0，那么 f of x 是 0.5 乘以 x。当 x 是 0 时，预测也是 0，当 x 是 2 时，预测是
+0.5 times 2, which is 1. You get a line that looks
+0.5 乘以 2，即 1。你会得到一条看起来像这样的直线，注意斜率是 0.5 除以 1。w 的值
+like this and notice that the slope is 0.5 divided by 1. The value of w
+给你直线的斜率，即 0.5。最后，如果 w 等于
+gives you the slope of the line, which is 0.5. Finally, if w equals
+0.5 且 b 等于 1，那么 f of x 是 0.5 乘以
+0.5 and b equals 1, then f of x is 0.5 times
+x 加 1，当 x 是 0 时，f of x 等于 b，即 1，所以
+x plus 1 and when x is 0, then f of x equals b, which is 1 so the
+直线与纵轴在
+line intersects the vertical axis at
+b，即 y 截距处相交。同样，当 x 是 2 时，f of x 是 2，所以直线看起来像这样。同样，这个斜率
+b, the y intercept. Also when x is 2, then f of x is 2, so the line looks like this. Again, this slope
+是 0.5 除以 1，所以 w 的值给你斜率，即 0.5。回想一下，你有一个像这里显示的
+is 0.5 divided by 1 so the value of w gives
+训练集。对于线性回归，你想要做的是选择参数 w 和 b 的值，以便你从函数 f 得到的直线
+you the slope which is 0.5. Recall that you have a training set like
+the one shown here. With linear regression, what you want to do is to choose values for the parameters w and b so that the straight
+line you get from the function f somehow
+以某种方式很好地拟合数据。
+fits the data well. Like maybe this line shown here. When I see that the line
+像这里显示的这条线。当我看到直线
+fits the data visually, you can think of this
+在视觉上拟合数据时，你可以认为这
+to mean that the line defined by f is roughly passing through or somewhere close
+意味着由 f 定义的直线大致通过或接近
+to the training examples as compared to other
+训练示例，与其他
+possible lines that are not as close
+不太接近这些点的其他可能的直线相比。
+to these points. Just to remind you
+只是为了提醒你
+of some notation, a training example
+一些符号，像这里的这个点的训练示例
+like this point here is defined by
+由 x 上标 i，y 上标 i 定义，其中
+x superscript i, y superscript i where
+y 是目标。
+y is the target. For a given input x^i, the function f also makes
+对于给定的输入 x^i，函数 f 也对 y 做出一个预测值，它预测给 y 的值是这里显示的 y hat i。
+a predictive value for y and a value that
+it predicts to y is y hat i shown here. For our choice of a model f
+对于我们选择的模型，f
+of x^i is w times x^i plus b. Stated differently,
+of x^i 是 w 乘以 x^i 加 b。换句话说，
+the prediction y hat i is f of wb of x^i where for the model we're using f of x^i is equal to wx^i plus b. Now the question is how
+预测 y hat i 是 f of wb of x^i，对于我们使用的模型，f of x^i 等于 wx^i 加 b。现在的问题是，你如何找到 w 和 b 的值，以便
+do you find values for w and b so that the
+prediction y hat i is close to the true target y^i for many or maybe all training
+预测 y hat i 接近许多或所有训练示例 x^i, y^i 的真实目标 y^i。
+examples x^i, y^i. To answer that question, let's first take
+为了回答这个问题，让我们首先看看
+a look at how to measure how well a line
+如何衡量一条直线
+fits the training data. To do that, we're going to
+拟合训练数据的程度。为此，我们将
+construct a cost function. The cost function takes the
+构建一个代价函数。代价函数接收预测
+prediction y hat and compares it to the target y by
+y hat 并通过取 y hat 减去 y 将其与目标 y 进行比较。
+taking y hat minus y. This difference is
+这个差异被称为误差，我们正在测量预测与目标相差多远。
+called the error, we're measuring how far off to prediction is from the target. Next, let's computes the
+接下来，让我们计算这个误差的
+square of this error. Also, we're going to want
+平方。此外，我们将想要为训练集中不同的训练示例
+to compute this term for different training examples
+i 计算这个项。
+i in the training set. When measuring the error, for example i, we'll compute this
+当测量误差时，例如 i，我们将计算这个
+squared error term. Finally, we want to measure the error across the
+平方误差项。最后，我们想要测量整个
+entire training set. In particular, let's sum up
+训练集的误差。特别是，让我们像这样求和
+the squared errors like this. We'll sum from i equals 1,2, 3 all the way up to m and remember that m is the
+平方误差。我们将从 i 等于 1、2、3 一直加到 m，记住 m 是
+number of training examples, which is 47 for this dataset. Notice that if we have more
+训练示例的数量，对于这个数据集是 47。注意，如果我们有更多
+training examples m is larger and your cost function will calculate a bigger number. This is summing
+训练示例，m 更大，你的代价函数将计算一个更大的数字。这是对更多示例
+over more examples. To build a cost function that doesn't automatically get bigger as the training set size
+求和。为了构建一个不会随着训练集大小
+gets larger by convention, we will compute the average
+变大而自动变大的代价函数，按照惯例，我们将计算平均
+squared error instead of the total squared
+平方误差而不是总平方
+error and we do that by dividing by m like this. We're nearly there.
+误差，我们通过除以 m 来做到这一点。我们快到了。
+Just one last thing. By convention, the cost function that
+最后一件事。按照惯例，机器学习人员使用的代价函数实际上除以 2 倍
+machine learning people use actually divides by 2 times
+m。额外的除以 2 只是
+m. The extra division by 2 is just meant
+为了让我们的后续一些计算
+to make some of our later calculations
+看起来更整洁，但代价函数
+look neater, but the cost function
+无论你是否包含这个除以 2
+still works whether you include this division
+都仍然有效。
+by 2 or not. This expression right here is the cost function and
+这里的这个表达式就是代价函数，
+we're going to write J of wb to refer to
+我们将写 J of wb 来指代
+the cost function. This is also called the
+代价函数。这也被称为平方误差代价函数，之所以这样称呼
+squared error cost function, and it's called this
+是因为你正在取这些误差项的平方。在机器学习中，
+because you're taking the square of these error terms. In machine learning
+不同的人会为不同的应用使用不同的
+different people will use different
+代价函数，但平方误差代价
+cost functions for different applications, but the squared error cost
+函数是线性回归最常用的
+function is by far the most commonly used one for linear regression
+代价函数，而且事实上，对于所有回归
+and for that matter, for all regression
+问题，它似乎对许多应用都能给出良好的结果。
+problems where it seems to give good results
+for many applications. Just as a reminder,
+只是为了提醒你，
+the prediction y hat is equal to the outputs
+预测 y hat 等于模型 f 在 x 处的输出。
+of the model f at x. We can rewrite the
+我们可以将代价函数 J of wb 重写为 1 除以 2m 乘以从 i
+cost function J of wb as 1 over 2m times the sum from i
+等于 1 到 m 的 f of x^i 减去 y^i 的
+equals 1 to m of f of x^i minus y^i the
+quantity squared. Eventually we're going to
+平方和。最终我们将
+want to find values of w and b that make the
+想要找到使代价函数变小的 w 和 b 的值。
+cost function small. But before going there, let's first gain more
+但在那之前，让我们首先获得更多
+intuition about what J of wb is really computing. At this point you might
+关于 J of wb 真正在计算什么的直觉。此时你可能会
+be thinking we've done a whole lot of math to
+认为我们做了很多数学来定义代价函数。
+define the cost function. But what exactly is it doing? Let's go on to the next
+但它到底在做什么？让我们继续下一个
+video where we'll step through one example of
+视频，我们将逐步讲解一个关于代价函数真正在计算什么的例子，
+what the cost function is really computing
+that I hope will help you build
+我希望这将帮助你建立关于如果 J of wb 大与如果代价 j 小意味着什么的
+intuition about what it means if J of wb is large
+versus if the cost j is small. Let's go on to the next video.
+直觉。让我们继续下一个视频。

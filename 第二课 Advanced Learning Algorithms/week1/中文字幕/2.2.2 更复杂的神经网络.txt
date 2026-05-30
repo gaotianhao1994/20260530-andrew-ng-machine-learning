@@ -1,0 +1,87 @@
+In the last video, you learned about the neural
+network layer and how that takes this inputs a
+vector of numbers and in turn, outputs another
+vector of numbers. In this video, let's use that layer to build a more
+complex neural network. Through this, I hope that the notation that
+we're using for neural networks
+will become clearer and more concrete as
+well. Let's take a look. This is the running example that I'm going to use throughout this video as an example of a more complex
+neural network. This network has four layers, not counting the input layer, which is also called Layer 0, where layers 1, 2, and 3 are hidden layers, and Layer 4 is the output layer, and Layer 0, as usual, is the input layer. By convention, when we say that a neural network
+has four layers, that includes all the hidden
+layers in the output layer, but we don't count
+the input layer. This is a neural network
+with four layers in the conventional way of
+counting layers in the network. Let's zoom in to Layer 3, which is the third and
+final hidden layer to look at the computations
+of that layer. Layer 3 inputs a vector, a superscript square bracket 2 that was computed by
+the previous layer, and it outputs a_3, which is another vector. What is the computation that
+Layer 3 does in order to go from a_2 to a_3? If it has three neurons or we
+call it three hidden units, then it has parameters w_1, b_1, w_2, b_2, and w_3, b_3 and it computes a_1
+equals sigmoid of w_1. product with this input
+to the layer plus b_1, and it computes a_2
+equals sigmoid of w_2. product with again a_2, the input to the layer plus
+b_2 and so on to get a_3. Then the output of this layer is a vector comprising a_1, a_2, and a_3. Again, by convention, if we want to more explicitly denote
+that all of these are quantities associated
+with Layer 3 then we add in all of
+these superscript, square brackets 3 here, to denote that these parameters w and b are the parameters
+associated with neurons in Layer 3 and that these activations are
+activations with Layer 3. Notice that this term here is w_1 superscript
+square bracket 3, meaning the parameters
+associated with Layer 3. product with a superscript
+square bracket 2, which was the output of Layer 2, which became the
+input to Layer 3. That's why it has a_3
+here because it's a parameter associator of
+Layer 3. product with, and there's a_2 there because
+is the output of Layer 2. Now, let's just do a quick double check on
+our understanding of this. I'm going to hide the
+superscripts and subscripts associated with
+the second neuron and without rewinding
+this video, go ahead and rewind if you want, but prefer you not. But without rewinding
+this video, are you able to think
+through what are the missing superscripts and subscripts in this equation
+and fill them in yourself? Once you take a look at the end video quiz and
+see if you can figure out what are the appropriate
+superscripts and subscripts for this
+equation over here. To recap, a_3 is activation associated
+with Layer 3 for the second neuron hence, this a_2 is a parameter
+associated with the third layer. For the second neuron, this is a_2, same as above and then plus b_3 too. Hopefully,
+that makes sense. Just the more general
+form of this equation for an arbitrary Layer 0 and
+for an arbitrary unit j, which is that a deactivation
+outputs of layer l, unit j, like a32, that's going to be
+the sigmoid function applied to this term, which is the wave
+vector of layer l, such as Layer 3 for the jth
+unit so there's a_2 again, in the example
+above, and so that's dot-producted with a
+deactivation value. Notice, this is not l, this is l minus 1, like a_2 above here
+because you're dot-producting with
+the output from the previous layer
+and then plus b, the parameter for this
+layer for that unit j. This gives you the activation
+of layer l unit j, where the superscript in
+square brackets l denotes layer l and a subscript
+j denotes unit j. When building neural networks, unit j refers to the jth neuron, so we use those
+terms a little bit interchangeably where each unit is a single neuron in the layer. G here is the sigmoid function. In the context of
+a neural network, g has another name, which is also called the
+activation function, because g outputs this
+activation value. When I say activation function, I mean this function g here. So far, the only activation
+function you've seen, this is a sigmoid
+function but next week, we'll look at when
+other functions, then the sigmoid function can be plugged in place of g as well.. The activation function
+is just that function that outputs these
+activation values. Just one last piece of notation. In order to make all this
+notation consistent, I'm also going to give the input vector X and
+another name which is a_0, so this way, the same equation also works for the first layer, where when l is equal to 1, the activations of
+the first layer, that is a_1, would be the sigmoid times the weights
+dot-product with a_0, which is just this
+input feature vector X. With this notation, you
+now know how to compute the activation values
+of any layer in a neural network
+as a function of the parameters as well as the activations of
+the previous layer. You now know how to
+compute the activations of any layer given the activations
+of the previous layer. Let's put this into an inference algorithm
+for a neural network. In other words, how to get a neural network to
+make predictions. Let's go see that
+in the next video.
+在上一个视频中，你学习了神经网络层以及它如何将数字向量作为输入，反过来输出另一个数字向量。在本视频中，让我们使用该层来构建更复杂的神经网络。通过这个，我希望我们用于神经网络的符号将变得更加清晰和具体。让我们来看看。这是我将在这个视频中用作更复杂神经网络示例的运行示例。这个网络有四层，不包括输入层，输入层也称为第0层，其中第1、2和3层是隐藏层，第4层是输出层，第0层像往常一样是输入层。按照惯例，当我们说神经网络有四层时，这包括输出层中的所有隐藏层，但我们不计算输入层。这是按照网络中层的传统计算方式有四层的神经网络。让我们放大第3层，这是第三个也是最后一个隐藏层，查看该层的计算。第3层输入一个向量，即前一层计算的上标方括号2，它输出a_3，这是另一个向量。第3层为了从a_2到a_3所做的计算是什么？如果它有三个神经元或我们称之为三个隐藏单元，那么它有参数w_1、b_1、w_2、b_2和w_3、b_3，它计算a_1等于w_1的Sigmoid函数与该层的输入点积加b_1，它计算a_2等于w_2的Sigmoid函数与a_2（该层的输入）点积加b_2，以此类推得到a_3。然后该层的输出是包含a_1、a_2和a_3的向量。同样，按照惯例，如果我们想更明确地表示所有这些都是与第3层相关联的量，那么我们在这里添加所有这些上标方括号3，以表示这些参数w和b是与第3层中的神经元相关联的参数，这些激活是与第3层的激活。注意，这里的这个项是w_1上标方括号3，意味着与第3层相关联的参数。与上标方括号2的a点积，这是第2层的输出，成为第3层的输入。这就是为什么这里有a_3，因为它是第3层的参数关联器。点积，那里有a_2，因为它是第2层的输出。现在，让我们快速检查一下我们对此的理解。我将隐藏与第二个神经元相关联的上标和下标，而不倒带这个视频，如果你想的话可以倒带，但我希望你不要。但不倒带这个视频，你能够思考这个方程中缺少的上标和下标是什么并自己填写吗？一旦你看完视频结束测验，看看你能否弄清楚这个方程的适当上标和下标是什么。回顾一下，a_3是与第3层第二个神经元相关联的激活，因此，这个a_2是与第三层相关联的参数。对于第二个神经元，这是a_2，与上面相同，然后加上b_3。希望这有意义。这只是该方程对于任意第0层和任意单元j的更一般形式，即层l、单元j的激活输出，如a32，那将是应用于这一项的Sigmoid函数，这是层l的波向量，例如第3层的第j个单元，所以上面例子中又有a_2，所以那与一个激活值点积。注意，这不是l，这是l减1，像上面的a_2，因为你正在与前一层输出的点积，然后加上b，该层该单元j的参数。这给你层l单元j的激活，其中方括号l中的上标表示层l，下标j表示单元j。在构建神经网络时，单元j指的是第j个神经元，所以我们稍微互换使用这些术语，其中每个单元是层中的单个神经元。这里的G是Sigmoid函数。在神经网络的上下文中，g有另一个名称，也被称为激活函数，因为g输出这个激活值。当我说激活函数时，我指的是这里的这个函数g。到目前为止，你见过的唯一激活函数是Sigmoid函数，但下周，我们将看看其他函数，然后Sigmoid函数可以被插入代替g的位置。激活函数只是输出这些激活值的函数。只是最后一个符号。为了使所有这些符号一致，我还将给输入向量X另一个名称，即a_0，这样，相同的方程也适用于第一层，当l等于1时，第一层的激活，即a_1，将是Sigmoid乘以权重与a_0的点积，这只是这个输入特征向量X。有了这个符号，你现在知道如何计算神经网络中任何层的激活值，作为参数以及前一层的激活的函数。你现在知道如何在给定前一层的激活的情况下计算任何层的激活。让我们将其放入神经网络的推理算法中。换句话说，如何让神经网络做出预测。让我们在下一个视频中看看。

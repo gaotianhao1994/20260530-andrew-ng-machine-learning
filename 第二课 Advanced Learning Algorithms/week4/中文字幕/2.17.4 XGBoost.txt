@@ -1,0 +1,386 @@
+# XGBoost 极端梯度提升
+
+## 英文原文
+
+Over the years, machine learning researchers have come up with a lot of different ways to build decision trees and decision tree ensembles. Today by far the most commonly used way or implementation of decision tree ensembles or decision trees there's an algorithm called XGBoost. It runs quickly, the open source implementations are easily used, has also been used very successfully to win many machine learning competitions as well as in many commercial applications. Let's take a look at how XGBoost works.
+
+## 中文翻译
+
+### 知识点：XGBoost简介
+
+**是什么？**
+XGBoost（Extreme Gradient Boosting，极端梯度提升）是目前最流行的决策树集成算法。
+
+**为什么流行？**
+- 运行速度快
+- 开源实现易用
+- 在竞赛中表现优异
+- 商业应用广泛
+
+**追问：为什么叫"极端"？**
+- 极端优化的实现
+- 高效的计算
+- 强大的正则化
+
+## 英文原文
+
+There's a modification to the bagged decision tree algorithm that we saw in the last video that can make it work much better. Here again, is the algorithm that we had written down previously. Given the training set to size M, you repeat B times, use sampling with replacement to create a new training set of size M and then train the decision tree on the new data set.
+
+## 中文翻译
+
+### 知识点：回顾Bagged Trees
+
+**Bagged Trees算法：**
+```
+for b = 1 to B:
+    1. 有放回采样创建新训练集
+    2. 训练决策树
+```
+
+**问题：**
+- 每棵树独立训练
+- 没有利用之前树的信息
+- 可能重复犯相同错误
+
+**追问：为什么独立训练不是最优？**
+- 没有学习之前的错误
+- 效率不高
+- 可以做得更好
+
+## 英文原文
+
+And so the first time through this loop, we may create a training set like that and train a decision tree like that. But here's where we're going to change the algorithm, which is every time through this loop, other than the first time, that is the second time, third time and so on. When sampling rather than choosing each of the training examples with equal probability, we're going to choose examples with higher probability that the ensemble of trees from the trees we've built so far still gets wrong.
+
+## 中文翻译
+
+### 知识点：Boosting的核心思想
+
+**关键改进：**
+不再均匀采样，而是**优先采样之前树分类错误的样本**。
+
+**算法改进：**
+```
+for b = 1 to B:
+    if b == 1:
+        均匀采样
+    else:
+        优先采样之前分类错误的样本
+    训练决策树
+```
+
+**为什么？**
+- 关注"困难"样本
+- 针对性学习
+- 提高整体性能
+
+**追问：为什么关注错误样本？**
+- 正确分类的样本已经处理好了
+- 错误样本需要更多关注
+- 针对性改进
+
+## 英文原文
+
+But the second time through this loop, instead of picking from all examples of equal probability with one over M probability, let's make it more likely that will pick examples that the previously trained trees misclassified or that the previously trained trees do poorly on.
+
+## 中文翻译
+
+### 知识点：加权采样
+
+**是什么？**
+给不同样本分配不同的采样概率，错误分类的样本概率更高。
+
+**概率分配：**
+- 正确分类样本：较低概率
+- 错误分类样本：较高概率
+
+**为什么？**
+- 让新树关注困难样本
+- 逐步提高准确率
+- 类似"刻意练习"
+
+## 英文原文
+
+In training and education, there's an idea called deliberate practice. For example, if you're learning to play the piano and you're trying to master a piece on the piano rather than practicing the entire say five minute piece over and over, which is quite time consuming. If you instead play the piece and then focus your attention on just the parts of the piece that you aren't yet playing that well in practice those smaller parts over and over. Then that turns out to be a more efficient way for you to learn to play the piano well.
+
+## 中文翻译
+
+### 知识点：刻意练习类比
+
+**是什么？**
+刻意练习是指有针对性地练习薄弱环节，而不是重复练习已掌握的部分。
+
+**钢琴学习类比：**
+- 低效：重复练习整首曲子
+- 高效：专注练习困难片段
+
+**应用于机器学习：**
+- 低效：均匀采样所有样本
+- 高效：专注困难样本
+
+**追问：为什么刻意练习更高效？**
+- 时间用在刀刃上
+- 快速弥补短板
+- 避免无效重复
+
+## 英文原文
+
+And so this idea of boosting is similar. We're going to look at the decision trees, we've trained so far and look at what we're still not yet doing well on. And then when building the next decision tree, we're going to focus more attention on the examples that we're not yet doing well. So rather than looking at all the training examples, we focus more attention on the subset of examples we're not yet doing well on and get the new decision tree, the next decision tree in our ensemble to try to do well on them.
+
+## 中文翻译
+
+### 知识点：Boosting（提升）
+
+**是什么？**
+Boosting是一种集成方法，每棵新树都专注于纠正之前树的错误。
+
+**过程：**
+1. 训练第1棵树
+2. 找出分类错误的样本
+3. 训练第2棵树，重点关注错误样本
+4. 重复...
+
+**为什么叫"提升"？**
+- 每棵树提升整体性能
+- 逐步改进
+- 越来越好
+
+## 英文原文
+
+And this is the idea behind boosting and it turns out to help the learning algorithm learn to do better more quickly. So in detail, we will look at this tree that we have just built and go back to the original training set. Notice that this is the original training set, not one generated through sampling replacement. And we'll go through all ten examples and look at what this learned decision tree predicts on all ten examples.
+
+## 中文翻译
+
+### 知识点：Boosting详细过程
+
+**步骤：**
+1. 用当前树预测所有训练样本
+2. 标记正确/错误分类
+3. 调整采样权重
+4. 训练下一棵树
+
+**关键点：**
+- 使用原始训练集评估
+- 不是采样后的训练集
+- 准确评估当前性能
+
+## 英文原文
+
+So this fourth most column are their predictions and put a checkmark across next to each example, depending on whether the tree's classification was correct or incorrect. So what we'll do in the second time through this loop is we will sort of use sampling with replacement to generate another training set of ten examples. But every time we pick an example from these ten will give a higher chance of picking from one of these three examples that were still misclassifying.
+
+## 中文翻译
+
+### 知识点：权重调整示例
+
+**示例：**
+| 样本 | 真实标签 | 预测 | 结果 |
+|-----|---------|-----|------|
+| 1   | 猫      | 猫  | ✓    |
+| 2   | 猫      | 猫  | ✓    |
+| 3   | 狗      | 猫  | ✗    |
+| ... | ...     | ... | ...  |
+
+**采样权重调整：**
+- 正确样本：权重低
+- 错误样本：权重高
+
+**为什么？**
+- 让新树看到更多错误样本
+- 学习纠正这些错误
+- 逐步提高准确率
+
+## 英文原文
+
+And so this focuses the second decision tree's attention via a process like deliberate practice on the examples that the algorithm is still not yet doing that well. And the boosting procedure will do this for a total of B times where on each iteration, you look at what the ensemble of trees for trees 1, 2 up through (b-1), are not yet doing that well on. And when you're building tree number b, you will then have a higher probability of picking examples that the ensemble of the previously sample trees is still not yet doing well on.
+
+## 中文翻译
+
+### 知识点：迭代过程
+
+**完整流程：**
+```
+for b = 1 to B:
+    1. 根据之前树的表现调整采样权重
+    2. 加权采样生成训练集
+    3. 训练第b棵树
+    4. 评估当前集成效果
+```
+
+**每轮迭代：**
+- 关注之前集成表现差的样本
+- 新树针对性学习
+- 整体性能提升
+
+**追问：为什么迭代有效？**
+- 每轮解决部分问题
+- 剩余问题越来越少
+- 最终达到高准确率
+
+## 英文原文
+
+The mathematical details of exactly how much to increase the probability of picking this versus that example are quite complex, but you don't have to worry about them in order to use boosted tree implementations. And of different ways of implementing boosting the most widely used one today is XGBoost, which stands for extreme gradient boosting, which is an open source implementation of boosted trees that is very fast and efficient.
+
+## 中文翻译
+
+### 知识点：XGBoost的优势
+
+**数学细节：**
+- 权重计算公式复杂
+- 涉及梯度下降
+- 但使用时无需关心
+
+**XGBoost特点：**
+- 极端优化的实现
+- 速度快、效率高
+- 开源易用
+
+**为什么不需要关心细节？**
+- 库已封装好
+- 只需调用API
+- 专注于应用
+
+## 英文原文
+
+XGBoost also has a good choice of the default splitting criteria and criteria for when to stop splitting. And one of the innovations in XGBoost is that it also has built in regularization to prevent overfitting, and in machine learning competitions such as a widely used competition site called Kaggle. XGBoost is often a highly competitive algorithm.
+
+## 中文翻译
+
+### 知识点：XGBoost的技术创新
+
+**关键特性：**
+1. **好的默认参数**
+   - 分裂准则
+   - 停止条件
+
+2. **内置正则化**
+   - 防止过拟合
+   - 提高泛化能力
+
+3. **竞赛表现优异**
+   - Kaggle竞赛常用
+   - 经常获得好名次
+
+**追问：什么是正则化？**
+- 限制模型复杂度
+- 防止过拟合
+- 提高泛化能力
+
+## 英文原文
+
+In fact, XGBoost and deep learning algorithms seem to be the two types of algorithms that win a lot of these competitions. And one technical note, rather than doing sampling with replacement XGBoost actually assigns different weights to different training examples. So it doesn't actually need to generate a lot of randomly chosen training sets and this makes it even a little bit more efficient than using a sampling with replacement procedure.
+
+## 中文翻译
+
+### 知识点：XGBoost的技术细节
+
+**权重 vs 采样：**
+- 传统方法：有放回采样
+- XGBoost：直接使用权重
+
+**为什么更高效？**
+- 不需要生成多个训练集
+- 直接在原始数据上加权
+- 减少计算开销
+
+**追问：为什么权重方法更快？**
+- 避免重复采样
+- 减少内存使用
+- 计算更直接
+
+## 英文原文
+
+But the intuition that you saw on the previous slide is still correct in terms of how XGBoost is choosing examples to focus on. The details of XGBoost are quite complex to implement, which is why many practitioners will use the open source libraries that implement XGBoost.
+
+## 中文翻译
+
+### 知识点：实践建议
+
+**核心直觉：**
+- 关注困难样本
+- 逐步提升性能
+
+**实现建议：**
+- 使用开源库
+- 不要自己实现
+- 专注于应用
+
+**为什么？**
+- 实现复杂
+- 开源库优化好
+- 避免重复造轮子
+
+## 英文原文
+
+You'll see and get your practice in detail using XGBoost yourself in this week's practice labs. But very briefly, this is all you need to do in order to use XGBoost, you will import the XGBoost library as follows and initialize a model as an XGBoost classifier. Further model and then finally, this allows you to make predictions using this boosted decision trees algorithm.
+
+## 中文翻译
+
+### 知识点：XGBoost使用示例
+
+**代码示例（分类）：**
+```python
+import xgboost as xgb
+
+# 创建模型
+model = xgb.XGBClassifier()
+
+# 训练
+model.fit(X_train, y_train)
+
+# 预测
+predictions = model.predict(X_test)
+```
+
+**关键步骤：**
+1. 导入库
+2. 创建模型
+3. 训练
+4. 预测
+
+## 英文原文
+
+I hope you have fun playing with this in this week's practice labs and they also find this algorithm useful for many applications that you may build in the future. Or alternatively, if you want to use XGBoost for regression rather than for classification, then this line here just becomes XGBRegressor and the rest of the code works similarly.
+
+## 中文翻译
+
+### 知识点：回归任务
+
+**回归示例：**
+```python
+import xgboost as xgb
+
+# 创建回归模型
+model = xgb.XGBRegressor()
+
+# 训练
+model.fit(X_train, y_train)
+
+# 预测
+predictions = model.predict(X_test)
+```
+
+**区别：**
+- 分类：XGBClassifier
+- 回归：XGBRegressor
+
+**追问：什么时候用XGBoost？**
+- 表格数据
+- 需要高准确率
+- 特征工程后
+
+## 英文原文
+
+So that's it for the XGBoost algorithm. We have just one last video for this week and for this course where we'll wrap up and also talk about when should you use a decision tree versus maybe use a neural network. Let's go on to the last and final video of this week.
+
+## 中文翻译
+
+### 知识点：小结
+
+**XGBoost总结：**
+- 最流行的决策树集成算法
+- 使用Boosting思想
+- 关注困难样本
+- 在竞赛和商业中表现优异
+
+**下一步：**
+- 学习决策树 vs 神经网络的选择
+- 根据问题选择合适算法

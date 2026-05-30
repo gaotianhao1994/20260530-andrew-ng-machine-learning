@@ -1,0 +1,55 @@
+Now let's dive more deeply
+现在让我们更深入地
+in gradient descent to gain better intuition about what it's doing and why
+研究梯度下降，以更好地了解它在做什么以及为什么
+it might make sense. Here's the gradient
+它可能有意义。这是你在上一个视频中看到的
+descent algorithm that you saw in the
+previous video. As a reminder, this variable, this Greek symbol Alpha,
+梯度下降算法。作为提醒，这个变量，这个希腊符号 Alpha，
+is the learning rate. The learning rate controls
+是学习率。学习率控制
+how big of a step you take when updating the model's
+你在更新模型参数 w 和 b 时迈出的步子有多大。
+parameters, w and b. This term here, this d over dw, this is a derivative term. By convention in math, this d is written with
+这里的这个项，这个 d over dw，这是一个导数项。按照数学惯例，这个 d 用
+this funny font here. In case anyone watching
+这里这种有趣的字体写成。如果观看此内容的任何人
+this has PhD in math or is an expert in
+拥有数学博士学位或是多变量微积分专家，
+multivariate calculus, they may be wondering,
+他们可能会想，
+that's not the derivative, that's the partial derivative.
+那不是导数，那是偏导数。
+Yes, they be right. But for the purposes of implementing a machine
+是的，他们是对的。但为了实现机器
+learning algorithm, I'm just going to
+学习算法的目的，我只是要
+call it derivative. Don't worry about these
+称它为导数。不要担心这些
+little distinctions. What we're going to focus on now is get more intuition about what this learning rate
+小区别。我们现在要关注的是获得更多关于这个学习率
+and what this derivative are doing and why when
+和这个导数在做什么以及为什么当
+multiplied together like this, it results in updates
+像这样相乘时，它会导致对参数 w 和 b 的更新
+to parameters w and b. That makes sense. In order
+是有意义的。为了
+to do this let's use a slightly simpler
+做到这一点，让我们使用一个稍微简单的
+example where we work on minimizing
+例子，我们只最小化
+just one parameter. Let's say that you have
+一个参数。假设你有
+a cost function J of just one parameter w
+一个只有一个参数 w 的代价函数 J，
+with w is a number. This means the gradient
+其中 w 是一个数字。这意味着梯度
+descent now looks like this. W is updated to w minus
+下降现在看起来像这样。W 被更新为 w 减去
+the learning rate Alpha times d over dw
+学习率 Alpha 乘以 d over dw
+of J of w. You're trying to minimize the
+of J of w。你试图通过调整参数 w 来最小化
+cost by adjusting the parameter w. This is like our previous example where
+代价。这就像我们之前的例子，我们暂时将 b 设置为等于 0，有一个参数 w 而不是两个，你可以看代价函数 j 的二维图，而不是三维图。让我们看看梯度下降在函数 J of w 上做什么。这里横轴是参数 w，纵轴是代价 j of w。现在让我们用 w 的某个起始值初始化梯度下降。让我们在这个位置初始化它。想象你从函数 J 上的这个点开始，梯度下降要做的是它将把 w 更新为 w 减去学习率 Alpha 乘以 d over dw of J of w。让我们看看这里的这个导数项意味着什么。一种思考这条线上这一点的导数的方法是画一条切线，这是一条在该点接触这条曲线的直线。事实上，这条线的斜率是函数 j 在这一点的导数。为了得到斜率，你可以像这样画一个小三角形。如果你计算这个三角形的高度除以宽度，那就是斜率。例如，这个斜率可能是 2 除以 1，例如，当切线指向右上方时，斜率是正的，这意味着这个导数是一个正数，所以大于 0。更新后的 w 将是 w 减去学习率乘以某个正数。学习率总是一个正数。如果你取 w 减去一个正数，你最终得到一个新的 w 值，它更小。在图表上，你向左移动，你在减小 w 的值。你可能会注意到，如果你的目标是降低代价 J，这是正确的做法，因为当我们在这条曲线上向左移动时，代价 j 降低，你正在接近 J 的最小值，它在这里。到目前为止，梯度下降似乎在做正确的事情。现在，让我们看另一个例子。让我们取上面相同的函数 j of w，现在假设你在不同的位置初始化梯度下降。比如说通过选择一个在左边这里的 w 的起始值。那是函数 j 的这个点。现在，导数项，记住是 d over dw of J of w，当我们看这里这一点的切线时，这条线的斜率是 J 在这一点的导数。但这条切线向右下方倾斜。这条向右下方倾斜的线有一个负斜率。换句话说，J 在这一点的导数是一个负数。例如，如果你画一个三角形，那么像这样的高度是负 2，宽度是 1，斜率是负 2 除以 1，即负 2，这是一个负数。当你更新 w 时，你得到 w 减去学习率乘以一个负数。这意味着你从 w 中减去一个负数。但减去一个负数意味着加上一个正数，所以你最终增加了 w。因为减去一个负数与给 w 加上一个正数相同。这一步梯度下降导致 w 增加，这意味着你在图表上向右移动，你的代价 J 已经降低到这里。同样，看起来梯度下降正在做一些合理的事情，它让你更接近最小值。希望这最后两个例子展示了导数项正在做什么的一些直觉，以及为什么这个梯度下降改变 w 让你更接近最小值。我希望这个视频让你了解了为什么梯度下降中的导数项是有意义的。梯度下降算法中的另一个关键量是学习率 Alpha。你如何选择 Alpha？如果它太小会发生什么，或者如果它太大会发生什么？在下一个视频中，让我们更深入地看看参数 Alpha，以帮助建立关于它做什么的直觉，以及如何为你的梯度下降实现选择一个好的 Alpha 值。

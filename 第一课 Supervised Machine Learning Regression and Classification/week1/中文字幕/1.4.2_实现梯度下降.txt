@@ -1,0 +1,233 @@
+Let's take a look at
+让我们看看
+how you can actually implement the gradient
+你如何实际实现梯度
+descent algorithm. Let me write down the
+下降算法。让我写下
+gradient descent algorithm. Here it is. On each step, w, the parameter, is updated to the
+梯度下降算法。这里是。在每一步，w，参数，被更新为
+old value of w minus Alpha times this term d/dw of the cos function J of wb. What this expression
+w 的旧值减去 Alpha 乘以这个项 d/dw of the cos function J of wb。这个表达式
+is saying is, after your parameter w by
+说的是，通过
+taking the current value of w and adjusting it
+取 w 的当前值并调整它
+a small amount, which is this expression
+一个小量，即右边的这个表达式，
+on the right, minus Alpha times
+减去 Alpha 乘以
+this term over here. If you feel like there's a lot going on in this equation, it's okay, don't worry about it. We'll unpack it together. First, this equal notation here. Now, since I said
+这里的这个项。如果你觉得这个方程里有很多东西，没关系，不用担心。我们将一起拆解它。首先，这里的这个等号符号。现在，既然我说
+we're assigning w a value using this equal sign, so in this context, this equal sign is the
+我们使用这个等号为 w 赋值，所以在这个上下文中，这个等号是
+assignment operator. Specifically, in this context, if you write code
+赋值运算符。具体来说，在这个上下文中，如果你编写代码
+that says a equals c, it means take the value c and
+说 a equals c，这意味着取值 c 并
+store it in your computer, in the variable a. Or if you write a
+将其存储在你的计算机中，在变量 a 中。或者如果你写 a
+equals a plus 1, it means set the value of
+equals a plus 1，这意味着将 a 的值设置为等于 a 加 1，或将 a 的值增加一。
+a to be equal to a plus 1, or increments the
+value of a by one. The assignment
+赋值
+operator encoding is different than truth
+运算符编码不同于数学中的真值
+assertions in mathematics. Where if I write a equals c, I'm asserting, that is, I'm claiming that the values of a and c are equal
+断言。如果我写 a equals c，我在断言，即我声称 a 和 c 的值彼此相等。
+to each other. Hopefully, I will never write
+希望我永远不会写
+a truth assertion a equals a plus 1 because that just
+一个真值断言 a equals a plus 1，因为那根本
+can't possibly be true. In Python and in other
+不可能是真的。在 Python 和其他
+programming languages, truth assertions are sometimes
+编程语言中，真值断言有时
+written as equals equals, so you may see oh, that says a equals
+写成 equals equals，所以你可能会看到哦，那说 a equals
+equals c if you're testing whether a is equal
+equals c，如果你正在测试 a 是否等于
+to c. But in math notation, as we conventionally use it, like in these videos, the equal sign can be used for either assignments or
+c。但在数学符号中，正如我们通常使用的那样，像在这些视频中，等号可以用于赋值或
+for truth assertion. I try to make sure I was clear when I write an equal sign, whether we're assigning
+真值断言。我尝试确保当我写等号时我很清楚，我们是在给变量赋值，
+a value to a variable, or whether we're
+还是我们正在
+asserting the truth of the equality of two values. Now, this dive more deeply into what the symbols
+断言两个值相等的真实性。现在，让我们更深入地了解这个方程中符号的含义。
+in this equation means. The symbol here is the
+这里的符号是
+Greek alphabet Alpha. In this equation, Alpha is
+希腊字母 Alpha。在这个方程中，Alpha 也被称为
+also called the learning rate. The learning rate is usually
+学习率。学习率通常是
+a small positive number between 0 and 1 and it
+一个介于 0 和 1 之间的小正数，它
+might be say, 0.01. What Alpha does is, it basically controls how big of a step you take downhill. If Alpha is very large, then that corresponds to a very aggressive gradient
+可能是比如说 0.01。Alpha 做的是，它基本上控制你下山时迈出的步子有多大。如果 Alpha 非常大，那么这对应于一个非常激进的梯度
+descent procedure where you're trying to
+下降过程，你试图
+take huge steps downhill. If Alpha is very small, then you'd be taking small
+迈出巨大的步伐下山。如果 Alpha 非常小，那么你会迈出小的
+baby steps downhill. We'll come back later to
+小步下山。我们稍后会回来
+dive more deeply into how to choose a good
+更深入地探讨如何选择一个好的
+learning rate Alpha. Finally, this term here, that's the derivative term
+学习率 Alpha。最后，这里的这个项，是代价函数 J 的导数项。
+of the cost function J. Let's not worry
+让我们现在不要担心
+about the details of this derivative right now. But later on, you'll get to see more about the
+这个导数的细节。但稍后，你将看到更多关于
+derivative term. But for now, you can think of this derivative term that I drew a magenta box around
+导数项的内容。但目前，你可以将我画了洋红色框的这个导数项
+as telling you in which direction you want
+看作是告诉你你想朝哪个方向
+to take your baby step. In combination with the
+迈出你的小步。与
+learning rate Alpha, it also determines the size of the steps you want
+学习率 Alpha 结合，它也决定了你想要迈出的步子的大小
+to take downhill. Now, I do want to mention that derivatives come from calculus. Even if you aren't familiar with calculus, don't worry about it. Even without knowing
+下山。现在，我确实想提到导数来自微积分。即使你不熟悉微积分，也不要担心。即使不知道
+any calculus, you'd be able to figure
+任何微积分，你也能在这个视频和
+out all you need to know about this
+下一个视频中弄清楚你需要知道的关于这个
+derivative term in this video and the
+导数项的所有内容。
+next. One more thing. Remember your model
+还有一件事。记住你的模型
+has two parameters, not just w, but also b. You also have an
+有两个参数，不仅仅是 w，还有 b。你也有一个
+assignment operations update the parameter b
+赋值操作来更新参数 b，
+that looks very similar. b is assigned the
+看起来非常相似。b 被赋予
+old value of b minus the learning rate Alpha times this slightly different
+b 的旧值减去学习率 Alpha 乘以这个稍微不同的
+derivative term, d/db of J of wb. Remember in the graph
+导数项，d/db of J of wb。记住在表面图的图表中，你正在迈出小步直到到达山谷的底部，
+of the surface plot where you're taking baby steps until you get to the
+bottom of the value, well, for the gradient
+那么对于梯度
+descent algorithm, you're going to repeat these two update steps until
+下降算法，你将重复这两个更新步骤直到
+the algorithm converges. By converges, I mean that you reach the point at a
+算法收敛。收敛是指你到达局部最小值的点，参数 w 和 b 不再随着你迈出的每个额外步骤而变化太多。
+local minimum where the parameters w and b no longer change much with each
+additional step that you take. Now, there's one
+现在，还有一个
+more subtle detail about how to correctly in
+关于如何正确实现梯度下降的更微妙的细节，你要更新
+semantic gradient descent, you're going to update
+两个参数，w 和 b。这个更新对
+two parameters, w and b. This update takes place for
+两个参数 w 和 b 都发生。一个重要的细节是
+both parameters, w and b. One important detail is
+对于梯度下降，
+that for gradient descent, you want to simultaneously
+你想要同时
+update w and b, meaning you want to update both parameters
+更新 w 和 b，这意味着你想同时更新两个参数。
+at the same time. What I mean by that, is
+我的意思是，
+that in this expression, you're going to update w
+在这个表达式中，你要更新 w
+from the old w to a new w, and you're also updating b from its oldest value to
+从旧的 w 到新的 w，你也在更新 b 从其最旧的值到
+a new value of b. The way to implement this is
+b 的新值。实现这个的方法是
+to compute the right side, computing this
+计算右边，计算 w 和 b 的这个
+thing for w and b, and simultaneously
+东西，并同时
+at the same time, update w and b to
+在同一时间，将 w 和 b 更新为
+the new values. Let's take a look
+新值。让我们看看
+at what this means. Here's the correct
+这意味着什么。这是正确
+way to implement gradient descent which does
+实现梯度下降的方法，它进行同时更新。
+a simultaneous update. This sets a variable temp_w
+这设置一个变量 temp_w
+equal to that expression, which is w minus that term here. There's also a set in another
+等于那个表达式，即 w 减去这里的那个项。还有另一个
+variable temp_b to that, which is b minus that term. You compute both for hand
+变量 temp_b 设置为那个，即 b 减去那个项。你计算两边，两个更新，
+sides, both updates, and store them into
+并将它们存储到
+variables temp_w and temp_b. Then you copy the value
+变量 temp_w 和 temp_b 中。然后你复制 temp_w 的值
+of temp_w into w, and you also copy the
+到 w 中，你也复制
+value of temp_b into b. Now, one thing you may
+temp_b 的值到 b 中。现在，你可能
+notice is that this value of w is from the for
+注意到这个 w 的值来自 w 被更新之前。
+w gets updated. Here, I noticed that
+这里，我注意到
+the pre-update w is where it goes into the
+更新前的 w 进入这里的
+derivative term over here. In contrast, here is an incorrect implementation of gradient descent that does
+导数项。相比之下，这是一个不正确的梯度下降实现，它不
+not do a simultaneous update. In this incorrect
+进行同时更新。在这个不正确的
+implementation, we compute temp_w, same as before, so
+实现中，我们计算 temp_w，与之前相同，所以
+far that's okay. Now here's where things
+到目前为止还可以。现在这里的事情
+start to differ. We then update w
+开始不同。我们然后更新 w
+with the value in temp_w before calculating
+使用 temp_w 中的值，在计算
+the new value for the other parameter to be. Next, we calculate temp_b
+另一个参数 be 的新值之前。接下来，我们计算 temp_b
+as b minus that term here, and finally, we update b
+为 b 减去这里的那个项，最后，我们更新 b
+with the value in temp_b. The difference between
+使用 temp_b 中的值。右边和左边
+the right-hand side and the left-hand side
+实现之间的区别是，如果你看这里，
+implementations is that if you look over here, this w has already been
+这个 w 已经被
+updated to this new value, and this is updated
+更新为这个新值，这是更新后的
+w that actually goes into the cost
+w 实际上进入代价
+function j of w, b. It means that this term here
+函数 j of w, b。这意味着右边的这个项
+on the right is not the same as this term over here
+与你在左边看到的这个项不同。
+that you see on the left. That also means
+这也意味着
+this temp_b term on the right is not quite the same as the temp b
+右边的这个 temp_b 项与左边的 temp b
+term on the left, and thus this updated value for b on the right is not the same as this updated value for
+项不太相同，因此右边 b 的更新值与左边
+variable b on the left. The way that gradient descent
+变量 b 的更新值不同。梯度下降
+is implemented in code, it actually turns out to be
+在代码中实现的方式，实际上结果是
+more natural to implement it the correct way with
+用同时更新的正确方式实现更自然。
+simultaneous updates. When you hear someone talk
+当你听到有人谈论
+about gradient descent, they always mean the
+梯度下降时，他们总是指你执行参数的同时更新的
+gradient descents where you perform a simultaneous
+梯度下降。
+update of the parameters. If however, you were to implement
+然而，如果你要实现
+non-simultaneous update, it turns out it will probably
+非同时更新，结果可能
+work more or less anyway. But doing it this way isn't really the correct
+无论如何都会或多或少地工作。但这样做并不是正确的
+way to implement it, is actually some other algorithm with different properties. I would advise you
+实现方式，实际上是一些具有不同性质的其他算法。我建议你
+to just stick to the correct
+只坚持正确的
+simultaneous update and not use this incorrect
+同时更新，不要使用右边这个不正确的
+version on the right. That's gradient descent. In the next video, we'll go into details of the derivative term which
+版本。这就是梯度下降。在下一个视频中，我们将详细讨论你在这个视频中看到的导数项，但我们并没有真正详细讨论。导数是微积分的一部分，再次强调，如果你不熟悉微积分，不要担心。你根本不需要知道微积分就可以完成这门课程或这个专项课程，你有所有你需要的信息来实现梯度下降。接下来在下一个视频中，我们将一起讨论导数，你将获得能够自己实现和应用梯度下降所需的直觉和知识。我认为这将是一件令人兴奋的事情，让你知道如何实现。让我们继续下一个视频看看如何做到这一点。

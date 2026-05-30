@@ -1,0 +1,149 @@
+# Measuring Purity 测量纯度
+
+## 英文原文
+
+In this video, we'll look at the way of measuring the purity of a set of examples. If the examples are all cats of a single class then that's very pure, if it's all not cats that's also very pure, but if it's somewhere in between how do you quantify how pure is the set of examples?
+
+## 中文翻译
+
+### 知识点：纯度的概念
+
+**是什么？**
+纯度衡量一组样本中类别的一致程度。
+
+**为什么？**
+- 全是猫 → 高纯度
+- 全是狗 → 高纯度
+- 一半猫一半狗 → 低纯度
+
+**追问：为什么需要量化纯度？**
+- 决策树需要选择最佳分裂
+- 纯度提高意味着分类效果更好
+- 需要数学方法比较不同分裂
+
+## 英文原文
+
+Let's take a look at the definition of entropy, which is a measure of the impurity of a set of data. Given a set of six examples like this, we have three cats and three dogs, let's define p_1 to be the fraction of examples that are cats, that is, the fraction of examples with label one, that's what the subscript one indicates. p_1 in this example is equal to 3/6.
+
+## 中文翻译
+
+### 知识点：熵的定义
+
+**符号：**
+- p₁：正类（猫）的比例
+- p₀ = 1 - p₁：负类（狗）的比例
+
+**例子：**
+- 3只猫 + 3只狗 → p₁ = 3/6 = 0.5
+
+**为什么？**
+p₁表示样本中正类的比例，是计算熵的基础。
+
+## 英文原文
+
+We're going to measure the impurity of a set of examples using a function called the entropy which looks like this. The entropy function is conventionally denoted as capital H of this number p_1 and the function looks like this curve over here where the horizontal axis is p_1, the fraction of cats in the sample, and the vertical axis is the value of the entropy.
+
+## 中文翻译
+
+### 知识点：熵函数
+
+**定义：**
+$$H(p_1) = -p_1\log_2(p_1) - p_0\log_2(p_0)$$
+
+或等价地：
+$$H(p_1) = -p_1\log_2(p_1) - (1-p_1)\log_2(1-p_1)$$
+
+**性质：**
+- 当p₁ = 0.5时，熵最大 = 1
+- 当p₁ = 0或p₁ = 1时，熵最小 = 0
+- 对称函数
+
+**为什么？**
+- 熵衡量不确定性
+- 50-50混合最不确定
+- 全是同一类最确定
+
+## 英文原文
+
+In this example where p_1 is 3/6 or 0.5, the value of the entropy of p_1 would be equal to one. You notice that this curve is highest when your set of examples is 50-50, so it's most impure as an impurity of one or with an entropy of one when your set of examples is 50-50, whereas in contrast if your set of examples was either all cats or not cats then the entropy is zero.
+
+## 中文翻译
+
+### 知识点：熵的计算示例
+
+**示例1：3猫 + 3狗**
+- p₁ = 0.5
+- H(0.5) = 1（最大熵）
+
+**示例2：5猫 + 1狗**
+- p₁ = 5/6 ≈ 0.83
+- H(0.83) ≈ 0.65
+
+**示例3：6猫 + 0狗**
+- p₁ = 1
+- H(1) = 0（最小熵）
+
+**为什么？**
+- 熵越高，数据越"混乱"
+- 熵越低，数据越"纯净"
+
+## 英文原文
+
+Let's just go through a few more examples to gain further intuition about entropy and how it works. Here's a different set of examples with five cats and one dog, so p_1 the fraction of positive examples, a fraction of examples labeled one is 5/6 and so p_1 is about 0.83. If you read off that value at about 0.83 we find that the entropy of p_1 is about 0.65.
+
+## 中文翻译
+
+### 知识点：更多熵的计算示例
+
+**示例4：2猫 + 4狗**
+- p₁ = 2/6 ≈ 0.33
+- H(0.33) ≈ 0.92
+
+**示例5：0猫 + 6狗**
+- p₁ = 0
+- H(0) = 0
+
+**规律：**
+- 越接近50-50，熵越高
+- 越接近0或1，熵越低
+
+## 英文原文
+
+One note on computing this function, if p_1 or p_0 is equal to 0 then an expression like this will look like 0log(0), and log(0) is technically undefined, it's actually negative infinity. But by convention for the purposes of computing entropy, we'll take 0log(0) to be equal to 0 and that will correctly compute the entropy as zero or as one to be equal to zero.
+
+## 中文翻译
+
+### 知识点：计算熵的注意事项
+
+**特殊情况：**
+当p₁ = 0或p₁ = 1时，会出现0log(0)的情况。
+
+**约定：**
+$$0 \cdot \log(0) = 0$$
+
+**为什么？**
+- 数学上log(0)未定义
+- 但极限意义下，0log(0) → 0
+- 这样计算熵的结果正确
+
+## 英文原文
+
+There are other functions that look like this, they go from zero up to one and then back down. For example, if you look in open source packages you may also hear about something called the Gini criteria, which is another function that looks a lot like the entropy function, and that will work well as well for building decision trees.
+
+## 中文翻译
+
+### 知识点：其他纯度度量
+
+**基尼系数（Gini Index）：**
+$$G(p_1) = 1 - p_1^2 - p_0^2 = 1 - p_1^2 - (1-p_1)^2$$
+
+**比较：**
+| 指标 | 公式 | 范围 |
+|------|------|------|
+| 熵 | -p₁log₂(p₁) - p₀log₂(p₀) | [0, 1] |
+| 基尼 | 1 - p₁² - p₀² | [0, 0.5] |
+
+**为什么？**
+- 两者形状相似
+- 都能衡量纯度
+- 熵更常用，基尼计算更快

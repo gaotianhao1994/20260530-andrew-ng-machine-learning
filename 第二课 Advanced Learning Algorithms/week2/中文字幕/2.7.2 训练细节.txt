@@ -1,0 +1,186 @@
+# Training Details 训练细节
+
+## 英文原文
+
+Let's look at some important details when training neural networks. These details can make a big difference in how well your model performs.
+
+## 中文翻译
+
+### 知识点：训练神经网络的关键细节
+
+**为什么重要？**
+- 细节决定训练成败
+- 影响模型收敛速度
+- 影响最终性能
+
+**主要内容：**
+1. 数据准备
+2. 参数初始化
+3. 训练监控
+4. 调试技巧
+
+## 英文原文
+
+First, let's talk about data preparation. Neural networks work best when the input features are on similar scales. This is because the optimization algorithm works better when all features have similar ranges. A common technique is normalization, where you subtract the mean and divide by the standard deviation.
+
+## 中文翻译
+
+### 知识点：数据归一化
+
+**是什么？**
+将特征缩放到相似的范围，通常使用标准化。
+
+**标准化公式：**
+$$x_{normalized} = \frac{x - \mu}{\sigma}$$
+
+其中：
+- μ：均值
+- σ：标准差
+
+**为什么需要归一化？**
+- 特征尺度不同会影响训练
+- 大尺度特征主导梯度
+- 归一化后优化更稳定
+
+**追问：不归一化会怎样？**
+- 收敛慢
+- 可能陷入局部最优
+- 需要更小的学习率
+
+## 英文原文
+
+Another important detail is weight initialization. If you initialize all weights to zero, all neurons will learn the same features. If you initialize weights too large, the activations can saturate. A common approach is Xavier initialization or He initialization.
+
+## 中文翻译
+
+### 知识点：权重初始化
+
+**问题：**
+- 全零初始化：所有神经元学习相同特征
+- 过大初始化：激活值饱和，梯度消失
+- 过小初始化：激活值过小，信号消失
+
+**解决方案：**
+
+| 初始化方法 | 公式 | 适用场景 |
+|-----------|------|---------|
+| Xavier | W ~ N(0, 1/n_in) | Sigmoid/Tanh |
+| He | W ~ N(0, 2/n_in) | ReLU |
+
+其中 n_in 是输入神经元数量。
+
+**为什么？**
+- 保持前向传播时激活值方差稳定
+- 保持反向传播时梯度方差稳定
+- 加速收敛
+
+## 英文原文
+
+During training, it's important to monitor the loss function. If the loss is decreasing, that's a good sign. If the loss is not decreasing, you might need to adjust the learning rate or check for bugs in your code.
+
+## 中文翻译
+
+### 知识点：监控训练过程
+
+**监控指标：**
+1. **训练损失**：应该持续下降
+2. **验证损失**：用于检测过拟合
+3. **准确率**：直观的性能指标
+
+**常见问题诊断：**
+
+| 现象 | 可能原因 | 解决方案 |
+|-----|---------|---------|
+| 损失不下降 | 学习率太小或代码错误 | 增大学习率或调试代码 |
+| 损失震荡 | 学习率太大 | 减小学习率 |
+| 训练损失下降但验证损失上升 | 过拟合 | 正则化、更多数据 |
+
+**追问：如何判断收敛？**
+- 损失变化很小
+- 验证性能稳定
+- 达到预设epoch数
+
+## 英文原文
+
+Another useful technique is to use a validation set to tune hyperparameters. You can try different values for learning rate, number of layers, number of units per layer, and choose the combination that works best on the validation set.
+
+## 中文翻译
+
+### 知识点：超参数调优
+
+**常见超参数：**
+- 学习率
+- 层数
+- 每层单元数
+- 正则化参数
+- Batch size
+
+**调优策略：**
+1. 网格搜索：尝试所有组合
+2. 随机搜索：随机采样组合
+3. 贝叶斯优化：智能搜索
+
+**为什么需要验证集？**
+- 不能用测试集调参
+- 验证集提供无偏估计
+- 避免信息泄露
+
+## 英文原文
+
+Finally, let's talk about debugging. If your model isn't working, try these steps:
+1. Check your data preprocessing
+2. Try a very small dataset and see if the model can overfit it
+3. Check the shapes of your tensors
+4. Print intermediate values to see if they make sense
+
+## 中文翻译
+
+### 知识点：调试技巧
+
+**调试步骤：**
+
+1. **检查数据预处理**
+   - 数据是否正确加载
+   - 归一化是否正确
+
+2. **过拟合小数据集**
+   - 取几个样本
+   - 模型应该能达到100%训练准确率
+   - 如果不能，说明代码有问题
+
+3. **检查张量形状**
+   - 每层输入输出维度
+   - 是否有维度不匹配
+
+4. **打印中间值**
+   - 激活值范围
+   - 梯度大小
+   - 是否有NaN或Inf
+
+**追问：为什么要过拟合小数据集？**
+- 验证模型学习能力
+- 如果小数据都学不好，大数据更不行
+- 快速发现代码问题
+
+## 英文原文
+
+These details may seem small, but they can make a big difference in your model's performance. Paying attention to these details will help you train better neural networks.
+
+## 中文翻译
+
+### 知识点：总结
+
+**训练细节清单：**
+
+| 方面 | 要点 |
+|-----|------|
+| 数据 | 归一化、检查格式 |
+| 初始化 | 使用Xavier或He初始化 |
+| 监控 | 跟踪损失和准确率 |
+| 调参 | 使用验证集选择超参数 |
+| 调试 | 过拟合小数据集验证代码 |
+
+**为什么重要？**
+- 细节决定成败
+- 避免常见错误
+- 提高训练效率

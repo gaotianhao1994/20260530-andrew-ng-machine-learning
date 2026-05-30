@@ -1,0 +1,103 @@
+In the last video,
+you saw how to implement forward
+prop in Python, but by hard coding lines of
+code for every single neuron. Let's now take a look at the more general implementation of forward prop in Python. Similar to the previous video, my goal in this video is to
+show you the code so that when you see it again
+in their practice lab, in the optional labs, you
+know how to interpret it. As we walk through this example, don't worry about taking notes on every
+single line of code. If you can read
+through the code and understand it, that's
+definitely enough. What you can do is write a function to implement
+a dense layer, that is a single layer
+of a neural network. I'm going to define
+the dense function, which takes as input the activation from
+the previous layer, as well as the parameters w and b for the neurons
+in a given layer. Using the example from
+the previous video, if layer 1 has three neurons, and if w_1 and w_2
+and w_3 are these, then what we'll do is stack all of these wave
+vectors into a matrix. This is going to be a
+two by three matrix, where the first column is the parameter w_1,1
+the second column is the parameter w_1, 2, and the third column
+is the parameter w_1,3. Then in a similar way, if you have parameters be, b_1,1 equals negative one, b_1,2 equals one, and so on, then we're going to stack
+these three numbers into a 1D array b as follows, negative one, one, two. What the dense function
+will do is take as inputs the activation
+from the previous layer, and a here could be a_0, which is equal to x, or the activation
+from a later layer, as well as the w parameters
+stacked in columns, like shown on the right, as well as the b parameters also stacked into a 1D array, like shown to the
+left over there. What this function
+would do is input a to activation from the
+previous layer and will output the activations
+from the current layer. Let's step through the
+code for doing this. Here's the code. First,
+units equals W.shape,1. W here is a two-by-three matrix, and so the number of
+columns is three. That's equal to the number
+of units in this layer. Here, units would
+be equal to three. Looking at the shape of w, is just a way of pulling
+out the number of hidden units or the number
+of units in this layer. Next, we set a to be an array of zeros with as many elements
+as there are units. In this example, we need to output three
+activation values, so this just initializes
+a to be zero, zero, zero, an array
+of three zeros. Next, we go through a for
+loop to compute the first, second, and third elements of a. For j in range units, so j goes from zero
+to units minus one. It goes from 0, 1, 2 indexing from zero
+and Python as usual. This command w equals
+W colon comma j, this is how you pull out the jth column of a
+matrix in Python. The first time
+through this loop, this will pull the
+first column of w, and so will pull out w_1,1. The second time
+through this loop, when you're computing the
+activation of the second unit, will pull out the second
+column corresponding to w_1, 2, and so on for the third
+time through this loop. Then you compute z using
+the usual formula, is a dot product between that parameter w and the activation that
+you have received, plus b, j. And then you compute
+the activation a, j, equals g sigmoid
+function applied to z. Three times through this
+loop and you compute it, the values for all three values of this vector of
+activation is a. Then finally you return a. What the dense
+function does is it inputs the activations
+from the previous layer, and given the parameters
+for the current layer, it returns the activations
+for the next layer. Given the dense function, here's how you can string together a few dense
+layers sequentially, in order to implement forward
+prop in the neural network. Given the input features x, you can then compute the activations a_1 to be
+a_1 equals dense of x, w_1, b_1, where here w_1, b_1 are the parameters, sometimes also
+called the weights of the first hidden layer. Then you can compute a_2
+as dense of now a_1, which you just computed above. W_2, b-2 which are
+the parameters or weights of this
+second hidden layer. Then compute a_3 and a_4. If this is a neural
+network with four layers, then define the output f
+of x is just equal to a_4, and so you return f of x. Notice that here I'm using W, because under the
+notational conventions from linear algebra is
+to use uppercase or a capital alphabet is
+when it's referring to a matrix and lowercase refer
+to vectors and scalars. So because it's a matrix, this is W. That's it. You now know how to implement forward prop yourself
+from scratch. You get to see all this code
+and run it and practice it yourself in the practice lab
+coming off to this as well. I think that even
+when you're using powerful libraries
+like TensorFlow, it's helpful to know how
+it works under the hood. Because in case
+something goes wrong, in case something
+runs really slowly, or you have a strange result, or it looks like there's a bug, your ability to understand
+what's actually going on will make you much
+more effective when debugging your code. When I run machine learning
+algorithms a lot of the time, frankly, it doesn't work. Sophie, not the first time. I find that my ability to debug my code to be a TensorFlow
+code or something else, is really important to being an effective machine
+learning engineer. Even when you're using TensorFlow or some
+other framework, I hope that you find this
+deeper understanding useful for your own applications
+and for debugging your own machine learning
+algorithms as well. That's it. That's the
+last required video of this week with code in it. In the next video, I'd like to dive
+into what I think is a fun and fascinating
+topic, which is, what is the relationship
+between neural networks and AI or AGI, artificial
+general intelligence? This is a controversial topic, but because it's been
+so widely discussed, I want to share with you
+some thoughts on this. When you are asked, are neural networks at all on the path to human
+level intelligence? You have a framework for
+thinking about that question. Let's go take a look
+at that fun topic, I think, in the next video.
+在上一个视频中，你看到了如何在Python中实现前向传播，但是通过为每个神经元硬编码代码行。现在让我们看看Python中前向传播的更一般实现。与上一个视频类似，我在本视频中的目标是向你展示代码，这样当你在实践实验室、可选实验室中再次看到它时，你知道如何解释它。当我们浏览这个例子时，不用担心对每一行代码做笔记。如果你能阅读代码并理解它，那绝对足够了。你可以做的是编写一个函数来实现dense层，即神经网络的单层。我将定义dense函数，它将前一层的激活以及给定层中神经元的参数w和b作为输入。使用上一个视频中的例子，如果第1层有三个神经元，w_1、w_2和w_3是这些，那么我们将做的是将所有这些波向量堆叠成一个矩阵。这将是一个二乘三的矩阵，其中第一列是参数w_1,1，第二列是参数w_1,2，第三列是参数w_1,3。然后以类似的方式，如果你有参数b，b_1,1等于负一，b_1,2等于一，等等，那么我们将把这三个数字堆叠成一个1D数组b如下，负一，一，二。dense函数将做的是将前一层的激活作为输入，这里的a可以是a_0，等于x，或来自后面一层的激活，以及堆叠在列中的w参数，如右侧所示，以及也堆叠成1D数组的b参数，如左侧所示。这个函数将做的是输入来自前一层的激活，并输出当前层的激活。让我们逐步了解执行此操作的代码。这是代码。首先，units等于W.shape,1。这里的W是一个二乘三的矩阵，所以列数是三。这等于这一层中的单元数。这里，units将等于三。查看w的形状，这只是提取隐藏单元数或这一层中的单元数的一种方式。接下来，我们将a设置为一个具有与单元数一样多元素的零数组。在这个例子中，我们需要输出三个激活值，所以这只是将a初始化为零、零、零，一个包含三个零的数组。接下来，我们通过一个for循环来计算a的第一个、第二个和第三个元素。对于j在range units中，所以j从零到units减一。它从0、1、2开始，像往常一样从Python中的零开始索引。这个命令w等于W冒号逗号j，这是你在Python中提取矩阵第j列的方式。第一次通过这个循环，这将提取w的第一列，所以将提取w_1,1。第二次通过这个循环，当你计算第二个单元的激活时，将提取对应于w_1,2的第二列，以此类推，第三次通过这个循环。然后你使用通常的公式计算z，是该参数w与你收到的激活之间的点积，加上b, j。然后你计算激活a, j，等于应用于z的g Sigmoid函数。三次通过这个循环，你计算了激活向量a的所有三个值。然后最后你返回a。dense函数所做的是输入来自前一层的激活，给定当前层的参数，它返回下一层的激活。给定dense函数，以下是你如何顺序地将几个dense层串在一起，以便在神经网络中实现前向传播。给定输入特征x，然后你可以计算激活a_1为a_1等于dense(x, w_1, b_1)，这里w_1、b_1是参数，有时也称为第一个隐藏层的权重。然后你可以计算a_2为dense(现在是a_1，你刚刚在上面计算的。W_2, b-2是这第二个隐藏层的参数或权重。然后计算a_3和a_4。如果这是一个有四层的神经网络，那么定义输出f(x)等于a_4，所以你返回f(x)。注意这里我使用W，因为根据线性代数的符号约定，当指的是矩阵时使用大写或大写字母，小写指的是向量和标量。因为它是矩阵，这是W。就是这样。你现在知道如何从头开始自己实现前向传播。你将在接下来的实践实验室中看到所有这些代码并自己运行和练习它。我认为即使你使用像TensorFlow这样强大的库，了解它在底层是如何工作的也是有帮助的。因为如果出了问题，如果运行得非常慢，或者你得到一个奇怪的结果，或者看起来有错误，你理解实际发生了什么的能力将使你在调试代码时更加有效。当我运行机器学习算法时，很多时候，坦率地说，它不起作用。不是第一次。我发现我调试代码的能力，无论是TensorFlow代码还是其他东西，对于成为一名有效的机器学习工程师来说真的很重要。即使你使用TensorFlow或其他框架，我希望你发现这种更深入的理解对你自己的应用程序和调试你自己的机器学习算法也很有用。就是这样。这是本周包含代码的最后一个必修视频。在下一个视频中，我想深入探讨我认为是一个有趣而迷人的话题，即神经网络与AI或AGI（人工通用智能）之间有什么关系？这是一个有争议的话题，但因为它被广泛讨论，我想与你分享一些想法。当你被问到，神经网络是否在通往人类水平智能的道路上？你有一个思考这个问题的框架。让我们在下一个视频中看看那个有趣的话题。

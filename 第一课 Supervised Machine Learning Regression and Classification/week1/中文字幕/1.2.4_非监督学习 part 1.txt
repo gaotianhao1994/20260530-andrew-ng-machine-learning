@@ -1,0 +1,208 @@
+After supervised learning, the most widely used form of machine
+在监督学习之后，机器学习最广泛使用的形式是
+learning is unsupervised learning. Let's take a look at what that means,
+无监督学习。让我们看看这意味着什么，
+we've talked about supervised learning and this video is about unsupervised learning. But don't let the name uncivilized for
+我们讨论了监督学习，这个视频是关于无监督学习。但不要让这个名字误导你，我认为无监督学习
+you, unsupervised learning is I think just
+和监督学习一样
+as super as supervised learning. When we're looking at supervised
+出色。当我们看监督学习时
+learning in the last video recalled, it looks something like this in
+在上一个视频中回忆，在分类问题的情况下它看起来像这样
+the case of a classification problem. Each example, was associated with
+。每个示例都与
+an output label y such as benign or malignant, designated by the poles and
+输出标签 y 相关联，如良性或恶性，由圆圈和
+crosses in unsupervised learning. Were given data that isn't
+叉号表示。在无监督学习中，我们得到的数据不
+associated with any output labels y, say you're given data on patients and
+与任何输出标签 y 相关联，假设你得到关于患者及其
+their tumor size and the patient's age. But not whether the tumor was benign or
+肿瘤大小和患者年龄的数据。但没有肿瘤是良性还是
+malignant, so the dataset looks like this on the right. We're not asked to diagnose
+恶性的信息，所以数据集看起来像右边这样。我们没有被要求诊断
+whether the tumor is benign or malignant, because we're
+肿瘤是良性还是恶性，因为我们
+not given any labels. Why in the dataset, instead,
+没有给出任何标签。相反，我们在数据集中的工作是找到一些结构或一些模式或只是找到
+our job is to find some structure or some pattern or just find
+数据中
+something interesting in the data. This is unsupervised learning, we call it unsupervised because we're
+有趣的东西。这就是无监督学习，我们称之为无监督是因为我们
+not trying to supervise the algorithm. To give some quote right answer for
+没有试图监督算法。为每个输入给出一些所谓的正确答案，
+every input, instead, we asked the our room to figure out
+相反，我们让算法自己弄清楚
+all by yourself what's interesting. Or what patterns or
+什么是有趣的。或者数据中可能存在什么模式或
+structures that might be in this data, with this particular data set. An unsupervised learning algorithm,
+结构，对于这个特定的数据集。无监督学习算法
+might decide that the data can be assigned to two different
+可能会决定数据可以分配到两个不同的
+groups or two different clusters. And so it might decide, that there's
+组或两个不同的簇。所以它可能会决定，有一个
+one cluster what group over here, and there's another cluster or
+簇或组在这里，还有另一个簇或
+group over here. This is a particular type of unsupervised
+组在这里。这是一种特定类型的无监督
+learning, called a clustering algorithm. Because it places the unlabeled data,
+学习，称为聚类算法。因为它将未标记的数据
+into different clusters and this turns out to be used
+放入不同的簇中，这结果被用于许多应用中。
+in many applications. For example,
+例如，
+clustering is used in google news, what google news does
+聚类被用于谷歌新闻，谷歌新闻所做的
+is every day it goes. And looks at hundreds of thousands of
+是每天它都会查看互联网上成千上万的
+news articles on the internet, and groups related stories together. For example, here is a sample from
+新闻文章，并将相关故事分组在一起。例如，这是来自
+Google News, where the headline of the top article, is giant panda gives birth to
+谷歌新闻的一个样本，其中头条文章的标题是：大熊猫在日本最古老的动物园产下
+rear twin cubs at Japan's oldest zoo. This article has actually caught my eye,
+罕见的双胞胎幼崽。这篇文章实际上引起了我的注意，
+because my daughter loves pandas and so there are a lot of stuff panda toys. And watching panda videos in my house,
+因为我女儿喜欢熊猫，所以我家有很多熊猫玩具。而且在我家看熊猫视频，
+and looking at this, you might notice that below this
+看着这个，你可能会注意到这下面
+are other related articles. Maybe from the headlines alone, you can start to guess what
+是其他相关文章。也许仅从标题，你就可以开始猜测
+clustering might be doing. Notice that the word
+聚类可能在做什么。注意单词
+panda appears here here, here, here and here and
+熊猫出现在这里、这里、这里、这里和这里，注意
+notice that the word twin also appears in all five articles. And the word Zoo also appears
+单词双胞胎也出现在所有五篇文章中。单词动物园也出现在
+in all of these articles, so the clustering algorithm
+所有这些文章中，所以聚类算法
+is finding articles. All of all the hundreds of thousands of
+正在寻找文章。在当天互联网上所有成千上万的
+news articles on the internet that day, finding the articles that mention similar
+新闻文章中，找到提到相似
+words and grouping them into clusters. Now, what's cool is that this clustering
+单词的文章并将它们分组到簇中。现在，很酷的是这个聚类
+algorithm figures out on his own which words suggest, that certain
+算法自己弄清楚哪些单词暗示某些
+articles are in the same group. What I mean is there isn't an employee at
+文章在同一组中。我的意思是谷歌新闻没有员工
+google news who's telling the algorithm to find articles that the word panda. And twins and
+告诉算法找到包含单词熊猫、双胞胎和
+zoo to put them into the same cluster, the news topics change every day. And there are so many news stories,
+动物园的文章并将它们放入同一个簇中，新闻主题每天都在变化。而且有这么多新闻故事，
+it just isn't feasible to people doing this every single day for
+人们每天为所有主题做这件事是不可行的，
+all the topics that use covers. Instead the algorithm has to figure
+涵盖所有主题。相反，算法必须自己
+out on his own without supervision, what are the clusters
+弄清楚，没有监督，今天新闻文章的簇
+of news articles today. So that's why this clustering algorithm, is a type of unsupervised
+是什么。这就是为什么这个聚类算法是无监督
+learning algorithm. Let's look at the second example
+学习算法的一种类型。让我们看看无监督学习应用于聚类遗传或 DNA 数据的第二个例子
+of unsupervised learning applied to clustering genetic or DNA data. This image shows a picture
+。这张图片显示了
+of DNA micro array data, these look like tiny
+DNA 微阵列数据的图片，这些看起来像
+grids of a spreadsheet. And each tiny column represents
+电子表格的微小网格。每个微小的列代表
+the genetic or DNA activity of one person, So for example, this entire Column
+一个人的遗传或 DNA 活性，例如，这整列
+here is from one person's DNA. And this other column
+来自一个人的 DNA。另一列
+is of another person, each row represents a particular gene. So just as an example, perhaps this
+来自另一个人，每行代表一个特定的基因。举个例子，也许这
+role here might represent a gene that affects eye color, or this role here is
+一行可能代表影响眼睛颜色的基因，或者这行是
+a gene that affects how tall someone is. Researchers have even found a genetic
+影响某人身高的基因。研究人员甚至发现了
+link to whether someone dislikes certain vegetables, such as broccoli, or
+某人是否不喜欢某些蔬菜的遗传联系，如西兰花、
+brussels sprouts, or asparagus. So next time someone asks you why
+布鲁塞尔芽菜或芦笋。所以下次有人问你为什么
+didn't you finish your salad, you can tell them,
+没吃完沙拉，你可以告诉他们，
+maybe it's genetic for DNA micro race. The idea is to measure how much
+也许是基因决定的。对于 DNA 微阵列，想法是测量
+certain genes, are expressed for each individual person. So these colors red, green, gray,
+某些基因在每个个体中表达多少。所以这些颜色红色、绿色、灰色
+and so on, show the degree to which different individuals do, or
+等，显示不同个体在多大程度上确实或
+do not have a specific gene active. And what you can do is then run
+没有特定基因活跃。然后你可以做的是运行
+a clustering algorithm to group individuals into different categories. Or different types of people like maybe
+聚类算法将个体分组到不同的类别。或不同类型的人，比如也许
+these individuals that group together, and let's just call this type one. And these people
+这些个体聚在一起，让我们称之为类型一。这些人
+are grouped into type two, and these people are groups as type three. This is unsupervised learning,
+被分组为类型二，这些人被分组为类型三。这是无监督学习，
+because we're not telling the algorithm in advance, that there is a type one
+因为我们没有提前告诉算法，存在具有某些特征的类型一
+person with certain characteristics. Or a type two person with
+人。或具有某些特征的类型二
+certain characteristics, instead what we're saying
+人，相反我们说的是
+is here's a bunch of data. I don't know what the different
+这里有一堆数据。我不知道不同的
+types of people are but can you automatically
+人类型是什么，但你能自动
+find structure into data. And automatically figure out whether
+在数据中找到结构吗。并自动弄清楚是否存在
+the major types of individuals, since we're not giving the algorithm the
+主要的个体类型，因为我们没有提前给算法
+right answer for the examples in advance. This is unsupervised learning,
+示例的正确答案。这是无监督学习，
+here's the third example, many companies have huge databases of
+这是第三个例子，许多公司拥有巨大的
+customer information given this data. Can you automatically
+客户信息数据库，给定这些数据。你能自动
+group your customers, into different market segments so that you
+将客户分组到不同的市场细分中，以便你
+can more efficiently serve your customers. Concretely the deep learning dot AI team
+可以更有效地为客户服务。具体来说，深度学习点 AI 团队
+did some research to better understand the deep learning dot AI community. And why different individuals
+做了一些研究来更好地了解深度学习点 AI 社区。以及为什么不同的个体
+take these classes, subscribed to the batch weekly newsletter,
+参加这些课程，订阅每周通讯，
+or attend our AI events. Let's visualize the deep
+或参加我们的 AI 活动。让我们将深度学习点 AI 社区可视化为
+learning dot AI community, as this collection of
+这群人，运行聚类。
+people running clustering. That is market segmentation found
+即市场细分发现了
+a few distinct groups of individuals, one group's primary motivation is
+几个不同的个体群体，一个群体的主要动机是
+seeking knowledge to grow their skills. Perhaps this is you, and so that's great, a second group's primary motivation is
+寻求知识来增长他们的技能。也许这就是你，那太好了，第二个群体的主要动机是
+looking for a way to develop their career. Maybe you want to get a promotion or
+寻找发展职业生涯的方法。也许你想获得晋升或
+a new job, or make some career progression if this
+一份新工作，或一些职业发展，如果这
+describes you, that's great too. And yet another group wants to stay
+描述了你，那也很好。还有另一个群体想
+updated on how AI impacts their field of work, perhaps this is you,
+了解 AI 如何影响他们的工作领域，也许这就是你，
+that's great too. This is a clustering that our team used
+那也很好。这是我们团队用来
+to try to better serve our community as we're trying to figure out. Whether the major categories of learners
+尝试更好地服务我们社区的聚类，因为我们试图弄清楚。深度学习社区中的主要学习者类别
+in the deeper and community, So if any of these is your top motivation for
+，所以如果这些中的任何一个是你的主要学习动机，
+learning, that's great. And I hope I'll be able to help you on
+那太好了。我希望我能帮助你的
+your journey, or in case this is you, and you want something totally different
+旅程，或者如果这是你，你想要的东西与
+than the other three categories. That's fine too, and I want you to know,
+其他三个类别完全不同。那也没关系，我想让你知道，
+I love you all the same, so to summarize a clustering algorithm. Which is a type of unsupervised
+我同样爱你们所有人，所以总结一下聚类算法。它是无监督
+learning algorithm, takes data without labels and tries to
+学习算法的一种类型，接收没有标签的数据并尝试
+automatically group them into clusters. And so maybe the next time you see or
+自动将它们分组到簇中。所以也许下次你看到或
+think of a panda, maybe you think of clustering as well. And besides clustering, there are other
+想到熊猫时，也许你也会想到聚类。除了聚类，还有其他
+types of unsupervised learning as well. Let's go on to the next video, to take a look at some other types
+类型的无监督学习。让我们继续下一个视频，看看一些其他类型的
+of unsupervised learning algorithms.
+无监督学习算法。

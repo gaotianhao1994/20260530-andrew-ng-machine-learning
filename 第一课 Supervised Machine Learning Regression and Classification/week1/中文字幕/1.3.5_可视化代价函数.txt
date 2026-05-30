@@ -1,0 +1,53 @@
+In the last video, you
+在上一个视频中，你
+saw one visualization of the cost function J
+看到了代价函数 J of w 或 J of w, b 的一个可视化。
+of w or J of w, b. Let's look at some further richer visualizations
+让我们看一些更丰富的可视化，
+so that you can get an even better intuition about what the cost
+以便你可以更好地了解代价函数在做什么。
+function is doing. Here is what we've seen so far. There's the model, the
+这是我们到目前为止看到的。有模型，模型的参数 w 和 b，代价函数 J of w and b，以及线性回归的目标，
+model's parameters w and b, the cost function J of w and b, as well as the goal
+of linear regression, which is to minimize the
+即在参数 w 和 b 上最小化代价函数 J of w and b。
+cost function J of w and b over parameters w and b. In the last video, we had temporarily set b to zero in order to simplify
+在上一个视频中，我们暂时将 b 设置为零，以简化可视化。
+the visualizations. Now, let's go back to
+现在，让我们回到
+the original model with both parameters w and b without setting b
+带有两个参数 w 和 b 的原始模型，而不将 b 设置为
+to be equal to 0. Same as last time, we want to get a
+等于 0。与上次一样，我们想要获得对模型函数 f of x 的视觉理解，
+visual understanding of the model function, f of x, shown here on the left, and how it relates to the
+这里左边显示的，以及它与右边显示的代价函数 J of w, b 的关系。
+cost function J of w, b, shown here on the right. Here's a training set of
+这是一个房屋大小和价格的训练集。
+house sizes and prices. Let's say you pick
+假设你选择
+one possible function of x, like this one. Here, I've set w
+一个可能的 x 函数，像这个。这里，我将 w 设置
+to 0.06 and b to 50. f of x is 0.06
+为 0.06，b 设置为 50。f of x 是 0.06
+times x plus 50. Note that this is not a particularly good model
+乘以 x 加 50。注意，对于这个训练集来说，这不是一个特别好的模型，
+for this training set, is actually a pretty bad model. It seems to consistently
+实际上是一个相当糟糕的模型。它似乎一直低估房价。
+underestimate housing prices. Given these values for w
+给定这些 w 和 b 的值，让我们看看代价函数 J of
+and b let's look at what the cost function J of
+w and b 可能是什么样子。
+w and b may look like. Recall what we saw last time
+回想一下我们上次看到的，当你只有 w 时，
+was when you had only w, because we temporarily set b
+因为我们暂时将 b 设置为零来简化事情，
+to zero to simplify things, but then we had come up with
+但后来我们得出了
+a plot of the cost function that look like this as
+一个看起来像这样的代价函数图，只作为 w 的函数。
+a function of w only. When we had only
+当我们只有一个参数 w 时，代价函数有
+one parameter, w, the cost function had
+这个 U 形曲线，形状有点像汤碗。
+this U-shaped curve, shaped a bit like a soup bowl. That sounds delicious. Now, in this housing
+听起来很美味。现在，在这个幻灯片上的房价示例中，我们有两个参数 w 和 b。图表变得有点更复杂。事实证明，代价函数也有类似的形状，像汤碗，只是是三维的而不是二维的。事实上，根据你的训练集，代价函数看起来会像这样。对我来说，这看起来像一个汤碗，也许因为我有点饿了，或者对你来说它看起来像一个弯曲的餐盘或吊床。实际上听起来也很放松，还有你的椰子饮料。也许当你完成这门课程后，你应该犒劳自己一个假期，像这样在吊床上放松。你在这里看到的是一个 3D 表面图，其中轴标记为 w 和 b。当你改变 w 和 b，即模型的两个参数时，你会得到代价函数 J of w and b 的不同值。这很像你在上一个视频中看到的 U 形曲线，只是不是让一个参数 w 作为 j 的输入，你现在有两个参数 w 和 b 作为输入进入这个汤碗或这个吊床形状的函数 J。我只想指出，这个表面上的任何单个点代表 w 和 b 的某个特定选择。例如，如果 w 是负 10 且 b 是负 15，那么这个点上方的表面高度就是当 w 是负 10 且 b 是负 15 时 j 的值。现在，为了更仔细地查看特定点，还有另一种绘制代价函数 J 的方法对可视化很有用，那就是，不是使用这些 3D 表面图，我喜欢取这个完全相同的函数 J。我完全没有改变函数 J，而是使用一种叫做等高线图的东西来绘制它。如果你曾经看过显示不同山脉有多高的地形图，地形图中的等高线基本上是山脉景观的水平切片。这张图片是日本的富士山。我还记得我十几岁时家人去富士山。美丽的景色。如果你直接飞越山脉上方，那就是这个等高线图的样子。它显示了不同高度的所有点，它们处于相同的高度。在这张幻灯片的底部是代价函数 J 的 3D 表面图。我知道它看起来不是很碗形，但它实际上是一个碗，只是非常拉伸，所以看起来像那样。在接下来的可选实验中，你将能够在 3D 中看到这个，并自己旋转表面，它会看起来更明显地碗形。接下来，这里在右上角是这个代价函数的等高线图，与底部显示的完全相同。这个等高线图上的两个轴是纵轴上的 b 和横轴上的 w。这些椭圆，也称为椭圆，每一个显示的是 3D 表面上的中心点，它们处于完全相同的高度。换句话说，具有相同代价函数 J 值的点集。为了得到等高线图，你取底部的 3D 表面，用刀水平切片。你取那个 3D 表面的水平切片，得到所有处于相同高度的点。因此，每个水平切片最终显示为这些椭圆之一或这些椭圆之一。具体来说，如果你取那个点，那个点，和那个点，所有这三个点对于代价函数 J 具有相同的值，即使它们有不同的 w 和 b 值。在左上角的图中，你也可以看到这三个点对应于不同的函数 f，所有这三个函数实际上在这种情况下对于预测房价来说都相当糟糕。现在，碗的底部，代价函数 J 处于最小值的地方，是这里这个点，在这些同心椭圆的中心。如果你以前不太见过等高线图，我想让你想象一下，如果你愿意的话，你正在飞机或火箭飞船上飞得很高，正向下看它。那就像你把电脑显示器平放在桌子上朝上，碗形直接从你的屏幕中出来，在你的桌子上方升起。想象碗形从你的电脑屏幕中长出来，像那样平放，这样每个椭圆都在你的屏幕上方有相同的高度，碗的最小值就在最小椭圆的中心那里。事实证明，等高线图是一种方便的方式来可视化 3D 代价函数 J，但在某种程度上，它只是以 2D 绘制的。在这个视频中，你看到了 3D 碗形表面图如何也可以可视化为等高线图。使用这个可视化工具，在下一个视频中，让我们可视化线性回归模型中 w 和 b 的一些特定选择，以便你可以看到这些不同的选择如何影响你拟合到数据的直线。让我们继续下一个视频。

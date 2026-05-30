@@ -1,0 +1,115 @@
+# Reinforcement Learning Introduction 强化学习简介
+
+## 英文原文
+
+Welcome to this final week of the machine learning specialization. It's a little bit bittersweet for me that we're approaching the end of this specialization, but I'm looking forward to this week, sharing with you some exciting ideas about reinforcement learning.
+
+In machine learning, reinforcement learning is one of those ideas that while not very widely applied in commercial applications yet today, is one of the pillars of machine learning. And has lots of exciting research backing it up and improving it every single day. So let's start by taking a look at what is reinforcement learning.
+
+## 中文翻译
+
+### 知识点：强化学习简介
+
+**是什么？**
+强化学习是一种机器学习方法，智能体通过与环境交互，学习如何做出决策以最大化累积奖励。
+
+**为什么？**
+- 不需要标注数据
+- 可以学习复杂的决策策略
+- 适用于序列决策问题
+
+**追问：为什么强化学习是机器学习的支柱之一？**
+- 与监督学习、无监督学习并列
+- 解决不同类型的问题
+- 有深厚的理论基础
+
+## 英文原文
+
+Let's start with an example. Here's a picture of an autonomous helicopter. This is actually the Stanford autonomous helicopter, weighs 32 pounds and it's actually sitting in my office right now. Like many other autonomous helicopters, it's instrumented with an onboard computer, GPS, accelerometers, and gyroscopes and the magnetic compass so it knows where it is at all times quite accurately.
+
+And if I were to give you the keys to this helicopter and ask you to write a program to fly it, how would you do so? Radio controlled helicopters are controlled with joysticks like these and so the task is ten times per second you're given the position and orientation and speed and so on of the helicopter. And you have to decide how to move these two control sticks in order to keep the helicopter balanced in the air.
+
+## 中文翻译
+
+### 知识点：强化学习应用场景
+
+**例子：自动驾驶直升机**
+- 状态：位置、方向、速度等
+- 动作：控制杆的位置
+- 目标：保持直升机平衡
+
+**为什么用强化学习？**
+- 难以定义"正确"的动作
+- 需要连续决策
+- 可以通过试错学习
+
+## 英文原文
+
+One way you could attempt this problem is to use supervised learning. It turns out this is not a great approach for autonomous helicopter flying. But you could say, well if we could get a bunch of observations of states and maybe have an expert human pilot tell us what's the best action y to take. You could then train a neural network using supervised learning to directly learn the mapping from the states s which I'm calling x here, to an action a which I'm calling the label y here.
+
+But it turns out that when the helicopter is moving through the air is actually very ambiguous, what is the exact one right action to take. Do you tilt a bit to the left or a lot more to the left or increase the helicopter stress a little bit or a lot? It's actually very difficult to get a data set of x and the ideal action y. So that's why for a lot of task of controlling a robot like a helicopter and other robots, the supervised learning approach doesn't work well and we instead use reinforcement learning.
+
+## 中文翻译
+
+### 知识点：为什么不用监督学习？
+
+**监督学习的局限：**
+- 难以定义"正确"的动作
+- 需要大量专家标注数据
+- 动作空间可能很大
+
+**强化学习的优势：**
+- 只需要定义奖励函数
+- 通过试错学习
+- 可以发现人类未知的策略
+
+**追问：为什么奖励函数比正确动作更容易定义？**
+- 奖励函数只需要告诉"好"还是"坏"
+- 不需要告诉"怎么做"
+- 给算法更多探索空间
+
+## 英文原文
+
+Now a key input to a reinforcement learning is something called the reward or the reward function which tells the helicopter when it's doing well and when it's doing poorly. So the way I like to think of the reward function is a bit like training a dog. When I was growing up, my family had a dog and it was my job to train the dog or the puppy to behave. So how do you get a puppy to behave well? Well, you can't demonstrate that much to the puppy. Instead you let it do its thing and whenever it does something good, you go, good dog. And whenever they did something bad, you go, bad dog. And then hopefully it learns by itself how to do more of the good dog and fewer of the bad dog things.
+
+## 中文翻译
+
+### 知识点：奖励函数
+
+**是什么？**
+奖励函数告诉智能体什么时候做得好，什么时候做得不好。
+
+**类比：训练小狗**
+- 做对了 → "好狗"（正奖励）
+- 做错了 → "坏狗"（负奖励）
+- 小狗学习如何获得更多"好狗"
+
+**为什么？**
+- 比定义正确动作更容易
+- 给算法更多自主性
+- 可以发现意外的优秀策略
+
+## 英文原文
+
+One way to think of why reinforcement learning is so powerful is you have to tell it what to do rather than how to do it. And specifying the reward function rather than the optimal action gives you a lot more flexibility in how you design the system. Concretely for flying the helicopter, whenever it is flying well, you may give it a reward of plus one every second it is flying well. And maybe whenever it's flying poorly you may give it a negative reward or if it ever crashes, you may give it a very large negative reward like negative 1,000. And so this would incentivize the helicopter to spend a lot more time flying well and hopefully to never crash.
+
+## 中文翻译
+
+### 知识点：强化学习的核心思想
+
+**"告诉做什么，而不是怎么做"**
+
+**直升机例子：**
+- 飞得好 → +1奖励/秒
+- 飞得差 → 负奖励
+- 坠毁 → -1000奖励
+
+**为什么？**
+- 算法自己探索如何获得高奖励
+- 可能发现人类未想到的策略
+- 减少人工设计的负担
+
+**追问：奖励函数设计重要吗？**
+- 非常重要！
+- 设计不当可能导致意外行为
+- 需要仔细考虑所有可能的策略

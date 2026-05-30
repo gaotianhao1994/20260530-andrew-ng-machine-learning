@@ -1,0 +1,44 @@
+So far we've just been fitting straight
+到目前为止我们只是将直线
+lines to our data. Let's take the ideas of
+拟合到我们的数据。让我们采用多元线性回归和特征工程的
+multiple linear regression and feature engineering
+思想来提出一种新算法叫做
+to come up with a new algorithm called
+多项式回归，它将让你拟合曲线、非线性函数
+polynomial regression, which will let you fit curves, non-linear functions,
+到你的数据。
+假设你有一个看起来像这样的房价数据集，其中特征 x 是
+to your data. Let's say you have a housing data-set that looks like this, where feature x is the
+以平方英尺为单位的大小。看起来直线
+size in square feet. It doesn't look like
+a straight line fits this data-set very well. Maybe you want to fit a curve, maybe a quadratic
+不太适合这个数据集。也许你想拟合一条曲线，也许是一个二次
+function to the data like this which includes a size
+函数到数据，像这样，包括大小
+x and also x squared, which is the size raised
+x 和 x 的平方，即大小的
+to the power of two. Maybe that will give you
+二次方。也许这会给你
+a better fit to the data. But then you may decide that your quadratic model
+一个更好的数据拟合。但然后你可能会决定你的二次模型
+doesn't really make sense because a quadratic function
+不太合理，因为二次函数
+eventually comes back down. Well, we wouldn't really expect housing prices to go down
+最终会回落。我们不真的期望房价随着大小增加而下降。
+when the size increases. Big houses seem like they
+大房子似乎
+should usually cost more. Then you may choose a
+通常应该花费更多。然后你可能会选择一个
+cubic function where we now have not only x
+三次函数，我们现在不仅有 x
+squared, but x cubed. Maybe this model produces
+平方，还有 x 的三次方。也许这个模型产生
+this curve here, which is a somewhat
+这里的这条曲线，这是对数据的
+better fit to the data because the size does eventually come back
+某种程度上更好的拟合，因为大小最终会随着大小增加而回升。
+up as the size increases. These are both examples
+这些都是多项式回归的例子，因为你取了你的
+of polynomial regression, because you took your
+原始特征 x，并将其提升到二次方或三次方或其他幂次。在三次函数的情况下，第一个特征是大小，第二个特征是大小平方，第三个特征是大小三次方。我只想指出另一件事，那就是如果你创建这些幂次的特征，比如原始特征的平方这样的特征，那么特征缩放变得越来越重要。如果房子的大小范围从比如 1 到 1,000 平方英尺，那么第二个特征，即大小平方，将范围从 1 到一百万，第三个特征，即大小三次方，范围从 1 到十亿。这两个特征，x 平方和 x 三次方，与原始特征 x 相比取非常不同的值范围。如果你使用梯度下降，重要的是应用特征缩放将你的特征放入相当的值范围。最后，只是最后一个例子，说明你确实有广泛的选择特征可以使用。另一个合理的选择，不是取大小平方和大小三次方，而是使用 x 的平方根。你的模型可能看起来像 w_1 乘以 x 加 w_2 乘以 x 的平方根加 b。平方根函数看起来像这样，随着 x 增加它变得不那么陡峭，但它永远不会完全变平，当然也永远不会回落。这将是另一个可能对这个数据集也很有效的特征选择。你可能会问自己，我如何决定使用什么特征？稍后在本专项课程的第二门课程中，你将看到如何选择不同的特征和包含或不包含这些特征的不同模型，你有一个过程来测量这些不同模型的表现如何，以帮助你决定包含或不包含哪些特征。目前，我只是想让你意识到你有选择使用什么特征的选择。通过使用特征工程和多项式函数，你可能能够为你的数据获得更好的模型。在这个视频之后的可选实验中，你将看到一些使用像 x、x 平方和 x 三次方这样的特征实现多项式回归的代码。请看一看并运行代码，看看它是如何工作的。之后还有另一个可选实验，展示如何使用流行的开源工具包实现线性回归。Scikit-learn 是一个非常广泛使用的开源机器学习库，被许多顶级 AI、互联网、机器学习公司的许多从业者使用。如果现在或将来你在工作中使用机器学习，很有可能你会使用像 Scikit-learn 这样的工具来训练你的模型。完成那个可选实验将让你有机会不仅更好地理解线性回归，还可以看到如何使用像 Scikit-learn 这样的库只需几行代码就能完成这个。为了让你对这些算法有扎实的理解，并能够应用它们，我确实认为重要的是你知道如何自己实现线性回归，而不仅仅是调用一些 scikit-learn 函数，那是一个黑盒。但 scikit-learn 在当今实践中机器学习的方式中也扮演着重要角色。我们即将结束本周。恭喜完成本周所有视频。请务必查看练习测验和练习实验，我希望这将让你尝试和实践我们讨论的想法。在本周的练习实验中，你实现线性回归。我希望你有很多乐趣让这个学习算法为你工作。祝你好运。我也期待在下周的视频中见到你，我们将超越回归，即预测数字，讨论我们的第一个分类算法，它可以预测类别。下周见。

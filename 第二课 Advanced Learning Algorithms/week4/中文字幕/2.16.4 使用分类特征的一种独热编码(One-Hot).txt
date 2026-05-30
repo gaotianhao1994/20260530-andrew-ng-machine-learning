@@ -1,0 +1,257 @@
+# Using One-Hot Encoding of Categorical Features 分类特征独热编码
+
+## 英文原文
+
+In the example we've seen so far each of the features could take on only one of two possible values. The ear shape was either pointy or floppy, the face shape was either round or not round and whiskers were either present or absent. But whether if you have features that can take on more than two discrete values, in this video we'll look at how you can use one-hot encoding to address features like that.
+
+## 中文翻译
+
+### 知识点：多值分类特征
+
+**是什么？**
+分类特征可以有多个离散值，而不仅仅是两个。
+
+**之前的情况：**
+- 耳形：尖/垂（2个值）
+- 脸形：圆/非圆（2个值）
+- 胡须：有/无（2个值）
+
+**新情况：**
+- 耳形：尖/垂/椭圆（3个值）
+
+**为什么需要处理？**
+- 决策树算法需要二值分裂
+- 多值特征需要特殊处理
+
+## 英文原文
+
+Here's a new training set for our pet adoption center application where all the data is the same except for the ear shaped feature. Rather than ear shape only being pointy and floppy, it can now also take on an oval shape. And so the initial feature is still a categorical value feature but it can take on three possible values instead of just two possible values. And this means that when you split on this feature you end up creating three subsets of the data and end up building three sub branches for this tree.
+
+## 中文翻译
+
+### 知识点：多路分裂
+
+**方法1：多路分裂**
+- 耳形有3个值 → 分裂成3个分支
+- 每个分支对应一个值
+
+**问题：**
+- 树变得更复杂
+- 每个分支样本更少
+- 可能导致过拟合
+
+**追问：为什么多路分裂不好？**
+- 数据被分成更多子集
+- 每个子集样本少
+- 统计意义下降
+
+## 英文原文
+
+But in this video I'd like to describe a different way of addressing features that can take on more than two values, which is to use the one-hot encoding. In particular rather than using an ear shaped feature, they can take on any of three possible values. We're instead going to create three new features where one feature is, does this animal have pointy ears, a second is does it have floppy ears and the third is does it have oval ears.
+
+## 中文翻译
+
+### 知识点：独热编码（One-Hot Encoding）
+
+**是什么？**
+将一个有K个值的分类特征转换为K个二值特征。
+
+**转换示例：**
+| 原始耳形 | 尖耳 | 垂耳 | 椭圆耳 |
+|---------|-----|-----|-------|
+| 尖      | 1   | 0   | 0     |
+| 垂      | 0   | 1   | 0     |
+| 椭圆    | 0   | 0   | 1     |
+
+**为什么叫"独热"？**
+- 每行只有一个"热"（值为1）
+- 其他都是"冷"（值为0）
+
+**追问：为什么叫One-Hot？**
+- One = 一个
+- Hot = 热门/激活
+- 每次只有一个特征被激活
+
+## 英文原文
+
+And so for the first example whereas we previously had ear shape as pointy, we are now instead say that this animal has a value for the pointy ear feature of 1 and 0 for floppy and oval. Whereas previously for the second example, we previously said it had oval ears now we'll say that it has a value of 0 for pointy ears because it doesn't have pointy ears. It also doesn't have floppy ears but it does have oval ears which is why this value here is 1 and so on for the rest of the examples in the data set.
+
+## 中文翻译
+
+### 知识点：编码过程
+
+**详细转换：**
+
+原始数据：
+- 样本1：耳形=尖 → 尖耳=1, 垂耳=0, 椭圆耳=0
+- 样本2：耳形=椭圆 → 尖耳=0, 垂耳=0, 椭圆耳=1
+- 样本3：耳形=垂 → 尖耳=0, 垂耳=1, 椭圆耳=0
+
+**关键规则：**
+- 对应的特征 = 1
+- 其他特征 = 0
+- 每行恰好有一个1
+
+**为什么？**
+- 保持信息完整
+- 转换为二值特征
+- 可用于决策树
+
+## 英文原文
+
+And so instead of one feature taking on three possible values, we've now constructed three new features each of which can take on only one of two possible values, either 0 or 1. In a little bit more detail, if a categorical feature can take on k possible values, k was three in our example, then we will replace it by creating k binary features that can only take on the values 0 or 1.
+
+## 中文翻译
+
+### 知识点：独热编码规则
+
+**通用规则：**
+- 分类特征有K个可能值
+- 创建K个二值特征
+- 每个二值特征取值0或1
+
+**数学表示：**
+```
+原始特征 X ∈ {v1, v2, ..., vk}
+转换为 K 个特征: X1, X2, ..., XK
+其中 Xi = 1 如果 X = vi，否则 Xi = 0
+```
+
+**为什么？**
+- 标准化处理
+- 适用于多种算法
+- 保持特征独立性
+
+## 英文原文
+
+And you notice that among all of these three features, if you look at any row here, exactly 1 of the values is equal to 1. And that's what gives this method of feature construction the name one-hot encoding. And because one of these features will always take on the value 1 that's the hot feature and hence the name one-hot encoding.
+
+## 中文翻译
+
+### 知识点：独热编码特性
+
+**关键特性：**
+- 每行恰好有一个1
+- 其余都是0
+- 1代表"激活"或"热"
+
+**为什么重要？**
+- 保证编码一致性
+- 无信息丢失
+- 无歧义表示
+
+**追问：如果有缺失值怎么办？**
+- 可以添加"未知"类别
+- 或使用特殊编码
+- 取决于具体应用
+
+## 英文原文
+
+And with this choice of features we're now back to the original setting of where each feature only takes on one of two possible values, and so the decision tree learning algorithm that we've seen previously will apply to this data with no further modifications.
+
+## 中文翻译
+
+### 知识点：回到标准决策树
+
+**好处：**
+- 转换后每个特征都是二值的
+- 可以直接使用标准决策树算法
+- 无需修改算法
+
+**为什么？**
+- 决策树天然支持二值分裂
+- 独热编码保持二值特性
+- 算法兼容性好
+
+## 英文原文
+
+Just in the side, even though this week's material has been focused on training decision tree models the idea of using one-hot encodings to encode categorical features also works for training neural networks. In particular if you were to take the face shape feature and replace round and not round with 1 and 0 where round gets mapped to 1, not round gets mapped to 0 and so on. And for whiskers similarly replace presence with 1 and absence with 0.
+
+## 中文翻译
+
+### 知识点：独热编码的广泛应用
+
+**适用算法：**
+- 决策树
+- 神经网络
+- 逻辑回归
+- 线性回归
+
+**为什么广泛适用？**
+- 大多数算法需要数值输入
+- 独热编码将分类转为数值
+- 保持特征的独立性
+
+**追问：为什么神经网络需要独热编码？**
+- 神经网络处理数值
+- 分类特征无法直接输入
+- 独热编码提供数值表示
+
+## 英文原文
+
+They noticed that we have taken all the categorical features we had where we had three possible values for ear shape, two for face shape and one for whiskers and encoded as a list of these five features. Three from the one-hot encoding of ear shape, one from face shape and from whiskers and now this list of five features can also be fed to a neural network or to logistic regression to try to train a cat classifier.
+
+## 中文翻译
+
+### 知识点：完整编码示例
+
+**原始特征：**
+- 耳形：3个值 → 3个二值特征
+- 脸形：2个值 → 1个二值特征
+- 胡须：2个值 → 1个二值特征
+
+**编码后：**
+- 总共5个二值特征
+- 可输入神经网络或逻辑回归
+
+**为什么？**
+- 统一编码方式
+- 适用于多种算法
+- 简化特征处理
+
+## 英文原文
+
+So one-hot encoding is a technique that works not just for decision tree learning but also lets you encode categorical features using ones and zeros, so that it can be fed as inputs to a neural network as well which expects numbers as inputs. So that's it, with a one-hot encoding you can get your decision tree to work on features that can take on more than two discrete values and you can also apply this to neural network or linear regression or logistic regression training.
+
+## 中文翻译
+
+### 知识点：独热编码总结
+
+**核心要点：**
+1. 将K值分类特征转换为K个二值特征
+2. 每个样本只有一个特征为1
+3. 适用于多种机器学习算法
+
+**优点：**
+- 简单直观
+- 广泛适用
+- 保持信息完整
+
+**缺点：**
+- 特征数量增加
+- 可能导致维度爆炸（K很大时）
+
+**追问：K很大时怎么办？**
+- 使用嵌入（Embedding）
+- 或特征哈希
+- 或降维技术
+
+## 英文原文
+
+But how about features that are numbers that can take on any value, not just a small number of discrete values. In the next video let's look at how you can get the decision tree to handle continuous value features that can be any number.
+
+## 中文翻译
+
+### 知识点：下一步学习
+
+**已学：**
+- 二值特征
+- 多值分类特征（独热编码）
+
+**待学：**
+- 连续值特征（如体重、年龄）
+
+**为什么需要学习连续值？**
+- 实际数据常有连续特征
+- 如体重、价格、温度等
+- 需要特殊处理方法

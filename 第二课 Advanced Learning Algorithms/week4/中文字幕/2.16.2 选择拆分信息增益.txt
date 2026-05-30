@@ -1,0 +1,151 @@
+# Choosing a Split: Information Gain 选择分裂：信息增益
+
+## 英文原文
+
+When building a decision tree, the way we'll decide what feature to split on at a node will be based on what choice of feature reduces entropy the most. Reduces entropy or reduces impurity, or maximizes purity. In decision tree learning, the reduction of entropy is called information gain.
+
+## 中文翻译
+
+### 知识点：信息增益
+
+**是什么？**
+信息增益衡量分裂后熵的减少量。
+
+**为什么？**
+- 决策树需要选择最佳分裂特征
+- 信息增益量化了分裂的效果
+- 选择信息增益最大的特征
+
+**追问：为什么叫"信息增益"？**
+- 熵衡量不确定性（信息量）
+- 熵减少 = 信息增加
+- 分裂后我们对数据了解更多
+
+## 英文原文
+
+Let's use the example of deciding what feature to use at the root node of the decision tree we were building just now for recognizing cats versus not cats. If we had split using their ear shape feature at the root node, this is what we would have gotten, five examples on the left and five on the right.
+
+## 中文翻译
+
+### 知识点：计算信息增益示例
+
+**分裂选项1：耳形**
+- 左分支（尖耳）：4猫 + 1狗 → p₁ = 4/5 = 0.8
+- 右分支（垂耳）：1猫 + 4狗 → p₁ = 1/5 = 0.2
+
+**熵计算：**
+- H(0.8) ≈ 0.72
+- H(0.2) ≈ 0.72
+
+**为什么？**
+需要计算加权平均熵，然后与根节点熵比较。
+
+## 英文原文
+
+The key question we need to answer is, given these three options of a feature to use at the root node, which one do we think works best? It turns out that rather than looking at these entropy numbers and comparing them, it would be useful to take a weighted average of them, and here's what I mean.
+
+If there's a node with a lot of examples in it with high entropy that seems worse than if there was a node with just a few examples in it with high entropy. Because entropy, as a measure of impurity, is worse if you have a very large and impure dataset compared to just a few examples and a branch of the tree that is very impure.
+
+## 中文翻译
+
+### 知识点：加权平均熵
+
+**为什么需要加权？**
+- 样本多的分支更重要
+- 大分支的高熵问题更严重
+- 需要综合考虑分支大小
+
+**加权平均熵公式：**
+$$H_{avg} = w^{left} \cdot H(p_1^{left}) + w^{right} \cdot H(p_1^{right})$$
+
+其中：
+- w^left：左分支样本比例
+- w^right：右分支样本比例
+
+## 英文原文
+
+The formula that we're actually going to use for choosing a split is not this way to entropy at the left and right sub-branches, instead is going to be the entropy at the root node, which is entropy of 0.5, then minus this formula.
+
+## 中文翻译
+
+### 知识点：信息增益公式
+
+**信息增益定义：**
+$$\text{Information Gain} = H(p_1^{root}) - [w^{left} \cdot H(p_1^{left}) + w^{right} \cdot H(p_1^{right})]$$
+
+**计算示例（耳形分裂）：**
+- 根节点：H(0.5) = 1
+- 加权平均熵：5/10 × 0.72 + 5/10 × 0.72 = 0.72
+- 信息增益：1 - 0.72 = 0.28
+
+**为什么？**
+- 信息增益 = 熵的减少量
+- 正值表示分裂有效
+- 值越大，分裂效果越好
+
+## 英文原文
+
+These numbers that we just calculated, 0.28, 0.03, and 0.12, these are called the information gain, and what it measures is the reduction in entropy that you get in your tree resulting from making a split.
+
+## 中文翻译
+
+### 知识点：比较不同分裂
+
+**三个分裂选项的信息增益：**
+| 特征 | 信息增益 |
+|------|----------|
+| 耳形 | 0.28 |
+| 脸形 | 0.03 |
+| 胡须 | 0.12 |
+
+**结论：**
+选择耳形作为根节点的分裂特征，因为信息增益最大（0.28）。
+
+**为什么？**
+- 信息增益最大 = 熵减少最多
+- 纯度提高最多
+- 分类效果最好
+
+## 英文原文
+
+Why do we bother to compute reduction in entropy rather than just entropy at the left and right sub-branches? It turns out that one of the stopping criteria for deciding when to not bother to split any further is if the reduction in entropy is too small.
+
+## 中文翻译
+
+### 知识点：为什么计算信息增益而不是熵？
+
+**原因：**
+1. **停止条件**：信息增益太小就不分裂
+2. **防止过拟合**：避免无意义的分裂
+3. **统一标准**：可以设置阈值
+
+**停止条件：**
+- 信息增益 < 阈值
+- 节点样本数太少
+- 节点已经纯净
+
+**为什么？**
+- 信息增益直接衡量分裂效果
+- 可以设置统一的停止标准
+- 避免过度分裂导致过拟合
+
+## 英文原文
+
+Let's now write down the general formula for how to compute information gain. Using the example of splitting on the ear shape feature, let me define p_1^left to be equal to the fraction of examples in the left subtree that have a positive label, that are cats.
+
+## 中文翻译
+
+### 知识点：信息增益的一般公式
+
+**符号定义：**
+- p₁^root：根节点正类比例
+- p₁^left：左分支正类比例
+- p₁^right：右分支正类比例
+- w^left：左分支样本比例
+- w^right：右分支样本比例
+
+**信息增益公式：**
+$$\text{Information Gain} = H(p_1^{root}) - [w^{left} \cdot H(p_1^{left}) + w^{right} \cdot H(p_1^{right})]$$
+
+**为什么？**
+这个公式适用于任何二分类问题和任何分裂特征。

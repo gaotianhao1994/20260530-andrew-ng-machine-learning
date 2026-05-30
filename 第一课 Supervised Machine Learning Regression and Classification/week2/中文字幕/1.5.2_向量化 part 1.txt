@@ -1,0 +1,20 @@
+In this video, you see a very useful idea
+在这个视频中，你将看到一个非常有用的想法
+called vectorization. When you're implementing
+叫做向量化。当你实现
+a learning algorithm, using vectorization will
+学习算法时，使用向量化将
+both make your code shorter and also make it
+使你的代码更短，也使它
+run much more efficiently. Learning how to write vectorized code will
+运行得更高效。学习如何编写向量化代码将
+allow you to also take advantage of modern numerical linear
+允许你利用现代数值线性
+algebra libraries, as well as maybe even GPU hardware that stands for
+代数库，甚至可能利用 GPU 硬件，即
+graphics processing unit. This is hardware
+图形处理单元。这是客观设计用于加速计算机中计算机
+objectively designed to speed up computer
+图形的硬件，
+graphics in your computer, but turns out can be used when
+但事实证明当你编写向量化代码时也可以使用它来帮助你更快地执行代码。让我们看一个具体的例子，看看向量化意味着什么。这是一个带有参数 w 和 b 的例子，其中 w 是一个包含三个数字的向量，你也有一个包含三个数字的特征向量 x。这里 n 等于 3。注意在线性代数中，索引或计数从 1 开始，所以第一个值有下标 w1 和 x1。在 Python 代码中，你可以使用这样的数组定义这些变量 w、b 和 x。这里，我实际上使用了一个 Python 中的数值线性代数库叫做 NumPy，它是迄今为止 Python 和机器学习中最广泛使用的数值线性代数库。因为在 Python 中，数组的索引和数组中的计数从 0 开始，你将使用 w 方括号 0 访问 w 的第一个值。使用 w 方括号 1 访问第二个值，使用 w 方括号 2 访问第三个值。这里的索引从 0、1 到 2，而不是 1、2 到 3。同样，为了访问 x 的单个特征，你将使用 x0、x1 和 x2。许多编程语言包括 Python 从 0 而不是 1 开始计数。现在，让我们看一个没有向量化的实现来计算模型的预测。在代码中，它看起来像这样。你取每个参数 w 并乘以其关联的特征。现在，你可以这样写你的代码，但如果 n 不是 3 而是 n 是 100 或 100,000，这对你的代码和你的计算机计算都是低效的。这是另一种方法。不使用向量化但使用 for 循环。在数学中，你可以使用求和运算符将 w_j 和 x_j 的所有乘积相加，j 从 1 到 n。然后在求和之后，你在末尾加上 b。求和从 j 等于 1 到并包括 n。对于 n 等于 3，j 因此从 1、2 到 3。在代码中，你可以初始化为 0。然后对于 j 在从 0 到 n 的范围内，这实际上使 j 从 0 到 n 减 1。从 0、1 到 2，你可以然后将 w_j 乘以 x_j 的乘积加到 f 上。最后，在 for 循环之外，你加上 b。注意在 Python 中，范围 0 到 n 意味着 j 从 0 一直到 n 减 1，不包括 n。这在 Python 中写成 range n。但在这个视频中，我在这里加了一个 0 只是为了强调它从 0 开始。虽然这个实现比第一个好一点，但这仍然没有使用向量化，效率不高？现在，让我们看看如何使用向量化做到这一点。这是函数 f 的数学表达式，它是 w 和 x 的点积加上 b，现在你可以用一行代码实现这个，通过计算 fp 等于 np dot dot，我说 dot dot 是因为第一个 dot 是句点，第二个 dot 是函数或叫做 DOT 的方法。但 fp 等于 np dot dot w 逗号 x，这实现了向量 w 和 x 之间的数学点积。然后最后，你可以在末尾加上 b。这个 NumPy dot 函数是两个向量之间点积操作的向量化实现，特别是当 n 很大时，这将比之前的两个代码示例运行得快得多。我想强调向量化实际上有两个明显的好处。首先，它使代码更短，现在只有一行代码。这不是很酷吗？其次，它也导致你的代码比之前两个没有使用向量化的实现运行得快得多。向量化实现快得多的原因是在幕后。NumPy dot 函数能够使用你计算机中的并行硬件，无论你是在普通计算机上运行这个，即在普通计算机 CPU 上，还是如果你使用 GPU，图形处理器单元，那通常用于加速机器学习作业。NumPy dot 函数使用并行硬件的能力使它比我们之前看到的 for 循环或顺序计算效率高得多。现在，当 n 很大时，这个版本更实用，因为你不需要像以前版本那样输入 w0 乘以 x0 加上 w1 乘以 x1 加上许多额外的项。虽然这在打字上节省了很多，但它在计算上仍然不那么高效，因为它仍然没有使用向量化。回顾一下，向量化使你的代码更短，所以希望更容易编写，更容易让你或其他人阅读，它也使它运行得快得多。但老实说，向量化背后的魔法使它运行得这么快。让我们看看你的计算机在幕后实际上在做什么，使向量化代码运行得这么快。

@@ -1,0 +1,80 @@
+# The state of reinforcement learning 强化学习的状态
+
+## 英文原文
+
+Reinforcement learning is an exciting set of technologies. In fact, when I was working on my PhD thesis reinforcement learning was the subject of my thesis. So I was and still am excited about these ideas.
+
+Despite all the research momentum and excitement behind reinforcement learning though, I think there is a bit or maybe sometimes a lot of hype around it. So what I hope to do is share with you a practical sense of where reinforcement learning is today in terms of its utility for applications.
+
+One of the reasons for some of the hype about reinforcement learning is, it turns out many of the research publications have been on simulated environments. And having worked in both simulations and on real robots myself, I can tell you that it's much easier to get a reinforcement learning album to work in a simulation or in a video game than in a real robot. So a lot of developers have commented that even after they got it to work in simulation, it turned out to be surprisingly challenging to get something to work in the real world or the real robot. And so if you apply these algorithms to a real application, this is one limitation that I hope you pay attention to to make sure what you do does work on the real application.
+
+Second, despite all the media coverage about reinforcement learning, today there are far fewer applications of reinforcement learning than supervised and unsupervised learning. So if you are building a practical application, the odds that you will find supervised learning or unsupervised learning useful or the right tool for the job, is much higher than the odds that you would end up using reinforcement learning. I have used reinforcement learning a few times myself especially on robotic control applications, but in my day to day applied work, I end up using supervised and unsupervised learning much more.
+
+There is a lot of exciting research in reinforcement learning right now, and I think the potential of reinforcement learning for future applications is very large. And reinforcement learning still remains one of the major pillars of machine learning. And so having it as a framework as you develop your own machine learning algorithms, I hope will make you more effective at building working machine learning systems as well.
+
+So I hope you've enjoyed this week's materials on reinforcement learning, and specifically I hope you have fun getting the lunar lander to land for yourself. I hope will be a satisfying experience when you implement an algorithm and then see that lunar lander land safely on the moon because of code that you wrote. That brings us towards the end of this specialization. Let's go on to the last video where we wrap up
+
+## 中文翻译
+
+### 知识点：强化学习的现状
+
+**是什么？**
+强化学习是机器学习的重要支柱，但实际应用相对较少。
+
+**现状：**
+- 研究热度高
+- 媒体关注多
+- 实际应用少
+
+**为什么？**
+- 模拟环境中效果好
+- 真实世界中挑战大
+- 算法还不够成熟
+
+**追问：为什么模拟和真实差距大？**
+- 模拟环境简化了现实
+- 真实世界有更多不确定性
+- 需要更多工程努力
+
+### 知识点：强化学习的挑战
+
+**挑战1：模拟到真实的迁移**
+- 模拟环境中容易成功
+- 真实机器人难以部署
+- 需要大量调试
+
+**挑战2：应用场景有限**
+- 监督学习应用更多
+- 无监督学习应用更多
+- 强化学习应用相对较少
+
+**为什么？**
+- 强化学习需要大量试错
+- 奖励函数设计困难
+- 训练时间长
+
+**追问：什么时候应该用强化学习？**
+- 序列决策问题
+- 无法定义正确动作
+- 可以定义奖励函数
+- 有足够的时间和资源
+
+### 知识点：强化学习的未来
+
+**潜力：**
+- 研究活跃
+- 技术进步快
+- 应用前景广阔
+
+**地位：**
+- 机器学习的三大支柱之一
+- 与监督学习、无监督学习并列
+- 解决不同类型的问题
+
+**为什么？**
+强化学习提供了独特的解决问题的框架。
+
+**追问：学习强化学习的意义？**
+- 理解完整的机器学习图景
+- 掌握解决复杂问题的工具
+- 为未来应用做准备

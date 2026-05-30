@@ -1,0 +1,172 @@
+# Alternatives to the Sigmoid Activation Sigmoid激活函数的替代
+
+## 英文原文
+
+So far, we've been using the sigmoid activation function. But there are other activation functions that are even better for many applications. Let's take a look at some alternatives.
+
+## 中文翻译
+
+### 知识点：激活函数概述
+
+**是什么？**
+激活函数给神经网络引入非线性，使其能够学习复杂的模式。
+
+**为什么需要替代sigmoid？**
+- sigmoid在两端梯度接近0
+- 可能导致梯度消失问题
+- 计算相对较慢
+
+**追问：为什么非线性重要？**
+- 没有非线性，多层网络等价于单层
+- 非线性使网络能拟合复杂函数
+- 是深度学习的关键
+
+## 英文原文
+
+The most popular activation function today is probably ReLU, which stands for Rectified Linear Unit. The formula is very simple: ReLU(z) = max(0, z). If z is positive, it returns z. If z is negative, it returns 0.
+
+## 中文翻译
+
+### 知识点：ReLU激活函数
+
+**公式：**
+$$ReLU(z) = max(0, z)$$
+
+**特点：**
+- z > 0：输出 z
+- z ≤ 0：输出 0
+
+**为什么流行？**
+- 计算简单高效
+- 缓解梯度消失问题
+- 实践中效果好
+
+**追问：为什么ReLU效果好？**
+- 正区间梯度恒为1，不会消失
+- 计算只需比较，非常快
+- 产生稀疏激活，更高效
+
+## 英文原文
+
+Let's compare sigmoid and ReLU. Sigmoid squashes all values to between 0 and 1, and has a gentle S-shaped curve. ReLU is a simple piecewise linear function: it's 0 for negative values and a straight line for positive values.
+
+## 中文翻译
+
+### 知识点：Sigmoid vs ReLU对比
+
+**对比表格：**
+
+| 特性 | Sigmoid | ReLU |
+|-----|---------|------|
+| 输出范围 | (0, 1) | [0, +∞) |
+| 梯度问题 | 两端梯度消失 | 正区间梯度恒为1 |
+| 计算复杂度 | 需要指数运算 | 只需比较 |
+| 稀疏性 | 无 | 有（负值变0） |
+
+**为什么ReLU更好？**
+- 梯度不会消失（正区间）
+- 计算更快
+- 自然产生稀疏表示
+
+## 英文原文
+
+Another activation function is the leaky ReLU. It's similar to ReLU, but instead of being exactly 0 for negative values, it has a small negative slope. The formula is: LeakyReLU(z) = max(0.01z, z). This helps avoid the "dying ReLU" problem where neurons can get stuck outputting 0.
+
+## 中文翻译
+
+### 知识点：Leaky ReLU
+
+**公式：**
+$$LeakyReLU(z) = max(αz, z)$$
+其中 α 通常取 0.01
+
+**与ReLU的区别：**
+- ReLU：负值 → 0
+- Leaky ReLU：负值 → 小负值
+
+**为什么？**
+- 避免"死亡ReLU"问题
+- 负区间仍有梯度
+- 神经元不会完全"死掉"
+
+**追问：什么是"死亡ReLU"？**
+- 神经元对所有输入都输出0
+- 梯度为0，无法更新
+- 永久失去作用
+
+## 英文原文
+
+There are also other activation functions like tanh, which is similar to sigmoid but outputs values between -1 and 1. However, for hidden layers in deep learning, ReLU is by far the most commonly used.
+
+## 中文翻译
+
+### 知识点：其他激活函数
+
+**tanh函数：**
+$$tanh(z) = \frac{e^z - e^{-z}}{e^z + e^{-z}}$$
+
+**特点：**
+- 输出范围：(-1, 1)
+- 以0为中心
+- 仍存在梯度消失问题
+
+**选择建议：**
+- **隐藏层**：ReLU（首选）
+- **二分类输出层**：Sigmoid
+- **多分类输出层**：Softmax
+
+**追问：为什么隐藏层首选ReLU？**
+- 计算效率高
+- 梯度传播好
+- 实践效果最佳
+
+## 英文原文
+
+So how do you choose which activation function to use? For hidden layers, ReLU is the most common choice today. For the output layer, it depends on the problem: sigmoid for binary classification, linear for regression, and softmax for multi-class classification.
+
+## 中文翻译
+
+### 知识点：激活函数选择指南
+
+**选择规则：**
+
+| 层类型 | 问题类型 | 推荐激活函数 |
+|-------|---------|-------------|
+| 隐藏层 | 任何 | ReLU |
+| 输出层 | 二分类 | Sigmoid |
+| 输出层 | 回归 | Linear |
+| 输出层 | 多分类 | Softmax |
+
+**为什么这样选择？**
+- 隐藏层：ReLU效率高、效果好
+- 输出层：根据任务需求匹配输出范围
+
+## 英文原文
+
+In TensorFlow, you can specify the activation function for each layer. For example, to use ReLU for a hidden layer, you would write: Dense(25, activation='relu'). To use sigmoid for the output layer: Dense(1, activation='sigmoid').
+
+## 中文翻译
+
+### 知识点：TensorFlow中使用激活函数
+
+**代码示例：**
+```python
+from tensorflow.keras.layers import Dense
+
+# 隐藏层使用ReLU
+Dense(25, activation='relu')
+
+# 输出层使用Sigmoid（二分类）
+Dense(1, activation='sigmoid')
+
+# 输出层使用Softmax（多分类）
+Dense(10, activation='softmax')
+
+# 输出层使用Linear（回归）
+Dense(1, activation='linear')
+```
+
+**为什么？**
+- 简单明了的API
+- 灵活配置每层
+- 支持自定义激活函数
